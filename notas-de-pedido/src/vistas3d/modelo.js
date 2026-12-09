@@ -15,7 +15,7 @@ import { buscarFondo as buscarFondoEnSegmentos, calcularGeometria, ladoExteriorD
 import { huecosEnCaras, huellaDeCorte, centroDelCorte } from '../logica/cortes.js';
 import { normalizarBoqueta, huellaDeBoqueta, tipoDeTapa, medidasDeTapa, ubicarTapa, centroDeBoquetaEnTapa } from '../logica/accesoriosCanaleta.js';
 import { tramosDeChapa, posicionesDeUniones } from '../logica/empalme.js';
-import { llevaFrente, renglonParaEl3d } from '../logica/frente.js';
+import { llevaFrente, frenteElegido, renglonParaEl3d } from '../logica/frente.js';
 
 /**
  * @param {object} renglon
@@ -61,7 +61,7 @@ export function construirModelo(renglonOriginal, datos, opciones = {}) {
   }
 
   // Frente de la canaleta e izquierda / derecha (para saber de qué punta va cada tapa).
-  if (llevaFrente(renglon) && renglon.perfil?.tramos?.length) grupo.add(cartelesDelFrente(pieza, largoCm));
+  if (llevaFrente(renglon) && renglon.perfil?.tramos?.length) grupo.add(cartelesDelFrente(pieza, largoCm, Boolean(frenteElegido(renglonOriginal))));
 
   // Regla del largo.
   if (renglon.usaLargo !== false && opciones.regla !== false) {
@@ -171,7 +171,7 @@ function dibujarUniones(pieza, tramos, largoCm, config) {
  * Carteles "FRENTE" (del lado del frente, que en el 3D es siempre -X) e "izq." / "der." en las puntas.
  * La izquierda es la de la mano izquierda mirando la canaleta de frente.
  */
-function cartelesDelFrente(pieza, largoCm) {
+function cartelesDelFrente(pieza, largoCm, conFrente) {
   const grupo = new THREE.Group();
   grupo.userData.esCartelFrente = true;
   const caja = new THREE.Box3().setFromObject(pieza);
@@ -183,7 +183,8 @@ function cartelesDelFrente(pieza, largoCm) {
   frente.position.set(caja.min.x, caja.min.y + tamano.y * 0.5, largoCm / 2);
   frente.userData.cartel = 'frente';
   frente.userData.texto = 'FRENTE';
-  grupo.add(frente);
+  // Sin elegir el frente no se marca (izquierda y derecha todavía no están definidas).
+  if (conFrente) grupo.add(frente);
   // Un poco afuera de cada punta (en la punta misma va el cartel de la tapa).
   for (const [texto, z] of [['izq.', -lado * 0.6], ['der.', largoCm + lado * 0.6]]) {
     const cartel = crearEtiqueta(texto === 'izq.' ? 'punta izq.' : 'punta der.', alto * 0.8);

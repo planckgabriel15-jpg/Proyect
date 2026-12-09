@@ -94,7 +94,8 @@ test('boqueta en el fondo: también corta la chapa', () => {
 });
 
 test('boqueta: los tipos que se venden sueltos, con su código', () => {
-  const canaleta = nuevo('canaleta_nota_real');
+  // Con tapas o boquetas el frente se elige (pedido del 09/12/2026).
+  const canaleta = { ...nuevo('canaleta_nota_real'), frente: 'izquierda' };
   canaleta.accesorios.boquetas = [
     { ...crearBoqueta(config), posicionCm: 40 },
     { ...crearBoqueta(config), tipo: 'tronera', bocaACm: 20, bocaBCm: 10, diametroSalidaCm: 10, posicionCm: 120 },
@@ -115,7 +116,7 @@ test('boqueta: los tipos que se venden sueltos, con su código', () => {
 });
 
 test('boqueta en la tapa: necesita la tapa y tiene que entrar en ella', () => {
-  const canaleta = nuevo('canaleta_nota_real');
+  const canaleta = { ...nuevo('canaleta_nota_real'), frente: 'izquierda' };
   canaleta.accesorios.boquetas = [{ ...crearBoqueta(config), ubicacion: 'tapaDerecha', diametroCm: 10, alturaCm: 7 }];
   assert.ok(validarAccesorios(canaleta.accesorios, 244, config, canaleta).some((p) => /no tiene tapa derecha/.test(p.mensaje)));
   canaleta.accesorios.tapaDerecha = 'soldada';

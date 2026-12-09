@@ -143,6 +143,9 @@ test('canaleta con tapas y boquetas: descripción, detalle y validación', () =>
   canaleta.accesorios.tapaIzquierda = 'soldada';
   canaleta.accesorios.tapaDerecha = 'soldada';
   canaleta.accesorios.boquetas.push({ ...crearBoqueta(config), forma: 'rectangular', ladoACm: 10, ladoBCm: 5, posicionCm: 60 });
+  // Con tapas o boquetas el frente se elige (pedido del 09/12/2026): sin elegirlo no se puede agregar.
+  assert.ok(calcularRenglon(canaleta, datos).errores.some((e) => /FRENTE/.test(e)));
+  canaleta.frente = 'derecha';
   const r = calcularRenglon(canaleta, datos);
   assert.equal(r.descripcion, '2,44 mts canaleta pp negro D60 CH 25 c/ 2 tapas soldadas y 1 boqueta');
   assert.equal(r.codigo.codigo, 'CG05P61');

@@ -23,6 +23,7 @@ import { calcularGeometria, calcularLimites, buscarFondo } from './geometria.js'
 import { calcularDesarrollo } from './desarrollo.js';
 import { tienePendiente, perfilFinal } from './pendiente.js';
 import { puntoEnPoligono, moverPuntos, contornoDeHuella } from './poligonos.js';
+import { validarFrente } from './frente.js';
 
 export const FORMAS_BOQUETA = ['redonda', 'cuadrada', 'rectangular'];
 
@@ -197,6 +198,8 @@ export function centroDeBoquetaEnTapa(renglon, boqueta, config) {
 export function validarAccesorios(accesorios, largoCm, config, renglon = null) {
   const problemas = [];
   if (!accesorios) return problemas;
+  // Con tapas o boquetas hay que elegir el frente (el operario se ubica con él).
+  if (renglon) problemas.push(...validarFrente({ ...renglon, accesorios }));
   const tipos = config.accesoriosCanaleta.tiposDeTapa;
   for (const lado of ['izquierda', 'derecha']) {
     const tipo = tipoDeTapa(accesorios, lado);

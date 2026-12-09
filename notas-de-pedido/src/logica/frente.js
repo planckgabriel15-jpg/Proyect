@@ -7,8 +7,10 @@
 // boqueta en una tapa, o tapas distintas en cada punta.
 //
 // renglon.frente = de qué lado del DIBUJO 2D del perfil está el frente:
-//   'izquierda' | 'derecha'. Sin dato = 'izquierda' (es lo que el 3D
-//   mostraba antes de que existiera este dato).
+//   'izquierda' | 'derecha' | null (sin elegir). No viene elegido: si la
+//   canaleta lleva tapas o boquetas el vendedor TIENE que elegirlo (si no,
+//   la pieza no se puede agregar), así el operario se ubica (pedido del área
+//   comercial, 09/12/2026). Para armar el 3D sin elegir se usa 'izquierda'.
 //
 // En el 3D la pieza se arma siempre con el frente hacia -X (la vista
 // "lateral" mira desde el frente) y la punta izquierda en Z = 0. Si el frente
@@ -28,9 +30,28 @@ export function llevaFrente(renglon) {
   return renglon?.tipoPieza === 'plegada' && Boolean(renglon.accesorios);
 }
 
-/** Lado del dibujo 2D donde está el frente ('izquierda' | 'derecha'). */
+/** Lado del dibujo 2D donde está el frente ('izquierda' | 'derecha'); sin elegir, 'izquierda' (para el 3D). */
 export function frenteDe(renglon) {
   return renglon?.frente === 'derecha' ? 'derecha' : 'izquierda';
+}
+
+/** El frente que eligió el vendedor, o null si no lo eligió. */
+export function frenteElegido(renglon) {
+  return LADOS_FRENTE.includes(renglon?.frente) ? renglon.frente : null;
+}
+
+/** ¿Hay que elegir el frente? Sí cuando la canaleta lleva alguna tapa o boqueta. */
+export function necesitaFrente(renglon) {
+  if (!llevaFrente(renglon)) return false;
+  const acc = renglon.accesorios;
+  return (acc.tapaIzquierda || 'ninguna') !== 'ninguna' || (acc.tapaDerecha || 'ninguna') !== 'ninguna' || (acc.boquetas || []).length > 0;
+}
+
+export const MENSAJE_FALTA_FRENTE = 'Elegí de qué lado del dibujo está el FRENTE de la canaleta: con tapas o boquetas el operario se ubica con el frente para saber cuál es la izquierda y cuál la derecha';
+
+/** Problemas del frente (para la validación del renglón). */
+export function validarFrente(renglon) {
+  return necesitaFrente(renglon) && !frenteElegido(renglon) ? [{ nivel: 'error', mensaje: MENSAJE_FALTA_FRENTE, campo: 'frente' }] : [];
 }
 
 export function otroLado(lado) {

@@ -96,7 +96,8 @@ export function crearRenglonDesdePlantilla(plantilla, config) {
     // Tapas y boquetas puestas en la canaleta (solo canaletas).
     accesorios: plantilla.admiteAccesorios ? accesoriosVacios() : null,
     // Frente de la canaleta: de qué lado del dibujo está (define la punta izquierda y la derecha, ver frente.js).
-    frente: plantilla.admiteAccesorios ? (plantilla.frente === 'derecha' ? 'derecha' : 'izquierda') : null,
+    // No viene elegido: con tapas o boquetas el vendedor lo tiene que elegir.
+    frente: null,
     // Plegado con pendiente: el perfil cambia de una punta a la otra (ver pendiente.js).
     conPendiente: false,
     // Cortes (agujeros) en las caras, con pared opcional (ver cortes.js).

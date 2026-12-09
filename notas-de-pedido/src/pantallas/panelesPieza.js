@@ -25,7 +25,7 @@ import {
 import { FORMAS_CORTE, LADOS_PARED, crearCorte } from '../logica/cortes.js';
 import { tramosDeChapa, ajustarTramoDeChapa, necesitaEmpalme, cantidadMinimaDeTramos } from '../logica/empalme.js';
 import { svgTapa } from '../vistas2d/carasSvg.js';
-import { frenteDe, otroLado, TEXTO_IZQUIERDA_DERECHA } from '../logica/frente.js';
+import { frenteElegido, necesitaFrente, LADOS_FRENTE, TEXTO_IZQUIERDA_DERECHA } from '../logica/frente.js';
 
 const texto = (v) => (v === null || v === undefined ? '' : String(v).replace('.', ','));
 const numeroOTexto = (valor) => {
@@ -175,14 +175,19 @@ export function camposDeTapa(ctx, lado) {
  */
 export function filaDeFrente(ctx) {
   const renglon = ctx.renglon();
-  const lado = frenteDe(renglon);
-  return h('div', { class: 'fila-frente', 'data-frente': lado },
-    h('span', {}, h('strong', {}, 'Frente: '), `a la ${lado} del dibujo del perfil. ${TEXTO_IZQUIERDA_DERECHA}.`),
-    h('button', {
-      type: 'button', class: 'boton chico', 'data-accion': 'cambiar-frente',
-      title: 'El frente es el lado de la canaleta que se ve (el de afuera). Cambiarlo cambia cuál punta es la izquierda.',
-      onclick: () => { renglon.frente = otroLado(lado); ctx.alCambiar(true); },
-    }, '⇄ El frente es el otro lado'));
+  const lado = frenteElegido(renglon);
+  const falta = !lado && necesitaFrente(renglon);
+  return h('div', { class: `fila-frente${falta ? ' falta-frente' : ''}`, 'data-frente': lado || '', 'data-campo': 'frente' },
+    h('span', {}, h('strong', {}, 'Frente de la canaleta: '),
+      lado ? `a la ${lado} del dibujo del perfil. ` : (falta ? 'elegí de qué lado está. ' : 'sin elegir (hace falta si lleva tapas o boquetas). '),
+      TEXTO_IZQUIERDA_DERECHA, '.'),
+    h('div', { class: 'botonera', role: 'radiogroup', 'aria-label': 'Frente de la canaleta' },
+      LADOS_FRENTE.map((l) => h('button', {
+        type: 'button', class: 'boton chico', role: 'radio', 'aria-checked': String(lado === l), 'aria-pressed': String(lado === l),
+        'data-frente-lado': l,
+        title: 'El frente es el lado de la canaleta que se ve (el de afuera). Define cuál punta es la izquierda y cuál la derecha.',
+        onclick: () => { renglon.frente = l; ctx.alCambiar(true); },
+      }, l === 'izquierda' ? '← Frente a la izquierda del dibujo' : 'Frente a la derecha del dibujo →'))));
 }
 
 /** Panel completo de tapas y boquetas de la canaleta. */

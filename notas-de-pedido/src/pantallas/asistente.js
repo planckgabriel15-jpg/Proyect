@@ -45,7 +45,7 @@ import { preferenciasVacias, materialPorDefecto, aplicarMaterial, recientesYFrec
 import { UNIDADES_DE_SERVICIO } from '../logica/chapas.js';
 import { describirAccesorios } from '../logica/accesoriosCanaleta.js';
 import { describirCortes } from '../logica/cortes.js';
-import { llevaFrente, frenteDe, otroLado } from '../logica/frente.js';
+import { frenteElegido, otroLado } from '../logica/frente.js';
 
 const NOMBRES_PASOS = ['¿Qué pieza?', 'Medidas, material y cantidad'];
 
@@ -360,8 +360,8 @@ export function abrirAsistente(opciones) {
         alResaltar: (indice) => resaltar(indice),
         // Espejar una canaleta = verla desde la otra punta: el frente pasa al otro lado del dibujo.
         alEspejar: () => {
-          if (!llevaFrente(borrador)) return;
-          borrador.frente = otroLado(frenteDe(borrador));
+          if (!frenteElegido(borrador)) return;
+          borrador.frente = otroLado(borrador.frente);
           for (const fila of contenido.querySelectorAll('.fila-frente')) fila.replaceWith(filaDeFrente(contextoPieza));
         },
         alDibujarAMano: () => abrirDibujoAMano(panelMedidas),
@@ -892,7 +892,7 @@ export function abrirAsistente(opciones) {
       const opcionesSvg = {
         config: datos.config, resaltado, interactivo: true,
         ladoPintura: borrador.terminacion === 'P' ? borrador.ladoPintura : null,
-        frente: llevaFrente(borrador) ? frenteDe(borrador) : null,
+        frente: frenteElegido(borrador),
       };
       zonaSvg.classList.toggle('dos-perfiles', conPendiente);
       if (conPendiente) {

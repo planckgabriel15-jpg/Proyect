@@ -105,7 +105,10 @@ function renglonDemo(azar, datos, indice) {
     aplicarMaterial(renglon, { calibreId: azar.elegir(p.calibres), terminacion: color ? 'P' : 'N', colorId: color });
     renglon.cantidad = azar.entero(1, 8);
     // Algunas variantes con tapas (canaletas) para que haya detalles.
-    if (renglon.accesorios && azar.numero() < 0.4) renglon.accesorios.tapaIzquierda = 'soldada';
+    if (renglon.accesorios && azar.numero() < 0.4) {
+      renglon.accesorios.tapaIzquierda = 'soldada';
+      renglon.frente = 'izquierda'; // con tapas el frente se elige (no usa el azar: la demo sale igual)
+    }
   } else {
     const p = azar.pesado(DISTINTOS);
     renglon = crearRenglonDesdePlantilla(buscarPlantilla(datos.catalogo, p.plantilla), datos.config);

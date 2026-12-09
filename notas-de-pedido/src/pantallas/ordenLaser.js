@@ -7,7 +7,7 @@
 //   #orden-laser/<notaId>
 // =============================================================
 
-import { llevaFrente, frenteDe } from '../logica/frente.js';
+import { frenteElegido } from '../logica/frente.js';
 import { h, logoDeEmpresa } from './util.js';
 import { estado } from './estado.js';
 import * as almacenamiento from '../datos/almacenamiento.js';
@@ -29,7 +29,7 @@ export async function pantallaOrdenLaser(contenedor, notaId) {
   const filas = orden.renglones.map((o) => {
     const renglon = nota.renglones.find((r) => r.id === o.renglonId);
     const delaHoja = hoja.renglones.find((r) => r.id === o.renglonId);
-    const opciones = { config: datos.config, ancho: 420, alto: 260, ladoPintura: renglon.terminacion === 'P' ? renglon.ladoPintura : null, sinLeyendaPintura: true, frente: llevaFrente(renglon) ? frenteDe(renglon) : null };
+    const opciones = { config: datos.config, ancho: 420, alto: 260, ladoPintura: renglon.terminacion === 'P' ? renglon.ladoPintura : null, sinLeyendaPintura: true, frente: frenteElegido(renglon) };
     const cortes = renglon.perfil.tramos.map((t, n) => (t.corteLaser ? svgCorteLaser(t, n + 1, renglon.largoCm, datos.config, 520, 170) : '')).join('');
     return h('tbody', { class: 'hoja-renglon' },
       h('tr', { class: 'fila-principal' },

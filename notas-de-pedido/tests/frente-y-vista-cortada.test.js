@@ -7,7 +7,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { crearRenglonDesdePlantilla, buscarPlantilla } from '../src/logica/renglones.js';
-import { llevaFrente, frenteDe, renglonParaEl3d, frenteImporta, otroLado } from '../src/logica/frente.js';
+import { llevaFrente, frenteDe, frenteElegido, necesitaFrente, renglonParaEl3d, frenteImporta, otroLado } from '../src/logica/frente.js';
+import { calcularRenglon } from '../src/logica/calculoRenglon.js';
 import { planearVistaCortada, puntosImportantes, ladoDelPerfil } from '../src/logica/vistaCortada.js';
 import { calcularGeometria } from '../src/logica/geometria.js';
 import { espejarPerfil } from '../src/logica/perfil.js';
@@ -21,18 +22,32 @@ const datos = datosCompletos();
 const { catalogo, config } = datos;
 const nuevo = (id, extra = {}) => ({ ...crearRenglonDesdePlantilla(buscarPlantilla(catalogo, id), config), ...extra });
 
-test('frente: las canaletas lo tienen (con el lado del catálogo), las demás piezas no', () => {
-  assert.equal(llevaFrente(nuevo('canaleta_nota_real')), true);
-  assert.equal(nuevo('canaleta_nota_real').frente, 'derecha');
-  assert.equal(nuevo('std_canaleta_hiper').frente, 'izquierda');
-  assert.equal(nuevo('canaleta_americana').frente, 'izquierda');
+test('frente: no viene elegido; con tapas o boquetas hay que elegirlo (si no, la pieza no se agrega)', () => {
+  const canaleta = nuevo('canaleta_nota_real');
+  assert.equal(llevaFrente(canaleta), true);
+  assert.equal(canaleta.frente, null);
+  assert.equal(frenteElegido(canaleta), null);
+  // Sin tapas ni boquetas no hace falta.
+  assert.equal(necesitaFrente(canaleta), false);
+  assert.deepEqual(calcularRenglon(canaleta, datos).errores, []);
+  // Con una tapa: error hasta que se elige.
+  canaleta.accesorios.tapaDerecha = 'soldada';
+  assert.equal(necesitaFrente(canaleta), true);
+  const sinFrente = calcularRenglon(canaleta, datos).errores;
+  assert.equal(sinFrente.length, 1);
+  assert.match(sinFrente[0], /Elegí de qué lado del dibujo está el FRENTE/);
+  canaleta.frente = 'izquierda';
+  assert.deepEqual(calcularRenglon(canaleta, datos).errores, []);
+  // Con una boqueta sola también.
+  const otra = nuevo('canaleta_americana');
+  otra.accesorios.boquetas = [{ tipo: 'boqueta', forma: 'redonda', diametroCm: 10, ubicacion: 'fondo', posicionCm: 50, largoBocaCm: 10 }];
+  assert.ok(calcularRenglon(otra, datos).errores.some((e) => /FRENTE/.test(e)));
+  // Las demás piezas no tienen frente.
   assert.equal(llevaFrente(nuevo('babeta_l_15')), false);
-  assert.equal(nuevo('babeta_l_15').frente, null);
-  // Una canaleta guardada antes de que existiera el dato: izquierda (lo que mostraba el 3D).
-  const vieja = nuevo('canaleta_nota_real');
-  delete vieja.frente;
-  assert.equal(frenteDe(vieja), 'izquierda');
+  assert.equal(necesitaFrente(nuevo('babeta_l_15')), false);
   assert.equal(otroLado('izquierda'), 'derecha');
+  // Sin elegir, el 3D se arma como antes (frente a la izquierda del dibujo).
+  assert.equal(frenteDe(canaleta), 'izquierda');
 });
 
 test('frente: importa cuando las puntas no son iguales (una sola tapa, tapas distintas o boquetas)', () => {
@@ -47,9 +62,10 @@ test('frente: importa cuando las puntas no son iguales (una sola tapa, tapas dis
 });
 
 test('frente: para el 3D, con el frente a la derecha del dibujo el perfil se espeja (misma pieza)', () => {
-  const izquierda = nuevo('canaleta_americana');
+  const izquierda = nuevo('canaleta_americana', { frente: 'izquierda' });
   assert.equal(renglonParaEl3d(izquierda), izquierda);
-  const derecha = nuevo('canaleta_nota_real', { largoCm: 300 });
+  assert.equal(renglonParaEl3d(nuevo('canaleta_americana')).frente, null); // sin elegir: igual que a la izquierda
+  const derecha = nuevo('canaleta_nota_real', { largoCm: 300, frente: 'derecha' });
   derecha.accesorios.tapaIzquierda = 'soldada';
   derecha.accesorios.boquetas = [{ tipo: 'boqueta', forma: 'redonda', diametroCm: 10, ubicacion: 'tapaIzquierda', alturaCm: 6, desplazamientoCm: 3 }];
   const para3d = renglonParaEl3d(derecha);
@@ -71,7 +87,7 @@ test('frente: para el 3D, con el frente a la derecha del dibujo el perfil se esp
 });
 
 test('frente: el dibujo 2D, la vista desde arriba y el detalle lo dicen', () => {
-  const canaleta = nuevo('canaleta_nota_real', { largoCm: 300 });
+  const canaleta = nuevo('canaleta_nota_real', { largoCm: 300, frente: 'derecha' });
   canaleta.accesorios.tapaIzquierda = 'soldada';
   const svg = svgDelPerfil(canaleta.perfil, { config, frente: 'derecha' });
   assert.match(svg, /data-frente="derecha"/);
@@ -85,6 +101,8 @@ test('frente: el dibujo 2D, la vista desde arriba y el detalle lo dicen', () => 
   const { principal, extras } = dibujosDeRenglon(canaleta, 'perfil', datos);
   assert.match(principal, /data-frente="derecha"/);
   assert.ok(textosDeSvg(extras).includes('FRENTE'));
+  // Sin elegir, el perfil no marca FRENTE (todavía no está definido).
+  assert.doesNotMatch(dibujosDeRenglon({ ...canaleta, frente: null }, 'perfil', datos).principal, /FRENTE/);
   // Una babeta no lleva frente.
   assert.doesNotMatch(dibujosDeRenglon(nuevo('babeta_l_15'), 'perfil', datos).principal, /FRENTE/);
 });

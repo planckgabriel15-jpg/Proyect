@@ -16,7 +16,7 @@ import { svgPendienteLateral } from './pendienteSvg.js';
 import { svgPlantaCanaleta } from './plantaCanaletaSvg.js';
 import { svgCaras, svgTapasConDetalle } from './carasSvg.js';
 import { perfilFinal } from '../logica/pendiente.js';
-import { llevaFrente, frenteDe } from '../logica/frente.js';
+import { frenteElegido } from '../logica/frente.js';
 
 /**
  * @param {object} renglon
@@ -33,7 +33,7 @@ export function dibujosDeRenglon(renglon, tipoDibujo, datos, pendiente = null) {
     config, ancho: 560, alto: tipoDibujo === 'pendiente' ? 250 : 340,
     ladoPintura: renglon.terminacion === 'P' ? renglon.ladoPintura : null,
     sinLeyendaPintura: true,
-    frente: llevaFrente(renglon) ? frenteDe(renglon) : null,
+    frente: frenteElegido(renglon),
   };
   let principal;
   if (tipoDibujo === 'pendiente') {
