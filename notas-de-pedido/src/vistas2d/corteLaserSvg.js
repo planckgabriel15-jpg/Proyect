@@ -2,7 +2,7 @@
 // corteLaserSvg.js
 // Vista DE FRENTE de una cara con corte láser: se ve la onda a lo largo de
 // la pieza, con la altura de onda, la separación entre valles y el ancho de
-// la cara acotados. Así el taller que hace el corte (tercerizado) sabe qué cortar.
+// la cara acotados. Así el taller que hace el corte (orden de láser) sabe qué cortar.
 // =============================================================
 
 import { generarBordeOndulado } from '../logica/corteLaser.js';
@@ -50,7 +50,7 @@ export function svgCorteLaser(tramo, numeroTramo, largoCm, config, ancho = 640, 
 
   const partes = [];
   partes.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ancho} ${alto}" class="laser-svg" role="img" aria-label="Vista de la cara con corte láser">`);
-  partes.push(`<text class="laser-titulo" x="8" y="18">Tramo ${numeroTramo} – corte láser ${escaparTexto(corte.tipo)} (tercerizado) – vista de frente${largo > largoMostrado ? ', se repite en todo el largo' : ''}</text>`);
+  partes.push(`<text class="laser-titulo" x="8" y="18">Tramo ${numeroTramo} – corte láser ${escaparTexto(corte.tipo)} (orden de láser) – vista de frente${largo > largoMostrado ? ', se repite en todo el largo' : ''}</text>`);
   partes.push(`<polygon class="laser-cara" points="${contorno.join(' ')}"/>`);
   // Línea de pliegue (abajo).
   partes.push(`<line class="laser-pliegue" x1="${X(0)}" y1="${Y(anchoCara)}" x2="${X(largoMostrado)}" y2="${Y(anchoCara)}"/>`);

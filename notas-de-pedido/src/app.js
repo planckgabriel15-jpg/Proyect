@@ -3,6 +3,7 @@
 // Arranque del programa y "router": según lo que va después de # en la
 // dirección se muestra una pantalla u otra.
 //   #inicio · #ingreso · #nota/<id> · #nota/nueva · #nota/repetir-<id> · #imprimir/<id>[/imprimir]
+//   #orden-laser/<id> (orden de producción para láser de una nota)
 //   #produccion[/<pestaña>] · #operario[/<id>] · #hoja-ruta/<operario|lote>/<id>/<día>
 //   #configuracion
 // Roles (sesión): comercial (carga notas), jefe de producción y operario.
@@ -16,6 +17,7 @@ import * as almacenamiento from './datos/almacenamiento.js';
 import { pantallaInicio, pantallaIngreso } from './pantallas/inicio.js';
 import { pantallaNota } from './pantallas/nota.js';
 import { pantallaImpresion } from './pantallas/impresion.js';
+import { pantallaOrdenLaser } from './pantallas/ordenLaser.js';
 import { pantallaProduccion } from './pantallas/produccion.js';
 import { pantallaConfiguracion } from './pantallas/configuracion.js';
 import { pantallaOperario } from './pantallas/operario.js';
@@ -84,6 +86,7 @@ async function mostrarPantalla() {
     if (ruta === '#ingreso') limpiarPantallaAnterior = await pantallaIngreso(principal);
     else if (ruta === '#nota') limpiarPantallaAnterior = await pantallaNota(principal, parametro || 'nueva');
     else if (ruta === '#imprimir') limpiarPantallaAnterior = await pantallaImpresion(principal, parametro, resto[0] === 'imprimir');
+    else if (ruta === '#orden-laser') limpiarPantallaAnterior = await pantallaOrdenLaser(principal, parametro);
     else if (ruta === '#produccion') limpiarPantallaAnterior = await pantallaProduccion(principal, parametro);
     else if (ruta === '#operario') limpiarPantallaAnterior = await pantallaOperario(principal, parametro);
     else if (ruta === '#hoja-ruta') limpiarPantallaAnterior = await pantallaHojaRuta(principal, parametro, resto[0], resto[1]);

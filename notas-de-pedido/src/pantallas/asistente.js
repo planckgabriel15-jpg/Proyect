@@ -37,6 +37,7 @@ import { estado } from './estado.js';
 import { medidasDibujables } from '../logica/fotoCalculo.js';
 import { esTrabajoEspecifico, tieneCroquis } from '../logica/dibujo.js';
 import { abrirCroquis } from './croquis.js';
+import { pasaPorLaser, destinoDespuesDelLaser } from '../logica/laser.js';
 import { svgDelCroquis } from '../vistas2d/croquisSvg.js';
 import * as almacenamiento from '../datos/almacenamiento.js';
 import { empresaDeNota, plantillasVisibles, plantillaEsDeEmpresa, listaEmpresas, tipoDeRenglon } from '../logica/empresas.js';
@@ -366,6 +367,8 @@ export function abrirAsistente(opciones) {
     panelMedidas.append(bloqueMaterial());
     // Código que no está en la tabla: la casilla "código pendiente" aparece sola, a la vista.
     panelMedidas.append(h('div', { class: 'zona-pendiente' }));
+    // Si algún tramo lleva corte láser: aviso de la orden de láser y a dónde va después (aparece sola).
+    panelMedidas.append(h('div', { class: 'zona-orden-laser' }));
 
     // --- Lo que se usa poco va plegado; se abre solo si ya tiene algo cargado ---
     if (esPlegada) {
@@ -772,6 +775,7 @@ export function abrirAsistente(opciones) {
     editor?.mostrarProblemas(resultado.problemasTramos);
     dibujar2d();
     dibujarZonaPendiente();
+    dibujarZonaLaser();
     marcarErroresEnCampos();
     actualizarPlegables();
     clearTimeout(temporizador3d);
@@ -834,6 +838,24 @@ export function abrirAsistente(opciones) {
     campo.closest('details')?.setAttribute('open', '');
     campo.scrollIntoView({ block: 'center', behavior: 'smooth' });
     campo.querySelector('input, select, textarea, button')?.focus();
+  }
+
+  /** Plegado con corte láser: va con orden de producción para láser (demora) y después al local o a producción. */
+  function dibujarZonaLaser() {
+    const zona = contenido.querySelector('.zona-orden-laser');
+    if (!zona) return;
+    if (!pasaPorLaser(borrador)) { zona.replaceChildren(); return; }
+    const destino = destinoDespuesDelLaser(borrador, nota, datos);
+    const elegido = borrador.despuesDelLaser === 'local' || borrador.despuesDelLaser === 'produccion' ? borrador.despuesDelLaser : null;
+    const opcion = (valor, texto) => h('button', {
+      type: 'button', role: 'radio', 'aria-checked': String(valor === elegido), class: `boton chico${valor === elegido ? ' elegido' : ''}`,
+      onclick: () => { borrador.despuesDelLaser = valor; actualizar(); },
+    }, texto);
+    zona.replaceChildren(h('div', { class: 'aviso-caja caja-laser', role: 'note' },
+      h('strong', {}, `Lleva corte láser: se genera una orden de producción para láser (demora ${datos.config.laser?.demoraDiasHabiles ?? 5} días hábiles).`),
+      h('div', {}, `Después del láser va a: ${destino.nombre} (${destino.motivo}).`),
+      h('div', { class: 'botonera', role: 'radiogroup', 'aria-label': 'Después del láser' },
+        opcion(null, 'Automático'), opcion('local', 'Al local de retiro'), opcion('produccion', 'A producción'))));
   }
 
   function dibujarZonaPendiente() {

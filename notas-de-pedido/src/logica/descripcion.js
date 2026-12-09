@@ -68,7 +68,7 @@ export function armarDescripcion(renglon, materiales, resultado) {
   // 2) Nombre de la pieza (con sus medidas, si la plantilla las pide)
   partes.push(completarTexto(renglon.textoDescripcion, renglon.parametros));
 
-  // 3) Corte láser (SUPUESTO: se agrega para que se vea que hay un trabajo tercerizado)
+  // 3) Corte láser (SUPUESTO: se agrega para que se vea que hay un trabajo que va con orden de láser)
   const tiposDeCorte = [...new Set((renglon.perfil?.tramos || [])
     .filter((t) => t.corteLaser)
     .map((t) => t.corteLaser.tipo))];

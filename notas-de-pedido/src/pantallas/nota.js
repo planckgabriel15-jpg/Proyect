@@ -33,6 +33,7 @@ import { svgDelPerfil } from '../vistas2d/perfilSvg.js';
 import { svgDeEspecial } from '../vistas2d/especialSvg.js';
 import { svgDelCroquis } from '../vistas2d/croquisSvg.js';
 import { llevaDibujo, tieneCroquis } from '../logica/dibujo.js';
+import { pasaPorLaser, destinoDespuesDelLaser, fechaListoDelLaser } from '../logica/laser.js';
 import { cargar3d } from '../vistas3d/cargar3d.js';
 
 /**
@@ -40,6 +41,9 @@ import { cargar3d } from '../vistas3d/cargar3d.js';
  * @param {string} notaId  id de la nota o "nueva"
  * @returns {Promise<() => void>} función para limpiar al salir de la pantalla
  */
+/** 'aaaa-mm-dd' → 'dd/mm'. */
+const fechaCortaDia = (dia) => { const [, m, d] = String(dia).split('-'); return `${d}/${m}`; };
+
 export async function pantallaNota(contenedor, notaId) {
   const { datos } = estado;
   let nota;
@@ -195,8 +199,9 @@ export async function pantallaNota(contenedor, notaId) {
   /** Resumen de lo que hay en "Entrega, prioridad e imagen 3D" (se ve aunque esté plegado). */
   const resumenOpciones = h('summary', {});
   function actualizarResumenOpciones() {
-    const [a, m, d] = String(fechaEntregaDe(nota, datos.produccion)).split('-');
-    resumenOpciones.textContent = `Entrega ${d}/${m}/${a}${nota.fechaEntrega ? '' : ' (automática)'} · ${nota.prioridad === 'urgente' ? 'URGENTE' : 'prioridad normal'} · ${OPCIONES_3D_NOTA.find((o) => o.valor === (nota.mostrar3d || 'auto'))?.texto || ''}`;
+    const [a, m, d] = String(fechaEntregaDe(nota, datos.produccion, datos)).split('-');
+    const conLaser = nota.renglones.some(pasaPorLaser);
+    resumenOpciones.textContent = `Entrega ${d}/${m}/${a}${nota.fechaEntrega ? '' : (conLaser ? ' (automática, con la demora del láser)' : ' (automática)')} · ${nota.prioridad === 'urgente' ? 'URGENTE' : 'prioridad normal'} · ${OPCIONES_3D_NOTA.find((o) => o.valor === (nota.mostrar3d || 'auto'))?.texto || ''}`;
   }
   for (const control of [campoEntrega, selectorPrioridad, selector3d]) control.addEventListener('change', actualizarResumenOpciones);
   actualizarResumenOpciones();
@@ -240,6 +245,7 @@ export async function pantallaNota(contenedor, notaId) {
   }
 
   function dibujarRenglones() {
+    actualizarResumenOpciones();
     listaRenglones.replaceChildren();
     if (!nota.renglones.length) {
       listaRenglones.append(h('p', { class: 'vacio' }, 'Todavía no hay piezas. Tocá "Agregar pieza".'));
@@ -292,7 +298,8 @@ export async function pantallaNota(contenedor, notaId) {
             diferencia && Math.abs(diferencia.diferencia) >= 0.005 ? h('div', {}, 'Consumo físico estimado (no cambia la cantidad): ', diferencia.texto) : null),
           r.errores.length ? h('div', { class: 'error' }, h('strong', {}, 'Falta: '), r.errores.slice(0, 2).join(' · '), r.errores.length > 2 ? ` (y ${r.errores.length - 2} más)` : '', ' ',
             h('button', { type: 'button', class: 'boton chico', onclick: () => editarRenglon(renglon) }, 'Corregir')) : null,
-          r.avisos.length ? h('div', { class: 'aviso' }, h('strong', {}, 'Aviso: '), r.avisos.join(' · ')) : null),
+          r.avisos.length ? h('div', { class: 'aviso' }, h('strong', {}, 'Aviso: '), r.avisos.join(' · ')) : null,
+          pasaPorLaser(renglon) ? h('div', { class: 'linea-laser' }, h('strong', {}, 'Láser: '), `orden de producción para láser (${datos.config.laser?.demoraDiasHabiles ?? 5} días hábiles, listo el ${fechaCortaDia(fechaListoDelLaser(nota, datos))}) · después va a ${destinoDespuesDelLaser(renglon, nota, datos).nombre}`) : null),
         h('div', { class: 'acciones-renglon' },
           h('button', { type: 'button', class: 'boton', onclick: () => editarRenglon(renglon) }, 'Editar'),
           h('button', { type: 'button', class: 'boton', onclick: () => duplicar(renglon) }, 'Duplicar'),
@@ -417,7 +424,7 @@ export async function pantallaNota(contenedor, notaId) {
     }
     // Emitir no se puede deshacer (le pone el número): se confirma acá mismo, sin cartel del navegador.
     const validacion = validarNota(nota, resultados);
-    validacion.avisos.unshift(...avisosDeNota(nota, todasLasNotas, diaDe(new Date())));
+    validacion.avisos.unshift(...avisosDeNota(nota, todasLasNotas, diaDe(new Date()), datos));
     const sucursal = datos.sucursales.find((s) => s.id === nota.sucursalId);
     const proximo = siguienteNumeroNP(contadores, nota.sucursalId);
     const confirmarBoton = h('button', { type: 'button', class: 'boton grande principal', onclick: () => emitirDeVerdad() }, 'Emitir e imprimir', etiquetaAtajo('Ctrl+Enter'));

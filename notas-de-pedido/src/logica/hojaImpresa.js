@@ -19,6 +19,15 @@
 
 import { datosDelRenglon, mostrar3d, medidasDibujables } from './fotoCalculo.js';
 import { llevaDibujo as llevaDibujoSegunRegla, tieneCroquis } from './dibujo.js';
+import { pasaPorLaser, destinoDespuesDelLaser, fechaListoDelLaser, fechaMinimaPorLaser, ordenDeLaser } from './laser.js';
+
+/** Con láser y sin fecha pedida: "desde dd/mm/aaaa" (lo que tarda la orden de láser). */
+function entregaPorLaser(nota, datos) {
+  const minima = fechaMinimaPorLaser(nota, datos);
+  if (!minima) return null;
+  const [a, m, d] = minima.split('-');
+  return `desde ${d}/${m}/${a} (láser)`;
+}
 import { leerNumero, formatearCorto, formatearFecha, formatearHora } from './numeros.js';
 import { empresaDeNota, identificadorDeNota, repartoPorPlanta, plantaDeRenglon, buscarPlanta } from './empresas.js';
 import { tienePendiente } from './pendiente.js';
@@ -122,6 +131,12 @@ export function armarRenglonDeHoja(renglon, indice, nota, datos, variasPlantas =
   if (!conDibujo && !renglon.sinMaterial && renglon.terminacion === 'P') {
     notas.push({ rotulo: 'Pintura', valor: `1 cara, ${String(renglon.ladoPintura || 'afuera').toUpperCase()}` });
   }
+  // Láser: va con orden de producción para láser y después al local o a producción.
+  if (pasaPorLaser(renglon)) {
+    const destino = destinoDespuesDelLaser(renglon, nota, datos);
+    const [, m, d] = fechaListoDelLaser(nota, datos).split('-');
+    notas.push({ rotulo: 'Láser', valor: `orden de producción para láser, listo el ${d}/${m}; después va a ${destino.nombre}` });
+  }
   if (renglon.observaciones) notas.push({ rotulo: 'Observaciones', valor: renglon.observaciones });
   if (variasPlantas) {
     const destino = plantaDeRenglon(renglon, nota, datos);
@@ -173,7 +188,9 @@ export function armarHoja(nota, datos) {
     factura: nota.factura || '—',
     cliente: nota.cliente || '—',
     // La entrega comprometida y la urgencia las usa producción: van una vez, en el encabezado, si se cargaron.
-    entrega: nota.fechaEntrega ? `${d}/${m}/${a}` : null,
+    entrega: nota.fechaEntrega ? `${d}/${m}/${a}` : entregaPorLaser(nota, datos),
+    // Si hay piezas con corte láser, se imprime además la orden de producción para láser.
+    ordenLaser: ordenDeLaser(nota, datos),
     urgente: nota.prioridad === 'urgente',
     renglones: (nota.renglones || []).map((renglon, i) => armarRenglonDeHoja(renglon, i, nota, datos, variasPlantas)),
     // La fecha ya está en el encabezado: en el pie va solo la hora de emisión.

@@ -621,3 +621,7 @@ details.plegable h3 { display: none; } /* el título ya está en el resumen */
   .croquis-contenido { padding: .5rem; }
   .croquis-herramientas .boton { padding: .3rem .45rem; font-size: .85rem; }
 }
+
+/* Plegado con corte láser: orden de producción para láser. */
+.caja-laser { border-color: #b36b00; background: #fff6e5; display: flex; flex-direction: column; gap: .3rem; margin-top: .5rem; }
+.linea-laser { font-size: .9rem; color: #7a4a00; }

@@ -49,7 +49,7 @@ test('2D: perfil vacío y miniatura', () => {
 test('vista de la cara con corte láser: acota onda, valles y ancho', () => {
   const tramo = { medidaCm: 12, corteLaser: { tipo: 'sinusoidal', alturaOndaCm: 3.6, separacionVallesCm: 7.6 } };
   const t = textos(svgCorteLaser(tramo, 3, 244, config));
-  assert.ok(t.some((x) => x.includes('Tramo 3') && x.includes('tercerizado')));
+  assert.ok(t.some((x) => x.includes('Tramo 3') && x.includes('orden de láser')));
   assert.ok(t.includes('onda 3,6'));
   assert.ok(t.includes('valles cada 7,6'));
   assert.ok(t.includes('12'));

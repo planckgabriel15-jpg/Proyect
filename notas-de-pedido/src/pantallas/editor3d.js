@@ -323,7 +323,7 @@ export function abrirEditor3d(opciones) {
     }
     partes.push(h('label', { class: 'campo-parametro' }, h('span', {}, 'Tipo'),
       selector(TIPOS_DE_TRAMO, tramo.tipo, { onchange: (e) => aplicar({ tipo: e.target.value }, true) })));
-    partes.push(h('label', { class: 'campo-parametro' }, h('span', {}, 'Corte láser (tercerizado)'),
+    partes.push(h('label', { class: 'campo-parametro' }, h('span', {}, 'Corte láser (va con orden de láser)'),
       selector([{ valor: '', texto: 'no' }, { valor: 'sinusoidal', texto: 'sinusoidal' }, { valor: 'trapezoidal', texto: 'trapezoidal' }], tramo.corteLaser?.tipo || '', {
         onchange: (e) => aplicar({ corteLaser: e.target.value ? crearCorteLaser(e.target.value, config) : null }, true),
       })));

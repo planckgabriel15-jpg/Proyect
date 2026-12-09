@@ -246,7 +246,7 @@ export function crearEditorTramos(opciones) {
       h('td', {}, ''),
       h('td', { colspan: 8 },
         h('div', { class: 'detalle-laser' },
-          h('span', {}, `Corte láser (tercerizado) del tramo ${indice + 1}:`),
+          h('span', {}, `Corte láser (va con orden de láser) del tramo ${indice + 1}:`),
           h('label', {}, 'Altura de onda (cm) ',
             h('input', {
               type: 'text', inputmode: 'decimal', class: 'campo-angulo', value: String(corte.alturaOndaCm).replace('.', ','),

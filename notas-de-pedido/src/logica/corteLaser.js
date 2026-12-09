@@ -150,7 +150,7 @@ export function generarBordeOndulado(largoCm, corte, config, puntosPorOnda = 24)
   return puntos;
 }
 
-/** Texto corto para la nota: "corte láser sinusoidal: onda 3,6 cm, valles cada 7,6 cm (tercerizado)". */
+/** Texto corto para la nota: "corte láser sinusoidal: onda 3,6 cm, valles cada 7,6 cm (orden de láser)". */
 export function describirCorteLaser(corte) {
-  return `corte láser ${corte.tipo}: onda ${formatearCorto(leerNumero(corte.alturaOndaCm))} cm, valles cada ${formatearCorto(leerNumero(corte.separacionVallesCm))} cm (tercerizado)`;
+  return `corte láser ${corte.tipo}: onda ${formatearCorto(leerNumero(corte.alturaOndaCm))} cm, valles cada ${formatearCorto(leerNumero(corte.separacionVallesCm))} cm (orden de láser)`;
 }

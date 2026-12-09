@@ -89,5 +89,5 @@ test('descripción del renglón y texto del corte', () => {
   assert.equal(r.descripcion, '2,44 mts cumbrera 20x20 c/ corte láser sinusoidal pp rojo teja D40 CH 25');
   assert.equal(r.codigo.codigo, 'CG05P40'); // cumbrera 20x20: D40 → banda D40 (antes 60)
   assert.equal(describirCorteLaser({ tipo: 'sinusoidal', alturaOndaCm: 3.6, separacionVallesCm: 7.6 }),
-    'corte láser sinusoidal: onda 3,6 cm, valles cada 7,6 cm (tercerizado)');
+    'corte láser sinusoidal: onda 3,6 cm, valles cada 7,6 cm (orden de láser)');
 });

@@ -140,3 +140,8 @@
 .hoja-croquis svg { width: 100%; height: auto; max-height: 95mm; }
 
 .hoja-codigos-provisorios { font-size: 8.5pt; margin: 2mm 0 0; font-style: italic; }
+
+/* Orden de producción para láser */
+.orden-laser-dibujos { display: grid; grid-template-columns: 1fr 1.2fr; gap: 3mm; align-items: start; }
+.orden-laser-dibujos svg { width: 100%; height: auto; max-height: 70mm; }
+@media (max-width: 700px) { .orden-laser-dibujos { grid-template-columns: 1fr; } }

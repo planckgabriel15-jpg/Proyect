@@ -19,6 +19,7 @@ import { calcularRenglon } from './calculoRenglon.js';
 import { cantidadDeLaNota, consumoFisico } from './chapas.js';
 import { ahorroEntre } from './agrupamiento.js';
 import { empresaDeNota, plantaDeRenglon, maquinaEnPlanta } from './empresas.js';
+import { pasaPorLaser, destinoDespuesDelLaser, fechaListoDelLaser, fechaMinimaPorLaser } from './laser.js';
 
 export const PRIORIDADES = [
   { valor: 'normal', texto: 'Normal' },
@@ -35,32 +36,9 @@ export const ESTADOS = [
 
 // ---------- fechas ----------
 
-/** 'aaaa-mm-dd' de una fecha (hora local). */
-export function diaDe(fecha) {
-  const f = fecha instanceof Date ? fecha : new Date(fecha);
-  return `${f.getFullYear()}-${String(f.getMonth() + 1).padStart(2, '0')}-${String(f.getDate()).padStart(2, '0')}`;
-}
-
-function fechaLocal(dia) {
-  const [a, m, d] = dia.split('-').map(Number);
-  return new Date(a, m - 1, d);
-}
-
-export function esHabil(dia, diasHabiles = [1, 2, 3, 4, 5]) {
-  return diasHabiles.includes(fechaLocal(dia).getDay());
-}
-
-/** Suma n días hábiles a 'aaaa-mm-dd' (n = 0 → el mismo día si es hábil, si no el siguiente). */
-export function sumarDiasHabiles(dia, n, diasHabiles = [1, 2, 3, 4, 5]) {
-  const f = fechaLocal(dia);
-  while (!diasHabiles.includes(f.getDay())) f.setDate(f.getDate() + 1);
-  let quedan = n;
-  while (quedan > 0) {
-    f.setDate(f.getDate() + 1);
-    if (diasHabiles.includes(f.getDay())) quedan -= 1;
-  }
-  return diaDe(f);
-}
+// diaDe, esHabil y sumarDiasHabiles están en dias.js (los usa también laser.js); se re-exportan acá.
+export { diaDe, esHabil, sumarDiasHabiles } from './dias.js';
+import { diaDe, sumarDiasHabiles, fechaLocal } from './dias.js';
 
 /** Días hábiles desde hoy hasta la fecha (negativo si ya pasó). */
 export function diasHabilesHasta(hoy, dia, diasHabiles = [1, 2, 3, 4, 5]) {
@@ -91,10 +69,13 @@ export function claveDePeriodo(dia, periodo) {
 }
 
 /** Fecha de entrega de la nota: la pedida o, si no tiene, la emisión + plazo por defecto (días hábiles). */
-export function fechaEntregaDe(nota, prod) {
+export function fechaEntregaDe(nota, prod, datos = null) {
   if (nota.fechaEntrega) return nota.fechaEntrega;
   const base = diaDe(nota.fechaEmision || nota.fechaCreacion || new Date());
-  return sumarDiasHabiles(base, prod.plazoPorDefectoDiasHabiles ?? 5, prod.diasHabiles);
+  const porDefecto = sumarDiasHabiles(base, prod.plazoPorDefectoDiasHabiles ?? 5, prod.diasHabiles);
+  // Si algo pasa por láser, no antes de que el láser lo tenga listo (y vuelva de producción, si vuelve).
+  const porLaser = datos ? fechaMinimaPorLaser(nota, { ...datos, produccion: prod }) : null;
+  return porLaser && porLaser > porDefecto ? porLaser : porDefecto;
 }
 
 // ---------- registro de producción ----------
@@ -266,8 +247,9 @@ export function armarTrabajos(notas, registros, { datos, modelo, prod }) {
     if (nota.estado !== 'emitida') continue;
     const registro = registros[nota.id] || registroVacio(nota.id, nota.demo);
     const tiempoNota = tiempoDeNota(nota, datos, modelo);
-    const fechaEntrega = fechaEntregaDe(nota, prod);
+    const fechaEntrega = fechaEntregaDe(nota, prod, datos);
     const empresa = empresaDeNota(nota, datos);
+    const fechaLaser = fechaListoDelLaser(nota, { ...datos, produccion: prod });
     nota.renglones.forEach((renglon, i) => {
       const resultado = calcularRenglon(renglon, datos);
       const tiempo = tiempoNota.renglones[i];
@@ -276,7 +258,70 @@ export function armarTrabajos(notas, registros, { datos, modelo, prod }) {
       const planta = plantaDeRenglon(renglon, nota, datos);
       const setupComponentesMin = {};
       for (const [id, s] of Object.entries(tiempo.setupComponentesS || {})) setupComponentesMin[id] = s / 60;
+      // Pasa por láser: primero la ORDEN DE LÁSER (en la planta del láser). Si sale terminado va al local
+      // (ese es todo su trabajo); si le falta algo, vuelve a producción y se hace recién cuando llega.
+      const laser = pasaPorLaser(renglon) ? destinoDespuesDelLaser(renglon, nota, datos) : null;
+      const configLaser = datos.config.laser || {};
+      const plantaLaser = configLaser.plantaId || planta.plantaId;
+      const piezas = leerNumero(renglon.cantidad) || 0;
+      const base = {
+        notaId: nota.id,
+        indice: i,
+        numeroNota: nota.numero,
+        cliente: nota.cliente,
+        sucursalId: nota.sucursalId,
+        demo: Boolean(nota.demo),
+        descripcion: renglon.calculado?.descripcion || resultado.descripcion,
+        piezas,
+        cantidad: cantidadDeLaNota(renglon, resultado, datos.config),
+        fechaEntrega,
+        prioridad: nota.prioridad || 'normal',
+        orden: registro.orden,
+        empresaId: empresa?.id || null,
+        tiempoValido: tiempo.fuente !== 'error',
+        estadoTiempo: tiempo.estado,
+        operarios: tiempo.operarios,
+        atributos: atributosDeTrabajo(renglon, resultado, tiempo, datos, modelo),
+        renglon,
+        resultado,
+      };
+      const registrado = (id) => {
+        const x = registro.renglones[id] || {};
+        return {
+          operarioId: x.operarioId || null, fecha: x.fecha || null, turno: x.turno || null, loteId: x.loteId || null,
+          hecha: Boolean(x.hecha), horaHecha: x.horaHecha || null, cronometro: estadoDelCronometro(x),
+          tiempoEstandarMin: x.tiempoEstandarMin ?? null, tiempoRealMin: x.tiempoRealMin ?? null, origenReal: x.origenReal || null,
+        };
+      };
+      if (laser) {
+        const terminaEnLaser = laser.tipo === 'local';
+        const minutosLaser = terminaEnLaser
+          ? tiempo.totalEstandarS / 60 + pedidoMin
+          : (configLaser.minutosPreparacion ?? 15) + piezas * (configLaser.minutosPorPieza ?? 5);
+        const id = terminaEnLaser ? renglon.id : `${renglon.id}#laser`;
+        trabajos.push({
+          ...base,
+          clave: `${nota.id}/${id}`,
+          renglonId: id,
+          etapa: 'laser',
+          descripcion: `LÁSER · ${base.descripcion} → después: ${laser.nombre}`,
+          destinoDespuesDelLaser: laser,
+          planta: plantaLaser,
+          maquina: configLaser.maquinaId || maquinaEnPlanta(tiempo.maquina, plantaLaser, prod, 'fabrica'),
+          minutos: minutosLaser,
+          setupMin: terminaEnLaser ? tiempo.setupEstandarS / 60 : (configLaser.minutosPreparacion ?? 15),
+          setupComponentesMin: {},
+          pedidoMin: terminaEnLaser ? pedidoMin : 0,
+          // El láser tiene hasta este día (la demora de la orden).
+          fechaLimiteLaser: fechaLaser,
+          ...registrado(id),
+        });
+        if (terminaEnLaser) return;
+      }
       trabajos.push({
+        ...base,
+        // Si viene del láser, producción no lo puede empezar antes de que llegue.
+        disponibleDesde: laser ? fechaLaser : null,
         clave: `${nota.id}/${renglon.id}`,
         notaId: nota.id,
         renglonId: renglon.id,
@@ -462,10 +507,13 @@ export function asignarAutomaticamente(lotes, trabajosAsignados, prod, operarios
     const minutos = pendientes.reduce((s, t) => s + (t.minutosEnLote ?? t.minutos), 0);
     const candidatos = activos.filter((o) => o.maquinas.includes(lote.resumen.maquina));
     if (!candidatos.length) continue;
+    // Lo que vuelve del láser no se puede programar antes de que llegue.
+    const llega = pendientes.map((t) => t.disponibleDesde).filter(Boolean).sort().pop();
+    const inicio = llega && llega > desde ? llega : desde;
     let mejor = null;
     for (const op of candidatos) {
       const capacidad = capacidadDeOperario(op, prod);
-      let dia = sumarDiasHabiles(desde, 0, prod.diasHabiles);
+      let dia = sumarDiasHabiles(inicio, 0, prod.diasHabiles);
       for (let intentos = 0; intentos < 60; intentos++) {
         const libre = capacidad - usado(op.id, dia);
         if (libre >= Math.min(minutos, capacidad)) break;

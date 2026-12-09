@@ -9,6 +9,7 @@
 import { leerNumero, formatearNumero, formatearCorto } from './numeros.js';
 import { giroEnTramo, TIPOS_DE_TRAMO } from './geometria.js';
 import { validarCorteLaser } from './corteLaser.js';
+import { fechaMinimaPorLaser } from './laser.js';
 
 export const AVISO_EMPALME = 'Supera el largo de la chapa (2,44 m): requiere empalme';
 
@@ -150,8 +151,14 @@ export function validarCantidadRazonable(renglon, config) {
  * @param {string} hoy  'aaaa-mm-dd'
  * @returns {string[]}
  */
-export function avisosDeNota(nota, otrasNotas = [], hoy = null) {
+export function avisosDeNota(nota, otrasNotas = [], hoy = null, datos = null) {
   const avisos = [];
+  // Láser: la orden tarda unos días; una entrega pedida antes no se puede cumplir.
+  const minimaLaser = datos ? fechaMinimaPorLaser(nota, datos) : null;
+  if (minimaLaser && nota.fechaEntrega && nota.fechaEntrega < minimaLaser) {
+    const [a, m, d] = minimaLaser.split('-');
+    avisos.push(`Lleva corte láser: no se puede entregar antes del ${d}/${m}/${a} (orden de láser de ${datos.config?.laser?.demoraDiasHabiles ?? 5} días hábiles)`);
+  }
   if (nota.fechaEntrega && hoy && nota.fechaEntrega < hoy) {
     const [a, m, d] = nota.fechaEntrega.split('-');
     avisos.push(`La fecha de entrega (${d}/${m}/${a}) ya pasó: ¿está bien?`);

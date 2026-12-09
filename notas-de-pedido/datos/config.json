@@ -1,9 +1,10 @@
 {
   "_leeme": "Parámetros del negocio. Los que dicen SUPUESTO están en PENDIENTES.md y hay que confirmarlos con la empresa.",
   "bandas": {
-    "_leeme": "Bandas de desarrollo (sección 5.3, corregida por el área comercial el 09/12/2026): D10, D20, D24, D30, D40, D50, D61, D70 y de 10 en 10 hasta D120. El desarrollo va a la primera banda que lo contiene (D36,5 → D40; D47 → D50; D60 → D61). Más de 120: no entra en la chapa (requiere soldar). El número de la banda es el del código (CG05P40).",
+    "_leeme": "Bandas de desarrollo (sección 5.3, corregida por el área comercial el 09/12/2026): D10, D15, D20, D24, D30, D40, D50, D61, D70 y de 10 en 10 hasta D120. El desarrollo va a la primera banda que lo contiene (D14 → D15; D36,5 → D40; D47 → D50; D60 → D61). Más de 120: no entra en la chapa (requiere soldar). El número de la banda es el del código (CG05P40).",
     "lista": [
       10,
+      15,
       20,
       24,
       30,
@@ -179,5 +180,18 @@
   "_digitosNumeroNP": "El número de la nota se imprime con ceros adelante, como en el talonario (0011506).",
   "_ladosPintura": "Una sola cara pintada (pedido del área comercial, 09/12/2026: no se prepinta de los dos lados). En pantalla se elige mirando el dibujo: la cara pintada queda marcada y \"Pintar la otra cara\" la cambia.",
   "codigosProvisorios": true,
-  "_codigosProvisorios": "true mientras no esté cargada la lista de códigos de la empresa: la nota y la hoja avisan en una línea que los códigos son provisorios. Poner false cuando se importe la lista real."
+  "_codigosProvisorios": "true mientras no esté cargada la lista de códigos de la empresa: la nota y la hoja avisan en una línea que los códigos son provisorios. Poner false cuando se importe la lista real.",
+  "laser": {
+    "_leeme": "Plegados con corte láser (pedido del área comercial, 09/12/2026): se genera una ORDEN DE PRODUCCIÓN PARA LÁSER; el láser tarda unos días y después manda la pieza al local de retiro (si quedó terminada) o a producción (si le falta algún trabajo).",
+    "demoraDiasHabiles": 5,
+    "_demoraDiasHabiles": "Demora del láser: 5 días (dicho por el área comercial). [SUPUESTO] que son días hábiles.",
+    "plantaId": "planta_gtec",
+    "maquinaId": "gtec_laser",
+    "_plantaId": "[A CONFIRMAR] Quién hace el corte láser. Se supone G-TEC (tiene corte láser y plegado CNC).",
+    "diasDeProduccionDespues": 2,
+    "_diasDeProduccionDespues": "[SUPUESTO] Días hábiles que agrega producción cuando la pieza vuelve del láser para un trabajo extra (tapas, boquetas, cortes, uniones).",
+    "minutosPreparacion": 15,
+    "minutosPorPieza": 5,
+    "_minutos": "[SUPUESTO] Tiempo de la etapa de láser cuando después la pieza sigue en producción (sin estudio de tiempos)."
+  }
 }
