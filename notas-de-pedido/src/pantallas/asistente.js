@@ -800,7 +800,7 @@ export function abrirAsistente(opciones) {
         h('span', { class: 'resultado-dato' }, 'Desarrollo ',
           h('strong', {}, r.porUnidad ? 'por unidad' : (r.desarrolloCm > 0 ? `D = ${formatearCorto(r.desarrolloCm, 1)} cm${r.desarrolloEsManual ? ' (a mano)' : ''}` : '—')),
           r.porUnidad ? null : h('span', { class: 'texto-chico' }, ` (${r.formulaDesarrollo})`)),
-        h('span', { class: 'resultado-dato' }, 'Banda ', h('strong', {}, r.banda.numero ? `${r.banda.nombre} (${r.banda.numero})` : r.banda.nombre)),
+        h('span', { class: 'resultado-dato' }, 'Banda ', h('strong', {}, r.banda.numero ? `D${r.banda.numero}` : r.banda.nombre)),
         ...r.codigosAdicionales.map((c) => h('span', { class: 'resultado-dato codigo-extra' }, `+ ${c.codigo} x${c.cantidad} (${c.descripcion})`))),
       avisos.length ? h('ul', { class: 'lista-mensajes' }, avisos.map((m) => h('li', { class: 'aviso' }, h('strong', {}, 'Aviso: '), m))) : null);
     const faltan = errores.length ? h('ul', { class: 'lista-faltantes' }, errores.slice(0, 4).map((p) => h('li', {},

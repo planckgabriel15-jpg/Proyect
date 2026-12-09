@@ -4,6 +4,30 @@
     "material": "CG",
     "espesor": "03",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CG03N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CG03N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CG03N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CG03N30"
   },
@@ -12,8 +36,64 @@
     "material": "CG",
     "espesor": "03",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CG03N60"
+    "banda": "40",
+    "codigo": "CG03N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CG03N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CG03N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CG03N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CG03N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CG03N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CG03N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CG03N110"
   },
   {
     "elemento": "*",
@@ -28,6 +108,30 @@
     "material": "CG",
     "espesor": "03",
     "terminacion": "P",
+    "banda": "10",
+    "codigo": "CG03P10"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "P",
+    "banda": "20",
+    "codigo": "CG03P20"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "P",
+    "banda": "24",
+    "codigo": "CG03P24"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "P",
     "banda": "30",
     "codigo": "CG03P30"
   },
@@ -36,8 +140,64 @@
     "material": "CG",
     "espesor": "03",
     "terminacion": "P",
-    "banda": "60",
-    "codigo": "CG03P60"
+    "banda": "40",
+    "codigo": "CG03P40"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "P",
+    "banda": "50",
+    "codigo": "CG03P50"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "P",
+    "banda": "61",
+    "codigo": "CG03P61"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "P",
+    "banda": "70",
+    "codigo": "CG03P70"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "P",
+    "banda": "80",
+    "codigo": "CG03P80"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "P",
+    "banda": "90",
+    "codigo": "CG03P90"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "P",
+    "banda": "100",
+    "codigo": "CG03P100"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "03",
+    "terminacion": "P",
+    "banda": "110",
+    "codigo": "CG03P110"
   },
   {
     "elemento": "*",
@@ -52,6 +212,30 @@
     "material": "CG",
     "espesor": "036",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CG036N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CG036N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CG036N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CG036N30"
   },
@@ -60,8 +244,64 @@
     "material": "CG",
     "espesor": "036",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CG036N60"
+    "banda": "40",
+    "codigo": "CG036N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CG036N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CG036N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CG036N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CG036N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CG036N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CG036N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CG036N110"
   },
   {
     "elemento": "*",
@@ -76,6 +316,30 @@
     "material": "CG",
     "espesor": "036",
     "terminacion": "P",
+    "banda": "10",
+    "codigo": "CG036P10"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "P",
+    "banda": "20",
+    "codigo": "CG036P20"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "P",
+    "banda": "24",
+    "codigo": "CG036P24"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "P",
     "banda": "30",
     "codigo": "CG036P30"
   },
@@ -84,8 +348,64 @@
     "material": "CG",
     "espesor": "036",
     "terminacion": "P",
-    "banda": "60",
-    "codigo": "CG036P60"
+    "banda": "40",
+    "codigo": "CG036P40"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "P",
+    "banda": "50",
+    "codigo": "CG036P50"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "P",
+    "banda": "61",
+    "codigo": "CG036P61"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "P",
+    "banda": "70",
+    "codigo": "CG036P70"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "P",
+    "banda": "80",
+    "codigo": "CG036P80"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "P",
+    "banda": "90",
+    "codigo": "CG036P90"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "P",
+    "banda": "100",
+    "codigo": "CG036P100"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "036",
+    "terminacion": "P",
+    "banda": "110",
+    "codigo": "CG036P110"
   },
   {
     "elemento": "*",
@@ -100,6 +420,30 @@
     "material": "CG",
     "espesor": "04",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CG04N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CG04N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CG04N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CG04N30"
   },
@@ -108,8 +452,64 @@
     "material": "CG",
     "espesor": "04",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CG04N60"
+    "banda": "40",
+    "codigo": "CG04N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CG04N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CG04N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CG04N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CG04N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CG04N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CG04N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CG04N110"
   },
   {
     "elemento": "*",
@@ -124,6 +524,30 @@
     "material": "CG",
     "espesor": "04",
     "terminacion": "P",
+    "banda": "10",
+    "codigo": "CG04P10"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "P",
+    "banda": "20",
+    "codigo": "CG04P20"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "P",
+    "banda": "24",
+    "codigo": "CG04P24"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "P",
     "banda": "30",
     "codigo": "CG04P30"
   },
@@ -132,8 +556,64 @@
     "material": "CG",
     "espesor": "04",
     "terminacion": "P",
-    "banda": "60",
-    "codigo": "CG04P60"
+    "banda": "40",
+    "codigo": "CG04P40"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "P",
+    "banda": "50",
+    "codigo": "CG04P50"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "P",
+    "banda": "61",
+    "codigo": "CG04P61"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "P",
+    "banda": "70",
+    "codigo": "CG04P70"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "P",
+    "banda": "80",
+    "codigo": "CG04P80"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "P",
+    "banda": "90",
+    "codigo": "CG04P90"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "P",
+    "banda": "100",
+    "codigo": "CG04P100"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "04",
+    "terminacion": "P",
+    "banda": "110",
+    "codigo": "CG04P110"
   },
   {
     "elemento": "*",
@@ -148,6 +628,30 @@
     "material": "CG",
     "espesor": "05",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CG05N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CG05N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CG05N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CG05N30"
   },
@@ -156,8 +660,64 @@
     "material": "CG",
     "espesor": "05",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CG05N60"
+    "banda": "40",
+    "codigo": "CG05N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CG05N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CG05N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CG05N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CG05N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CG05N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CG05N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CG05N110"
   },
   {
     "elemento": "*",
@@ -172,6 +732,30 @@
     "material": "CG",
     "espesor": "05",
     "terminacion": "P",
+    "banda": "10",
+    "codigo": "CG05P10"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "P",
+    "banda": "20",
+    "codigo": "CG05P20"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "P",
+    "banda": "24",
+    "codigo": "CG05P24"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "P",
     "banda": "30",
     "codigo": "CG05P30"
   },
@@ -180,8 +764,64 @@
     "material": "CG",
     "espesor": "05",
     "terminacion": "P",
-    "banda": "60",
-    "codigo": "CG05P60"
+    "banda": "40",
+    "codigo": "CG05P40"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "P",
+    "banda": "50",
+    "codigo": "CG05P50"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "P",
+    "banda": "61",
+    "codigo": "CG05P61"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "P",
+    "banda": "70",
+    "codigo": "CG05P70"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "P",
+    "banda": "80",
+    "codigo": "CG05P80"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "P",
+    "banda": "90",
+    "codigo": "CG05P90"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "P",
+    "banda": "100",
+    "codigo": "CG05P100"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "05",
+    "terminacion": "P",
+    "banda": "110",
+    "codigo": "CG05P110"
   },
   {
     "elemento": "*",
@@ -196,6 +836,30 @@
     "material": "CG",
     "espesor": "06",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CG06N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CG06N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CG06N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CG06N30"
   },
@@ -204,8 +868,64 @@
     "material": "CG",
     "espesor": "06",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CG06N60"
+    "banda": "40",
+    "codigo": "CG06N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CG06N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CG06N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CG06N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CG06N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CG06N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CG06N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CG06N110"
   },
   {
     "elemento": "*",
@@ -220,6 +940,30 @@
     "material": "CG",
     "espesor": "06",
     "terminacion": "P",
+    "banda": "10",
+    "codigo": "CG06P10"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "P",
+    "banda": "20",
+    "codigo": "CG06P20"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "P",
+    "banda": "24",
+    "codigo": "CG06P24"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "P",
     "banda": "30",
     "codigo": "CG06P30"
   },
@@ -228,8 +972,64 @@
     "material": "CG",
     "espesor": "06",
     "terminacion": "P",
-    "banda": "60",
-    "codigo": "CG06P60"
+    "banda": "40",
+    "codigo": "CG06P40"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "P",
+    "banda": "50",
+    "codigo": "CG06P50"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "P",
+    "banda": "61",
+    "codigo": "CG06P61"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "P",
+    "banda": "70",
+    "codigo": "CG06P70"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "P",
+    "banda": "80",
+    "codigo": "CG06P80"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "P",
+    "banda": "90",
+    "codigo": "CG06P90"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "P",
+    "banda": "100",
+    "codigo": "CG06P100"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "06",
+    "terminacion": "P",
+    "banda": "110",
+    "codigo": "CG06P110"
   },
   {
     "elemento": "*",
@@ -244,6 +1044,30 @@
     "material": "CG",
     "espesor": "07",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CG07N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CG07N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CG07N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CG07N30"
   },
@@ -252,8 +1076,64 @@
     "material": "CG",
     "espesor": "07",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CG07N60"
+    "banda": "40",
+    "codigo": "CG07N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CG07N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CG07N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CG07N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CG07N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CG07N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CG07N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CG07N110"
   },
   {
     "elemento": "*",
@@ -268,6 +1148,30 @@
     "material": "CG",
     "espesor": "07",
     "terminacion": "P",
+    "banda": "10",
+    "codigo": "CG07P10"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "P",
+    "banda": "20",
+    "codigo": "CG07P20"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "P",
+    "banda": "24",
+    "codigo": "CG07P24"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "P",
     "banda": "30",
     "codigo": "CG07P30"
   },
@@ -276,8 +1180,64 @@
     "material": "CG",
     "espesor": "07",
     "terminacion": "P",
-    "banda": "60",
-    "codigo": "CG07P60"
+    "banda": "40",
+    "codigo": "CG07P40"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "P",
+    "banda": "50",
+    "codigo": "CG07P50"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "P",
+    "banda": "61",
+    "codigo": "CG07P61"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "P",
+    "banda": "70",
+    "codigo": "CG07P70"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "P",
+    "banda": "80",
+    "codigo": "CG07P80"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "P",
+    "banda": "90",
+    "codigo": "CG07P90"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "P",
+    "banda": "100",
+    "codigo": "CG07P100"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "07",
+    "terminacion": "P",
+    "banda": "110",
+    "codigo": "CG07P110"
   },
   {
     "elemento": "*",
@@ -292,6 +1252,30 @@
     "material": "CG",
     "espesor": "09",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CG09N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CG09N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CG09N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CG09N30"
   },
@@ -300,8 +1284,64 @@
     "material": "CG",
     "espesor": "09",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CG09N60"
+    "banda": "40",
+    "codigo": "CG09N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CG09N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CG09N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CG09N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CG09N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CG09N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CG09N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CG09N110"
   },
   {
     "elemento": "*",
@@ -316,6 +1356,30 @@
     "material": "CG",
     "espesor": "09",
     "terminacion": "P",
+    "banda": "10",
+    "codigo": "CG09P10"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "P",
+    "banda": "20",
+    "codigo": "CG09P20"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "P",
+    "banda": "24",
+    "codigo": "CG09P24"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "P",
     "banda": "30",
     "codigo": "CG09P30"
   },
@@ -324,8 +1388,64 @@
     "material": "CG",
     "espesor": "09",
     "terminacion": "P",
-    "banda": "60",
-    "codigo": "CG09P60"
+    "banda": "40",
+    "codigo": "CG09P40"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "P",
+    "banda": "50",
+    "codigo": "CG09P50"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "P",
+    "banda": "61",
+    "codigo": "CG09P61"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "P",
+    "banda": "70",
+    "codigo": "CG09P70"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "P",
+    "banda": "80",
+    "codigo": "CG09P80"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "P",
+    "banda": "90",
+    "codigo": "CG09P90"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "P",
+    "banda": "100",
+    "codigo": "CG09P100"
+  },
+  {
+    "elemento": "*",
+    "material": "CG",
+    "espesor": "09",
+    "terminacion": "P",
+    "banda": "110",
+    "codigo": "CG09P110"
   },
   {
     "elemento": "*",
@@ -340,6 +1460,30 @@
     "material": "CZ",
     "espesor": "03",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CZ03N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CZ03N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CZ03N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "03",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CZ03N30"
   },
@@ -348,8 +1492,64 @@
     "material": "CZ",
     "espesor": "03",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CZ03N60"
+    "banda": "40",
+    "codigo": "CZ03N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CZ03N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CZ03N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CZ03N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CZ03N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CZ03N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CZ03N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CZ03N110"
   },
   {
     "elemento": "*",
@@ -364,6 +1564,30 @@
     "material": "CZ",
     "espesor": "036",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CZ036N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CZ036N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CZ036N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "036",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CZ036N30"
   },
@@ -372,8 +1596,64 @@
     "material": "CZ",
     "espesor": "036",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CZ036N60"
+    "banda": "40",
+    "codigo": "CZ036N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CZ036N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CZ036N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CZ036N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CZ036N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CZ036N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CZ036N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CZ036N110"
   },
   {
     "elemento": "*",
@@ -388,6 +1668,30 @@
     "material": "CZ",
     "espesor": "04",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CZ04N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CZ04N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CZ04N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "04",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CZ04N30"
   },
@@ -396,8 +1700,64 @@
     "material": "CZ",
     "espesor": "04",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CZ04N60"
+    "banda": "40",
+    "codigo": "CZ04N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CZ04N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CZ04N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CZ04N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CZ04N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CZ04N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CZ04N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CZ04N110"
   },
   {
     "elemento": "*",
@@ -412,6 +1772,30 @@
     "material": "CZ",
     "espesor": "05",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CZ05N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CZ05N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CZ05N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "05",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CZ05N30"
   },
@@ -420,8 +1804,64 @@
     "material": "CZ",
     "espesor": "05",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CZ05N60"
+    "banda": "40",
+    "codigo": "CZ05N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CZ05N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CZ05N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CZ05N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CZ05N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CZ05N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CZ05N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CZ05N110"
   },
   {
     "elemento": "*",
@@ -436,6 +1876,30 @@
     "material": "CZ",
     "espesor": "06",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CZ06N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CZ06N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CZ06N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "06",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CZ06N30"
   },
@@ -444,8 +1908,64 @@
     "material": "CZ",
     "espesor": "06",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CZ06N60"
+    "banda": "40",
+    "codigo": "CZ06N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CZ06N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CZ06N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CZ06N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CZ06N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CZ06N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CZ06N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CZ06N110"
   },
   {
     "elemento": "*",
@@ -460,6 +1980,30 @@
     "material": "CZ",
     "espesor": "07",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CZ07N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CZ07N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CZ07N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "07",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CZ07N30"
   },
@@ -468,8 +2012,64 @@
     "material": "CZ",
     "espesor": "07",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CZ07N60"
+    "banda": "40",
+    "codigo": "CZ07N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CZ07N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CZ07N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CZ07N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CZ07N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CZ07N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CZ07N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CZ07N110"
   },
   {
     "elemento": "*",
@@ -484,6 +2084,30 @@
     "material": "CZ",
     "espesor": "09",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CZ09N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CZ09N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CZ09N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "09",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CZ09N30"
   },
@@ -492,8 +2116,64 @@
     "material": "CZ",
     "espesor": "09",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CZ09N60"
+    "banda": "40",
+    "codigo": "CZ09N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CZ09N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CZ09N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CZ09N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CZ09N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CZ09N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CZ09N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CZ",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CZ09N110"
   },
   {
     "elemento": "*",
@@ -508,6 +2188,30 @@
     "material": "IN",
     "espesor": "03",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "IN03N10"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "IN03N20"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "IN03N24"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "03",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "IN03N30"
   },
@@ -516,8 +2220,64 @@
     "material": "IN",
     "espesor": "03",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "IN03N60"
+    "banda": "40",
+    "codigo": "IN03N40"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "IN03N50"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "IN03N61"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "IN03N70"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "IN03N80"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "IN03N90"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "IN03N100"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "IN03N110"
   },
   {
     "elemento": "*",
@@ -532,6 +2292,30 @@
     "material": "IN",
     "espesor": "036",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "IN036N10"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "IN036N20"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "IN036N24"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "036",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "IN036N30"
   },
@@ -540,8 +2324,64 @@
     "material": "IN",
     "espesor": "036",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "IN036N60"
+    "banda": "40",
+    "codigo": "IN036N40"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "IN036N50"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "IN036N61"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "IN036N70"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "IN036N80"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "IN036N90"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "IN036N100"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "IN036N110"
   },
   {
     "elemento": "*",
@@ -556,6 +2396,30 @@
     "material": "IN",
     "espesor": "04",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "IN04N10"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "IN04N20"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "IN04N24"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "04",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "IN04N30"
   },
@@ -564,8 +2428,64 @@
     "material": "IN",
     "espesor": "04",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "IN04N60"
+    "banda": "40",
+    "codigo": "IN04N40"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "IN04N50"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "IN04N61"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "IN04N70"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "IN04N80"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "IN04N90"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "IN04N100"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "IN04N110"
   },
   {
     "elemento": "*",
@@ -580,6 +2500,30 @@
     "material": "IN",
     "espesor": "05",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "IN05N10"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "IN05N20"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "IN05N24"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "05",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "IN05N30"
   },
@@ -588,8 +2532,64 @@
     "material": "IN",
     "espesor": "05",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "IN05N60"
+    "banda": "40",
+    "codigo": "IN05N40"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "IN05N50"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "IN05N61"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "IN05N70"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "IN05N80"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "IN05N90"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "IN05N100"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "IN05N110"
   },
   {
     "elemento": "*",
@@ -604,6 +2604,30 @@
     "material": "IN",
     "espesor": "06",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "IN06N10"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "IN06N20"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "IN06N24"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "06",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "IN06N30"
   },
@@ -612,8 +2636,64 @@
     "material": "IN",
     "espesor": "06",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "IN06N60"
+    "banda": "40",
+    "codigo": "IN06N40"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "IN06N50"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "IN06N61"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "IN06N70"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "IN06N80"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "IN06N90"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "IN06N100"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "IN06N110"
   },
   {
     "elemento": "*",
@@ -628,6 +2708,30 @@
     "material": "IN",
     "espesor": "07",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "IN07N10"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "IN07N20"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "IN07N24"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "07",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "IN07N30"
   },
@@ -636,8 +2740,64 @@
     "material": "IN",
     "espesor": "07",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "IN07N60"
+    "banda": "40",
+    "codigo": "IN07N40"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "IN07N50"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "IN07N61"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "IN07N70"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "IN07N80"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "IN07N90"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "IN07N100"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "IN07N110"
   },
   {
     "elemento": "*",
@@ -652,6 +2812,30 @@
     "material": "IN",
     "espesor": "09",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "IN09N10"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "IN09N20"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "IN09N24"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "09",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "IN09N30"
   },
@@ -660,8 +2844,64 @@
     "material": "IN",
     "espesor": "09",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "IN09N60"
+    "banda": "40",
+    "codigo": "IN09N40"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "IN09N50"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "IN09N61"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "IN09N70"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "IN09N80"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "IN09N90"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "IN09N100"
+  },
+  {
+    "elemento": "*",
+    "material": "IN",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "IN09N110"
   },
   {
     "elemento": "*",
@@ -676,6 +2916,30 @@
     "material": "AL",
     "espesor": "03",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "AL03N10"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "AL03N20"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "AL03N24"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "03",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "AL03N30"
   },
@@ -684,8 +2948,64 @@
     "material": "AL",
     "espesor": "03",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "AL03N60"
+    "banda": "40",
+    "codigo": "AL03N40"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "AL03N50"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "AL03N61"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "AL03N70"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "AL03N80"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "AL03N90"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "AL03N100"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "AL03N110"
   },
   {
     "elemento": "*",
@@ -700,6 +3020,30 @@
     "material": "AL",
     "espesor": "036",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "AL036N10"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "AL036N20"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "AL036N24"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "036",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "AL036N30"
   },
@@ -708,8 +3052,64 @@
     "material": "AL",
     "espesor": "036",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "AL036N60"
+    "banda": "40",
+    "codigo": "AL036N40"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "AL036N50"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "AL036N61"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "AL036N70"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "AL036N80"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "AL036N90"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "AL036N100"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "AL036N110"
   },
   {
     "elemento": "*",
@@ -724,6 +3124,30 @@
     "material": "AL",
     "espesor": "04",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "AL04N10"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "AL04N20"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "AL04N24"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "04",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "AL04N30"
   },
@@ -732,8 +3156,64 @@
     "material": "AL",
     "espesor": "04",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "AL04N60"
+    "banda": "40",
+    "codigo": "AL04N40"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "AL04N50"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "AL04N61"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "AL04N70"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "AL04N80"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "AL04N90"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "AL04N100"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "AL04N110"
   },
   {
     "elemento": "*",
@@ -748,6 +3228,30 @@
     "material": "AL",
     "espesor": "05",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "AL05N10"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "AL05N20"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "AL05N24"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "05",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "AL05N30"
   },
@@ -756,8 +3260,64 @@
     "material": "AL",
     "espesor": "05",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "AL05N60"
+    "banda": "40",
+    "codigo": "AL05N40"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "AL05N50"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "AL05N61"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "AL05N70"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "AL05N80"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "AL05N90"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "AL05N100"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "AL05N110"
   },
   {
     "elemento": "*",
@@ -772,6 +3332,30 @@
     "material": "AL",
     "espesor": "06",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "AL06N10"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "AL06N20"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "AL06N24"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "06",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "AL06N30"
   },
@@ -780,8 +3364,64 @@
     "material": "AL",
     "espesor": "06",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "AL06N60"
+    "banda": "40",
+    "codigo": "AL06N40"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "AL06N50"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "AL06N61"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "AL06N70"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "AL06N80"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "AL06N90"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "AL06N100"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "AL06N110"
   },
   {
     "elemento": "*",
@@ -796,6 +3436,30 @@
     "material": "AL",
     "espesor": "07",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "AL07N10"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "AL07N20"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "AL07N24"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "07",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "AL07N30"
   },
@@ -804,8 +3468,64 @@
     "material": "AL",
     "espesor": "07",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "AL07N60"
+    "banda": "40",
+    "codigo": "AL07N40"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "AL07N50"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "AL07N61"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "AL07N70"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "AL07N80"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "AL07N90"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "AL07N100"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "AL07N110"
   },
   {
     "elemento": "*",
@@ -820,6 +3540,30 @@
     "material": "AL",
     "espesor": "09",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "AL09N10"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "AL09N20"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "AL09N24"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "09",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "AL09N30"
   },
@@ -828,8 +3572,64 @@
     "material": "AL",
     "espesor": "09",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "AL09N60"
+    "banda": "40",
+    "codigo": "AL09N40"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "AL09N50"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "AL09N61"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "AL09N70"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "AL09N80"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "AL09N90"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "AL09N100"
+  },
+  {
+    "elemento": "*",
+    "material": "AL",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "AL09N110"
   },
   {
     "elemento": "*",
@@ -844,6 +3644,30 @@
     "material": "CU",
     "espesor": "03",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CU03N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CU03N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CU03N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "03",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CU03N30"
   },
@@ -852,8 +3676,64 @@
     "material": "CU",
     "espesor": "03",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CU03N60"
+    "banda": "40",
+    "codigo": "CU03N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CU03N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CU03N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CU03N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CU03N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CU03N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CU03N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "03",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CU03N110"
   },
   {
     "elemento": "*",
@@ -868,6 +3748,30 @@
     "material": "CU",
     "espesor": "036",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CU036N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CU036N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CU036N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "036",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CU036N30"
   },
@@ -876,8 +3780,64 @@
     "material": "CU",
     "espesor": "036",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CU036N60"
+    "banda": "40",
+    "codigo": "CU036N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CU036N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CU036N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CU036N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CU036N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CU036N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CU036N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "036",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CU036N110"
   },
   {
     "elemento": "*",
@@ -892,6 +3852,30 @@
     "material": "CU",
     "espesor": "04",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CU04N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CU04N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CU04N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "04",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CU04N30"
   },
@@ -900,8 +3884,64 @@
     "material": "CU",
     "espesor": "04",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CU04N60"
+    "banda": "40",
+    "codigo": "CU04N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CU04N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CU04N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CU04N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CU04N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CU04N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CU04N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "04",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CU04N110"
   },
   {
     "elemento": "*",
@@ -916,6 +3956,30 @@
     "material": "CU",
     "espesor": "05",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CU05N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CU05N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CU05N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "05",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CU05N30"
   },
@@ -924,8 +3988,64 @@
     "material": "CU",
     "espesor": "05",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CU05N60"
+    "banda": "40",
+    "codigo": "CU05N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CU05N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CU05N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CU05N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CU05N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CU05N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CU05N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "05",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CU05N110"
   },
   {
     "elemento": "*",
@@ -940,6 +4060,30 @@
     "material": "CU",
     "espesor": "06",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CU06N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CU06N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CU06N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "06",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CU06N30"
   },
@@ -948,8 +4092,64 @@
     "material": "CU",
     "espesor": "06",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CU06N60"
+    "banda": "40",
+    "codigo": "CU06N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CU06N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CU06N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CU06N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CU06N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CU06N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CU06N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "06",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CU06N110"
   },
   {
     "elemento": "*",
@@ -964,6 +4164,30 @@
     "material": "CU",
     "espesor": "07",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CU07N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CU07N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CU07N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "07",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CU07N30"
   },
@@ -972,8 +4196,64 @@
     "material": "CU",
     "espesor": "07",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CU07N60"
+    "banda": "40",
+    "codigo": "CU07N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CU07N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CU07N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CU07N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CU07N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CU07N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CU07N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "07",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CU07N110"
   },
   {
     "elemento": "*",
@@ -988,6 +4268,30 @@
     "material": "CU",
     "espesor": "09",
     "terminacion": "N",
+    "banda": "10",
+    "codigo": "CU09N10"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "20",
+    "codigo": "CU09N20"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "24",
+    "codigo": "CU09N24"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "09",
+    "terminacion": "N",
     "banda": "30",
     "codigo": "CU09N30"
   },
@@ -996,8 +4300,64 @@
     "material": "CU",
     "espesor": "09",
     "terminacion": "N",
-    "banda": "60",
-    "codigo": "CU09N60"
+    "banda": "40",
+    "codigo": "CU09N40"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "50",
+    "codigo": "CU09N50"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "61",
+    "codigo": "CU09N61"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "70",
+    "codigo": "CU09N70"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "80",
+    "codigo": "CU09N80"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "90",
+    "codigo": "CU09N90"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "100",
+    "codigo": "CU09N100"
+  },
+  {
+    "elemento": "*",
+    "material": "CU",
+    "espesor": "09",
+    "terminacion": "N",
+    "banda": "110",
+    "codigo": "CU09N110"
   },
   {
     "elemento": "*",

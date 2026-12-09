@@ -136,8 +136,11 @@ test('productos relevados: llevan su fuente y NO se les inventó código, medida
   assert.ok(relevadas.length > 150);
   for (const p of relevadas) {
     assert.match(p.referencia, /^https:\/\/(hiperargentina\.com|abastosoluciones\.com\.ar|gtecdesarrollosyservicios\.com)\//, `${p.id}: sin fuente`);
-    assert.equal(p.codigoPendiente, true, `${p.id}: tiene que salir con código pendiente`);
-    assert.equal(p.codigo, undefined, `${p.id}: no se inventa un código`);
+    // Sin código real todavía: lleva un código PROVISORIO (pedido del área comercial, 09/12/2026, hasta que
+    // llegue la lista de la empresa), siempre con el prefijo TMP- para que no se confunda con uno real.
+    assert.equal(p.codigoProvisorio, true, `${p.id}: tiene que estar marcado como provisorio`);
+    const codigos = p.codigo ? [p.codigo] : p.parametros.find((d) => d.id === 'variante').opciones.map((o) => o.codigo);
+    for (const codigo of codigos) assert.match(codigo, /^TMP-\d{5}$/, `${p.id}: ${codigo}`);
     assert.equal(p.codigoGenerico, undefined, `${p.id}: no se arma un código genérico`);
     assert.equal(p.sinDibujo, true, `${p.id}: no se inventa un dibujo`);
     assert.equal(p.perfil, undefined, `${p.id}: no se inventa un perfil`);
@@ -159,7 +162,7 @@ test('código cargado en el catálogo: en la plantilla o en el modelo elegido (s
   assert.ok(!r.avisos.some((a) => a.startsWith('Código pendiente')));
   renglon.parametros.variante = plantilla.parametros[0].opciones[0].valor;
   r = calcularRenglon(renglon, { ...datos, catalogo: copia });
-  assert.equal(r.codigo.codigo, null, 'el otro modelo sigue pendiente');
+  assert.match(r.codigo.codigo, /^TMP-/, 'el otro modelo sigue con su código provisorio');
   assert.deepEqual(r.errores, []);
 });
 
@@ -181,7 +184,7 @@ test('artículo relevado: se elige el modelo, sale por unidad, sin material y co
   assert.deepEqual(r.errores, []);
   assert.equal(r.porUnidad, true);
   assert.equal(r.descripcion, renglon.parametros.variante, 'la descripción es el modelo tal como lo publica HIPER');
-  assert.ok(r.avisos.includes('Código pendiente: lo completa administración'));
+  assert.match(r.codigo.codigo, /^TMP-\d{5}$/, 'código provisorio hasta que llegue la lista');
   assert.equal(cantidadDeLaNota(renglon, r, config).texto, '40');
   // Reventa de otra marca: la presentación es opcional y no deja signos de pregunta.
   const placa = nuevo('ab_placa_estandar');
@@ -357,7 +360,7 @@ test('migración (versión 3): notas viejas reciben empresa y planta sin tocar n
   assert.equal(migrada.cliente, 'Cliente viejo');
   assert.deepEqual(migrada.renglones[0].calculado, antes.renglones[0].calculado, 'la foto queda igual');
   assert.equal(migrada.renglones[0].calculado.descripcion, '2,44 mts canaleta pp negro D60 CH 25');
-  assert.equal(migrada.renglones[0].calculado.codigo, 'CG05P60');
+  assert.equal(migrada.renglones[0].calculado.codigo, 'CG05P61');
   // Una sola vez: la segunda corrida no vuelve a escribir.
   migrada.empresaId = 'gtec';
   assert.deepEqual(await almacenamiento.migrarDatos(base), { migradas: 0 });
@@ -406,4 +409,11 @@ test('lotes por planta: guardar los de una planta no borra los de las otras', ()
   // Mirando todas las plantas se reemplaza todo, como antes.
   assert.deepEqual(unirLotesPorPlanta(guardados, nuevos, ['a/1', 'a/2', 'g/1', 'g/2', 'g/3']), nuevos);
   assert.deepEqual(unirLotesPorPlanta([], nuevos, ['g/1']), nuevos);
+});
+
+test('códigos provisorios: todos distintos y fijos (se arman con el nombre, no cambian al volver a cargar)', () => {
+  const todos = catalogo.plantillas.filter((p) => p.codigoProvisorio)
+    .flatMap((p) => (p.codigo ? [p.codigo] : p.parametros.find((d) => d.id === 'variante').opciones.map((o) => o.codigo)));
+  assert.ok(todos.length > 300);
+  assert.equal(new Set(todos).size, todos.length, 'no se repite ninguno');
 });

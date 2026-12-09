@@ -60,7 +60,7 @@ test('pendiente: el renglón cotiza por el desarrollo mayor y lo dice en la desc
   const renglon = canaletaConPendiente();
   const resultado = calcularRenglon(renglon, datos);
   assert.equal(resultado.desarrolloCm, 65);
-  assert.equal(resultado.banda.numero, 120); // 65 cm ya no entra en 1/2 chapa
+  assert.equal(resultado.banda.numero, 70); // 65 cm → banda D70
   assert.equal(resultado.descripcion, '2,44 mts canaleta galv D65 CH 25 con pendiente D60 a D65');
   assert.ok(resultado.pendiente);
   // Sin pendiente vuelve a ser la nota real: CG05N60, D60.

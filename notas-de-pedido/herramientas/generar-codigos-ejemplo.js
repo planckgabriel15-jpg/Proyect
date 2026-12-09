@@ -4,6 +4,8 @@
 // materiales × espesores × terminaciones × bandas con el patrón confirmado:
 //   material + espesor + terminación + banda   →   CG + 05 + P + 60 = CG05P60
 //
+// Son códigos PROVISORIOS (pedido del área comercial, 09/12/2026: "por ahora cargá un número"),
+// hasta que llegue la lista de códigos que usa la empresa.
 // OJO: esto es solo para probar. El programa NUNCA arma el código así:
 // siempre lo BUSCA en la tabla. Cuando llegue la lista real del sistema de
 // facturación, se reemplaza datos/codigos.json (o se importa desde Configuración).
@@ -21,11 +23,7 @@ import { dirname, join } from 'node:path';
  * @returns {Array<{elemento, material, espesor, terminacion, banda, codigo}>}
  */
 export function generarCodigosEjemplo(materiales, config) {
-  const bandas = [
-    config.bandas.numeroCuartoChapa,
-    config.bandas.numeroMediaChapa,
-    config.bandas.numeroChapaCompleta,
-  ];
+  const bandas = config.bandas.lista;
   const filas = [];
   for (const material of materiales.materiales) {
     for (const calibre of materiales.calibres) {
@@ -54,10 +52,10 @@ if (esEjecucionDirecta) {
   const config = JSON.parse(readFileSync(join(carpetaDatos, 'config.json'), 'utf8'));
   const filas = generarCodigosEjemplo(materiales, config);
 
-  if (!filas.some((f) => f.codigo === 'CG05P60')) {
-    throw new Error('La tabla de ejemplo tiene que incluir CG05P60');
+  if (!filas.some((f) => f.codigo === 'CG05P61')) {
+    throw new Error('La tabla de ejemplo tiene que incluir CG05P61');
   }
 
   writeFileSync(join(carpetaDatos, 'codigos.json'), JSON.stringify(filas, null, 2) + '\n', 'utf8');
-  console.log(`Listo: ${filas.length} códigos de ejemplo en datos/codigos.json (incluye CG05P60).`);
+  console.log(`Listo: ${filas.length} códigos de ejemplo en datos/codigos.json (incluye CG05P61).`);
 }

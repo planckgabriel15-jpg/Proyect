@@ -28,35 +28,46 @@ test('1. Tramos 1 (dobl. aplastado) + 20 + 32 + 7 → desarrollo 60', () => {
   assert.equal(calcularDesarrollo(tramos), 60);
 });
 
-test('2. Desarrollo 60, galvanizado prepintado, C25 → banda 60 y código CG05P60', () => {
+test('2. Desarrollo 60, galvanizado prepintado, C25 → banda 61 y código CG05P61', () => {
+  // Bandas corregidas por el área comercial el 09/12/2026 (D10, D20, D24, D30, D40, D50, D61, D70… D120): docs/CAMBIOS.md, G1.
   const banda = calcularBanda(60, config);
-  assert.equal(banda.numero, 60);
+  assert.equal(banda.numero, 61);
   const resultado = buscarCodigo(codigos, { elemento: 'canaleta', material: 'CG', espesor: '05', terminacion: 'P', banda: banda.numero });
   assert.equal(resultado.encontrado, true);
-  assert.equal(resultado.codigo, 'CG05P60');
+  assert.equal(resultado.codigo, 'CG05P61');
 
   // Y el renglón completo de la nota real da lo mismo.
   const r = calcularRenglon(renglonCanaletaNotaReal(), datosCompletos());
   assert.equal(r.desarrolloCm, 60);
-  assert.equal(r.banda.numero, 60);
-  assert.equal(r.codigo.codigo, 'CG05P60');
+  assert.equal(r.banda.numero, 61);
+  assert.equal(r.codigo.codigo, 'CG05P61');
   assert.deepEqual(r.errores, []);
 });
 
-test('3. Desarrollo 20 → banda 30', () => {
-  assert.equal(calcularBanda(20, config).numero, 30);
+test('3. Desarrollo 20 → banda 20 (antes 30)', () => {
+  // Bandas corregidas por el área comercial el 09/12/2026 (D10, D20, D24, D30, D40, D50, D61, D70… D120): docs/CAMBIOS.md, G1.
+  assert.equal(calcularBanda(20, config).numero, 20);
+  assert.equal(calcularBanda(leerNumero('20,1'), config).numero, 24);
+  assert.equal(calcularBanda(8, config).numero, 10, 'la más chica es D10');
 });
 
 test('4. Desarrollo 30 → banda 30', () => {
   assert.equal(calcularBanda(30, config).numero, 30);
 });
 
-test('5. Desarrollo 30,1 → banda 60', () => {
-  assert.equal(calcularBanda(leerNumero('30,1'), config).numero, 60);
+test('5. Desarrollo 30,1 → banda 40 (antes 60)', () => {
+  // Bandas corregidas por el área comercial el 09/12/2026 (D10, D20, D24, D30, D40, D50, D61, D70… D120): docs/CAMBIOS.md, G1.
+  assert.equal(calcularBanda(leerNumero('30,1'), config).numero, 40);
+  assert.equal(calcularBanda(leerNumero('36,5'), config).numero, 40);
+  assert.equal(calcularBanda(47, config).numero, 50);
+  assert.equal(calcularBanda(60, config).numero, 61);
 });
 
-test('6. Desarrollo 60,5 → banda 120', () => {
-  assert.equal(calcularBanda(leerNumero('60,5'), config).numero, 120);
+test('6. Desarrollo 60,5 → banda 61; 61,1 → 70 (antes 120)', () => {
+  // Bandas corregidas por el área comercial el 09/12/2026 (D10, D20, D24, D30, D40, D50, D61, D70… D120): docs/CAMBIOS.md, G1.
+  assert.equal(calcularBanda(leerNumero('60,5'), config).numero, 61);
+  assert.equal(calcularBanda(leerNumero('61,1'), config).numero, 70);
+  assert.equal(calcularBanda(104, config).numero, 110);
 });
 
 test('7. Desarrollo 120 → banda 120', () => {
@@ -96,8 +107,8 @@ test('11. Largo 2,45 m → aviso de empalme (no bloquea)', () => {
 });
 
 test('12. Combinación sin código en la tabla → "Código no encontrado" y emisión bloqueada', () => {
-  // Usamos una tabla a la que le falta la fila de CG05P60.
-  const tablaSinCG05P60 = codigos.filter((f) => f.codigo !== 'CG05P60');
+  // Usamos una tabla a la que le falta la fila de CG05P61 (la de la canaleta de la nota real).
+  const tablaSinCG05P60 = codigos.filter((f) => f.codigo !== 'CG05P61');
   const datos = { ...datosCompletos(), codigos: tablaSinCG05P60 };
   const r = calcularRenglon(renglonCanaletaNotaReal(), datos);
   assert.equal(r.codigo.encontrado, false);

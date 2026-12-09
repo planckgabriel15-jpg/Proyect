@@ -205,12 +205,13 @@ Detalle, fuentes y mediciones en `docs/CAMBIOS.md` (etapas D y E) y `docs/DIAGNO
 
 | # | Tema | Dónde se cambia |
 |---|---|---|
-| 130 | **Bandas de las notas reales:** en las fotos aparecen códigos como CG05P40 (babeta D36,5), CG05P50 (plegado D47) y CG05P15 (D14): parece que la banda sube de a 5 cm, no 30 / 60 / 120 como dice la regla confirmada 5.3. **No se cambió** (es una regla confirmada y la tabla de códigos de ejemplo solo tiene 30, 60 y 120). **Confirmar** y pasar la tabla real de códigos | `datos/config.json` → `bandas`; Configuración → Códigos → Importar |
+| 130 | **RESUELTO (09/12/2026): bandas D10, D20, D24, D30, D40, D50, D61, D70 y de 10 en 10 hasta D120**, confirmadas por el área comercial (las notas reales pueden tener errores). Se cambió la regla 5.3 y los casos obligatorios 2, 3, 5 y 6 (constancia en `docs/ESPECIFICACION.md` y `docs/CAMBIOS.md`, G1) | `datos/config.json` → `bandas.lista` |
 | 131 | **Productos estándar con código propio por largo:** "med cumb D33 x 2 mt" → MC2, "canaleta Am x 2 mt" → CA2, con cantidad 30 = 30 **piezas** (no chapas). El programa hoy los cotiza por banda y en chapas. **Confirmar** y pasar la lista de esos códigos | `catalogo.json` (campo `codigo` por plantilla o modelo) |
 | 132 | **[A CONFIRMAR] Siglas de sucursal:** JBJ, D.A., MONSE, O, CIRCU, C.PAZ y COLÓN salen de las notas; FERREYRA y ARTEAGA son provisorias. Se supuso que la "Sucursal 10" es **Circunvalación** (CIRCU). Falta el **teléfono** de cada sucursal (va debajo de la sigla) | `datos/sucursales.json` → `abreviatura`, `telefono` |
 | 133 | **Último número de cada talonario** (JBJ 0011506, D.A. 0009667, MONSE 0010322, CIRCU 0018605…): cargarlo para seguir la numeración | Configuración → Sucursales |
 | 134 | **Gabinete de gas:** su código en la nota real no se lee completo (G6150F…) → sale "código pendiente" | `catalogo.json` → `gabinete_gas` |
-| 135 | La **hoja de producción** que imprime hoy la planilla (ENVIAR A, tiempos estimado/real por corte, plegado, accesorios, soldadura y control, CONTROLÓ, BULTOS) no se reprodujo: ¿se quiere como segunda hoja? | — |
+| 135 | **DECIDIDO: no se hace** la hoja de control (ENVIAR A, CONTROLÓ, BULTOS): es un control aparte y el talonario impreso forma parte de ese control (área comercial, 09/12/2026) | — |
+| 137 | **Códigos PROVISORIOS** hasta que llegue la lista de la empresa: la tabla por material, espesor, terminación y banda (`CG05P40`…) es de ejemplo, y los productos sin código tienen uno `TMP-12345` fijo y distinto. La nota y la hoja lo avisan en una línea. **Pasar la lista real** | `datos/codigos.json`, `catalogo.json`, `config.json` → `codigosProvisorios` |
 | 136 | Los **logos** de HIPER y G-TEC se tomaron de sus sitios web: si hay archivos en mejor calidad, reemplazar los de `recursos/` | `recursos/logo-hiper.png`, `recursos/logo-gtec.png` |
 
 ## G. Para cuando se pase a Google (Apps Script)

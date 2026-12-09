@@ -375,7 +375,7 @@ export function abrirEditor3d(opciones) {
     const codigo = r.codigo.encontrado ? r.codigo.codigo : (borrador().codigoPendiente ? 'PENDIENTE' : 'no encontrado');
     resumen.replaceChildren(...[
       h('span', {}, 'Desarrollo ', h('strong', {}, r.porUnidad ? 'por unidad' : (r.desarrolloCm > 0 ? `D = ${formatearCorto(r.desarrolloCm, 1)} cm` : '—'))),
-      h('span', {}, 'Banda ', h('strong', {}, r.banda.numero ? `${r.banda.nombre} (${r.banda.numero})` : r.banda.nombre)),
+      h('span', {}, 'Banda ', h('strong', {}, r.banda.numero ? `D${r.banda.numero}` : r.banda.nombre)),
       h('span', {}, 'Código ', h('strong', { class: r.codigo.encontrado ? 'codigo-ok' : 'codigo-falta' }, codigo),
         ...r.codigosAdicionales.map((c) => h('span', { class: 'texto-chico codigo-extra' }, ` + ${c.codigo} x${c.cantidad}`))),
       r.errores.length ? h('span', { class: 'resumen-error', title: r.errores.join('\n') }, `${r.errores.length} ${r.errores.length === 1 ? 'error' : 'errores'}: ${r.errores[0]}`) : null,

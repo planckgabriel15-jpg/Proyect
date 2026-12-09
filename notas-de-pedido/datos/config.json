@@ -1,13 +1,24 @@
 {
   "_leeme": "Parámetros del negocio. Los que dicen SUPUESTO están en PENDIENTES.md y hay que confirmarlos con la empresa.",
   "bandas": {
-    "_leeme": "Banda de cotización según el desarrollo (sección 5.3). limiteChapaCompletaCm = 120 es SUPUESTO (la chapa mide 122).",
-    "limiteCuartoChapaCm": 30,
-    "numeroCuartoChapa": 30,
-    "limiteMediaChapaCm": 60,
-    "numeroMediaChapa": 60,
-    "limiteChapaCompletaCm": 120,
-    "numeroChapaCompleta": 120
+    "_leeme": "Bandas de desarrollo (sección 5.3, corregida por el área comercial el 09/12/2026): D10, D20, D24, D30, D40, D50, D61, D70 y de 10 en 10 hasta D120. El desarrollo va a la primera banda que lo contiene (D36,5 → D40; D47 → D50; D60 → D61). Más de 120: no entra en la chapa (requiere soldar). El número de la banda es el del código (CG05P40).",
+    "lista": [
+      10,
+      20,
+      24,
+      30,
+      40,
+      50,
+      61,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120
+    ],
+    "numeroChapaCompleta": 120,
+    "_numeroChapaCompleta": "La banda más ancha (chapa completa de 1,22 m útil = 120). La usan la cantidad de chapas y el material de producción."
   },
   "largoMaximoChapaCm": 244,
   "_largoMaximoChapaCm": "SUPUESTO: largo de la chapa y de la plegadora de referencia. Más largo → aviso de empalme.",
@@ -166,5 +177,7 @@
   "_diasEntregaPasadaPermitidos": "Fecha de entrega anterior a hoy: aviso al emitir (no frena, por si se carga una nota atrasada).",
   "digitosNumeroNP": 7,
   "_digitosNumeroNP": "El número de la nota se imprime con ceros adelante, como en el talonario (0011506).",
-  "_ladosPintura": "Una sola cara pintada (pedido del área comercial, 09/12/2026: no se prepinta de los dos lados). En pantalla se elige mirando el dibujo: la cara pintada queda marcada y \"Pintar la otra cara\" la cambia."
+  "_ladosPintura": "Una sola cara pintada (pedido del área comercial, 09/12/2026: no se prepinta de los dos lados). En pantalla se elige mirando el dibujo: la cara pintada queda marcada y \"Pintar la otra cara\" la cambia.",
+  "codigosProvisorios": true,
+  "_codigosProvisorios": "true mientras no esté cargada la lista de códigos de la empresa: la nota y la hoja avisan en una línea que los códigos son provisorios. Poner false cuando se importe la lista real."
 }

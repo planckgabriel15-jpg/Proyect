@@ -411,5 +411,7 @@ si se tocó alguna **regla confirmada de la sección 5**.
 
 | 09/12/2026 | Pedido con notas reales: lo estándar sin dibujo, una sola cara pintada, croquis a mano, hoja como el talonario, logos originales | **No.** Se anotó que las notas reales parecen usar bandas de 5 en 5 cm (`PENDIENTES.md`, punto 130): no se cambió la regla 5.3 sin confirmación | `docs/CAMBIOS.md`, F1 a F7; `PENDIENTES.md`, sección K |
 
+| 09/12/2026 | **Bandas nuevas**, confirmadas por el área comercial: D10, D20, D24, D30, D40, D50, D61, D70 y de 10 en 10 hasta D120 | **Sí, 5.3 Banda** (antes 30 / 60 / 120). Cambian los casos 2 (D60 → banda 61, código CG05P61), 3 (D20 → 20), 5 (D30,1 → 40) y 6 (D60,5 → 61). Siguen igual 1, 4 (D30 → 30), 7 (D120 → 120) y 8 (más de 120 requiere soldar). Códigos provisorios hasta que llegue la lista | `docs/CAMBIOS.md`, G1 y G2; `PENDIENTES.md`, 130 y 137 |
+
 Los 16 casos de prueba obligatorios de la sección 11 siguen pasando sin modificaciones (`tests/casos-obligatorios.test.js`).
 

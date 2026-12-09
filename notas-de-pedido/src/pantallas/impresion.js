@@ -117,7 +117,9 @@ export async function pantallaImpresion(contenedor, notaId, imprimirYa = false) 
     hoja.emitida ? null : h('div', { class: 'marca-borrador' }, 'BORRADOR – NO EMITIDA'),
     encabezado,
     tabla,
-    h('footer', { class: 'hoja-pie-pantalla no-imprimir' }, `Vendedor: ${hoja.pie.vendedor} · ${hoja.pie.emision}`));
+    h('footer', { class: 'hoja-pie-pantalla no-imprimir' }, `Vendedor: ${hoja.pie.vendedor} · ${hoja.pie.emision}`),
+    // Mientras no esté la lista de códigos de la empresa, se aclara (también en papel) que son provisorios.
+    datos.config.codigosProvisorios ? h('p', { class: 'hoja-codigos-provisorios' }, 'Códigos provisorios (prueba): falta cargar la lista de códigos de la empresa.') : null);
 
   contenedor.replaceChildren(estiloPie, barra, articulo);
   // Nombre del archivo al guardar como PDF: identificador completo (empresa-sucursal-número).

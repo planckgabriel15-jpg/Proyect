@@ -131,7 +131,7 @@ test('código genérico: si la tabla tiene una fila para ese elemento, manda la 
 
 test('las piezas plegadas comunes siguen buscando en la tabla (no usan código genérico)', () => {
   const r = calcularRenglon({ ...nuevo('canaleta_nota_real'), terminacion: 'P', colorId: 'negro' }, datos);
-  assert.equal(r.codigo.codigo, 'CG05P60');
+  assert.equal(r.codigo.codigo, 'CG05P61');
   assert.equal(r.codigo.generico, false);
 });
 
@@ -145,7 +145,7 @@ test('canaleta con tapas y boquetas: descripción, detalle y validación', () =>
   canaleta.accesorios.boquetas.push({ ...crearBoqueta(config), forma: 'rectangular', ladoACm: 10, ladoBCm: 5, posicionCm: 60 });
   const r = calcularRenglon(canaleta, datos);
   assert.equal(r.descripcion, '2,44 mts canaleta pp negro D60 CH 25 c/ 2 tapas soldadas y 1 boqueta');
-  assert.equal(r.codigo.codigo, 'CG05P60');
+  assert.equal(r.codigo.codigo, 'CG05P61');
   assert.deepEqual(r.errores, []);
   assert.deepEqual(detalleDeAccesorios(canaleta.accesorios), [
     'Tapa izquierda: soldada', 'Tapa derecha: soldada',
@@ -237,7 +237,7 @@ test('canaleta con tapas y boquetas: además del código de la canaleta, lleva e
   canaleta.accesorios.tapaDerecha = 'engrampada';
   canaleta.accesorios.boquetas.push({ ...crearBoqueta(config), forma: 'rectangular', ladoACm: 10, ladoBCm: 5, posicionCm: 60 });
   const r = calcularRenglon(canaleta, datos);
-  assert.equal(r.codigo.codigo, 'CG05P60');
+  assert.equal(r.codigo.codigo, 'CG05P61');
   // Las dos tapas tienen el mismo código (tapa suelta de esa canaleta) → se suman.
   assert.deepEqual(r.codigosAdicionales.map((c) => [c.codigo, c.cantidad]), [['TS60N', 4], ['BQR105N', 2]]);
   const sinAccesorios = calcularRenglon(nuevo('canaleta_nota_real'), datos);

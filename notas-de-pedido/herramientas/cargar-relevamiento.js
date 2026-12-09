@@ -310,6 +310,32 @@ generadas.push({
 });
 filasTabla.push({ empresa: 'gtec', categoria: 'Fabricación a medida', producto: 'Pieza metalmecánica a medida (prototipos y series)', vende: 'G-TEC', fabrica: 'G-TEC', esta: 'no → agregado (gt_pieza_a_medida)', url: gtec.fuente, variantes: 0 });
 
+// ---------- códigos PROVISORIOS ----------
+// Pedido del área comercial (09/12/2026): "ya te voy a pasar la lista de códigos; por ahora cargá un
+// número". Cada producto sin código (y cada uno de sus modelos) recibe un número provisorio fijo
+// (sale del nombre: siempre el mismo), con el prefijo TMP- para que nadie lo confunda con uno real.
+// Cuando llegue la lista, se reemplaza el "codigo" y se borra "codigoProvisorio".
+function numeroProvisorio(texto, usados) {
+  let h = 2166136261;
+  for (const c of texto) h = Math.imul(h ^ c.codePointAt(0), 16777619) >>> 0;
+  let n = 10000 + (h % 90000);
+  while (usados.has(n)) n = n >= 99999 ? 10000 : n + 1;
+  usados.add(n);
+  return `TMP-${n}`;
+}
+const numerosUsados = new Set();
+function ponerCodigosProvisorios(plantilla) {
+  if (!plantilla.codigoPendiente) return;
+  const modelos = (plantilla.parametros || []).find((d) => d.id === 'variante' && d.tipo === 'opciones');
+  if (modelos) {
+    for (const o of modelos.opciones) if (!o.codigo) o.codigo = numeroProvisorio(`${plantilla.id}|${o.valor}`, numerosUsados);
+  } else if (!plantilla.codigo) {
+    plantilla.codigo = numeroProvisorio(plantilla.id, numerosUsados);
+  }
+  plantilla.codigoProvisorio = true;
+  delete plantilla.codigoPendiente;
+}
+
 // ---------- escribir catalogo.json ----------
 // Los grupos nuevos van antes de "especial" (que queda último).
 const grupos = catalogo.grupos.filter((g) => g.id !== 'especial' && !GRUPOS_NUEVOS.some((n) => n.id === g.id));
@@ -319,6 +345,16 @@ catalogo._leeme = 'Plantillas de piezas y productos de las tres empresas del gru
   + 'Lo que tiene "origen": "relevamiento" lo escribe herramientas/cargar-relevamiento.js desde docs/relevamiento (nombres y variantes publicados por cada empresa, sin inventar): '
   + 'no tiene código de facturación, por eso sale "código pendiente". Fuentes: docs/CATALOGO_GRUPO.md.';
 catalogo.plantillas = base.concat(generadas.map((p) => JSON.parse(JSON.stringify(p))));
+// Los productos que todavía no tienen código de la empresa reciben uno provisorio (ver arriba).
+for (const p of catalogo.plantillas) {
+  if (p.codigoProvisorio && !p.codigoPendiente) { // ya provisorio de una corrida anterior: se vuelve a armar igual
+    p.codigoPendiente = true;
+    delete p.codigo;
+    delete p.codigoProvisorio;
+    (p.parametros || []).filter((d) => d.id === 'variante').forEach((d) => d.opciones.forEach((o) => { if (/^TMP-/.test(o.codigo || '')) delete o.codigo; }));
+  }
+  ponerCodigosProvisorios(p);
+}
 writeFileSync(join(RAIZ, 'datos/catalogo.json'), `${JSON.stringify(catalogo, null, 2)}\n`);
 
 // ---------- tabla de docs/CATALOGO_GRUPO.md ----------

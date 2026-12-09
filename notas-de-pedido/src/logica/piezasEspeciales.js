@@ -68,7 +68,7 @@ export function calcularDesarrolloEspecial(tipoCalculo, parametros, config) {
       // Trabajo especial: el desarrollo lo calcula el vendedor (como hoy en el talonario: "D47").
       const desarrolloCm = p('desarrolloCm');
       if (!(desarrolloCm > 0)) return sinDato('desarrollo escrito por el vendedor');
-      return { desarrolloCm: redondear(desarrolloCm, 1), porUnidad: false, formula: 'escrito por el vendedor (trabajo especial)' };
+      return { desarrolloCm: redondear(desarrolloCm, 1), porUnidad: false, formula: 'escrito por el vendedor' };
     }
     default:
       throw new Error(`Tipo de cálculo desconocido: ${tipoCalculo}`);

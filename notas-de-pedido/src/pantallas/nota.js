@@ -462,7 +462,8 @@ export async function pantallaNota(contenedor, notaId) {
   contenedor.replaceChildren(
     h('div', { class: 'titulo-pantalla' },
       h('h1', {}, 'Nota de pedido'),
-      h('span', { class: 'texto-chico' }, sucursal ? `Trabajando hoy en ${sucursal.nombre} · el número se asigna al emitir` : '')),
+      h('span', { class: 'texto-chico' }, sucursal ? `Trabajando hoy en ${sucursal.nombre} · el número se asigna al emitir` : ''),
+      datos.config.codigosProvisorios ? h('span', { class: 'etiqueta-supuesto', title: 'Se reemplazan importando la lista real en Configuración → Códigos' }, 'Códigos provisorios: falta cargar la lista de la empresa') : null),
     zonaRecuperar,
     encabezado,
     h('section', { class: 'panel' },

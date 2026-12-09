@@ -8,8 +8,8 @@
 //   canaleta de 1,50 m × 2 → 1,23   canaleta de 3,00 m × 1 → 1,23 (2,44 + 0,56)
 //
 // La "chapa" de esta cuenta es la unidad del código: una tira de 2,44 m del ancho de
-// la banda (30, 60 o 120 cm). Por eso NO depende del desarrollo: el desarrollo ya está
-// en el código (CG05P60 = banda de media chapa).
+// la banda (D10 a D120). Por eso NO depende del desarrollo: el desarrollo ya está
+// en el código (CG05P61 = banda D61, media chapa).
 //
 // Además se calcula una ESTIMACIÓN FÍSICA (cuánta chapa sale del depósito si los
 // recortes no se reutilizan). Se MUESTRA para comparar, pero NO cambia la cantidad de

@@ -138,3 +138,5 @@
 .fila-dibujo td.col-piezas, .fila-laser td.col-piezas { border-top: none; }
 .hoja-croquis { grid-column: 1 / -1; }
 .hoja-croquis svg { width: 100%; height: auto; max-height: 95mm; }
+
+.hoja-codigos-provisorios { font-size: 8.5pt; margin: 2mm 0 0; font-style: italic; }

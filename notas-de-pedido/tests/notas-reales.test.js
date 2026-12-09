@@ -116,7 +116,7 @@ test('trabajo especial: desarrollo escrito por el vendedor, código por banda, c
   const calculo = calcularRenglon(r, datos);
   assert.deepEqual(calculo.errores, []);
   assert.equal(calculo.descripcion, '0,70 mts plegado especial pp negro D47 CH 25');
-  assert.equal(calculo.codigo.codigo, 'CG05P60', 'D47 → banda 60 con la tabla de ejemplo');
+  assert.equal(calculo.codigo.codigo, 'CG05P50', 'D47 → banda D50');
   assert.equal(cantidadDeLaNota(r, calculo, config).texto, '0,29');
   // Siempre es un trabajo específico; con croquis se imprime el croquis.
   assert.equal(esTrabajoEspecifico(r, catalogo), true);
@@ -163,7 +163,7 @@ test('mano de obra (MO), gabinete de gas y grampa plana: tal cual las notas real
   const g = calcularRenglon(gabinete, datos);
   assert.deepEqual(g.errores, []);
   assert.equal(g.descripcion, 'gabinete de gas 150x60x60 espalda abierta pp gris CH 25');
-  assert.ok(g.avisos.includes('Código pendiente: lo completa administración'), 'el código de la nota real no se lee: no se inventa');
+  assert.match(g.codigo.codigo, /^TMP-\d{5}$/, 'el código de la nota real no se lee: va uno provisorio');
   assert.equal(calcularRenglon(nuevo('grampa_plana'), datos).codigo.codigo, 'GP510');
 });
 

@@ -190,7 +190,7 @@ docs/ESPECIFICACION.md         la especificación original
 
 | Quiero… | Archivo | Qué tocar |
 |---|---|---|
-| Cambiar los límites de banda (30/60/120) | `config.json` | `bandas` |
+| Cambiar las bandas (D10, D20, D24, D30, D40, D50, D61, D70… D120) | `config.json` | `bandas.lista` |
 | Cambiar la medida de la chapa (largo: empalme y cantidad de chapas; ancho) | `config.json` | `largoMaximoChapaCm`, `anchoChapaCm` |
 | Cambiar qué productos llevan 3D por defecto | `config.json` | `vista3d.gruposApagadosPorDefecto` |
 | Cambiar operarios, máquinas, turnos, plazo por defecto, causas de incidencias, clave del jefe | `produccion.json` (los operarios también desde Producción → Operarios) | `operarios`, `maquinas`, `turnos`, `plazoPorDefectoDiasHabiles`, `causasIncidencia`, `claveJefeProduccion` |
@@ -204,6 +204,7 @@ docs/ESPECIFICACION.md         la especificación original
 | Agregar un color de prepintado | `materiales.json` | copiar una línea de `colores` y cambiar `id`, `nombre` y `hex` |
 | Cambiar el código de espesor de un calibre | `materiales.json` | `calibres` → `codigoEspesor` |
 | Agregar una pieza a la galería | `catalogo.json` | copiar una plantilla parecida, cambiarle el `id` (único) y las medidas |
+| Pasar de códigos provisorios a los reales | `config.json` y `catalogo.json` | importar la tabla (abajo), cargar el `codigo` de cada producto (hoy `TMP-…`), borrar `codigoProvisorio` y poner `codigosProvisorios: false` |
 | Poner la lista real de códigos | pantalla **Configuración → Códigos → Importar** (CSV o JSON), o reemplazar `codigos.json` | columnas `elemento, material, espesor, terminacion, banda, codigo` |
 | Agregar un término al glosario ("?") | `glosario.json` | copiar una línea |
 | Cambiar la sigla o el teléfono de una sucursal (lo grande de la hoja: JBJ, D.A.…) | `sucursales.json` | `abreviatura`, `telefono` |

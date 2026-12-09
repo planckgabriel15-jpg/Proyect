@@ -23,12 +23,12 @@ Objetivo: cargar la nota real de la empresa en el programa, con tapas y boqueta 
 
 7. Tocá **Agregar pieza** (**Alt+P**) y elegí **Canaleta (ejemplo de nota real)**.
 8. Ahora todo está en **una sola pantalla**: arriba el **largo** y la **cantidad**; a la izquierda la tabla (1 + 20 + 32 + 7) y el **material**; a la derecha el **dibujo 2D** acotado y el **3D**.
-9. Al pie dice la descripción y el código. Tocá **ver cálculo**: tiene que decir **D = 60 cm · Banda 1/2 chapa (60)**.
+9. Al pie dice la descripción y el código. Tocá **ver cálculo**: tiene que decir **D = 60 cm · Banda D61**.
 10. Tocá **Ver todas las columnas y herramientas** (aparecen sentido, tipo, láser y observación). Probá **Alt+T** (agrega un tramo) y **Ctrl+Z** (lo deshace).
 11. En **Material**, tocá **Prepintada**, el color **negro** y **Pintura afuera**.
 12. Abrí **Tapas y boquetas: ninguna**. Poné **Tapa izquierda: soldada** y **Tapa derecha: engrampada** (son botones).
 13. Tocá **Agregar boqueta** (**Alt+Q**), elegí la forma **rectangular**, lados **10** y **5**, y posición **60**. En el 2D aparece la vista desde arriba con la boqueta acotada a 60 cm.
-14. Comprobá al pie: **Código CG05P60** y la descripción "2,44 mts canaleta pp negro D60 CH 25 c/ tapa izq. soldada, tapa der. engrampada y 1 boqueta". En **ver cálculo** están los **códigos extra**: **TS60N × 2** (las tapas) y **BQR105N × 1** (la boqueta).
+14. Comprobá al pie: **Código CG05P61** y la descripción "2,44 mts canaleta pp negro D60 CH 25 c/ tapa izq. soldada, tapa der. engrampada y 1 boqueta". En **ver cálculo** están los **códigos extra**: **TS60N × 2** (las tapas) y **BQR105N × 1** (la boqueta).
 15. Borrá el largo: al lado del campo aparece **"Falta el largo de la pieza"**. Volvé a poner **2,44** y tocá **Agregar a la nota** (**Ctrl+Enter**).
 
 ## Minuto 5–8: más productos

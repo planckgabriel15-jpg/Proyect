@@ -3391,7 +3391,6 @@
       "generador3d": "articulo",
       "sinDibujo": true,
       "conCroquis": true,
-      "codigoPendiente": true,
       "_codigo": "En la nota real figura un código que no se lee completo (G6150F…): [A CONFIRMAR].",
       "parametros": [
         {
@@ -3450,7 +3449,9 @@
       "ayuda": "Gabinete a medida (por ejemplo 1,50 x 60 x 60, espalda abierta). Agregá un croquis si tiene algo especial (rejilla, puerta).",
       "referencia": "Notas de pedido reales de las sucursales (fotos enviadas por el área comercial, 09/12/2026)",
       "notaOrigen": "[A CONFIRMAR] Dónde se arma y su código (en la nota real no se lee completo).",
-      "aMedida": true
+      "aMedida": true,
+      "codigo": "TMP-58044",
+      "codigoProvisorio": true
     },
     {
       "id": "grampa_plana",
@@ -3507,7 +3508,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -3517,35 +3517,43 @@
           "opciones": [
             {
               "valor": "CURVA ABIERTA 75 / 45º",
-              "etiqueta": "CURVA ABIERTA 75 / 45º"
+              "etiqueta": "CURVA ABIERTA 75 / 45º",
+              "codigo": "TMP-94275"
             },
             {
               "valor": "CURVA ABIERTA 75 / 90º",
-              "etiqueta": "CURVA ABIERTA 75 / 90º"
+              "etiqueta": "CURVA ABIERTA 75 / 90º",
+              "codigo": "TMP-25617"
             },
             {
               "valor": "CURVA ABIERTA 100 / 45º",
-              "etiqueta": "CURVA ABIERTA 100 / 45º"
+              "etiqueta": "CURVA ABIERTA 100 / 45º",
+              "codigo": "TMP-18074"
             },
             {
               "valor": "CURVA ABIERTA 100 / 90º",
-              "etiqueta": "CURVA ABIERTA 100 / 90º"
+              "etiqueta": "CURVA ABIERTA 100 / 90º",
+              "codigo": "TMP-40652"
             },
             {
               "valor": "CURVA ABIERTA 125 / 45º",
-              "etiqueta": "CURVA ABIERTA 125 / 45º"
+              "etiqueta": "CURVA ABIERTA 125 / 45º",
+              "codigo": "TMP-42543"
             },
             {
               "valor": "CURVA ABIERTA 125 / 90º",
-              "etiqueta": "CURVA ABIERTA 125 / 90º"
+              "etiqueta": "CURVA ABIERTA 125 / 90º",
+              "codigo": "TMP-20317"
             },
             {
               "valor": "CURVA ABIERTA 150 / 45º",
-              "etiqueta": "CURVA ABIERTA 150 / 45º"
+              "etiqueta": "CURVA ABIERTA 150 / 45º",
+              "codigo": "TMP-86315"
             },
             {
               "valor": "CURVA ABIERTA 150 / 90º",
-              "etiqueta": "CURVA ABIERTA 150 / 90º"
+              "etiqueta": "CURVA ABIERTA 150 / 90º",
+              "codigo": "TMP-31673"
             }
           ]
         }
@@ -3564,7 +3572,8 @@
         "conexión",
         "accesorio de caño"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_curvas_hermeticas",
@@ -3578,7 +3587,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -3588,35 +3596,43 @@
           "opciones": [
             {
               "valor": "CURVA HERMETICA 75 / 45º",
-              "etiqueta": "CURVA HERMETICA 75 / 45º"
+              "etiqueta": "CURVA HERMETICA 75 / 45º",
+              "codigo": "TMP-67467"
             },
             {
               "valor": "CURVA HERMETICA 75 / 90º",
-              "etiqueta": "CURVA HERMETICA 75 / 90º"
+              "etiqueta": "CURVA HERMETICA 75 / 90º",
+              "codigo": "TMP-90121"
             },
             {
               "valor": "CURVA HERMETICA 100 / 45º",
-              "etiqueta": "CURVA HERMETICA 100 / 45º"
+              "etiqueta": "CURVA HERMETICA 100 / 45º",
+              "codigo": "TMP-50146"
             },
             {
               "valor": "CURVA HERMETICA 100 / 90º",
-              "etiqueta": "CURVA HERMETICA 100 / 90º"
+              "etiqueta": "CURVA HERMETICA 100 / 90º",
+              "codigo": "TMP-28804"
             },
             {
               "valor": "CURVA HERMETICA 125 / 45º",
-              "etiqueta": "CURVA HERMETICA 125 / 45º"
+              "etiqueta": "CURVA HERMETICA 125 / 45º",
+              "codigo": "TMP-12583"
             },
             {
               "valor": "CURVA HERMETICA 125 / 90º",
-              "etiqueta": "CURVA HERMETICA 125 / 90º"
+              "etiqueta": "CURVA HERMETICA 125 / 90º",
+              "codigo": "TMP-68037"
             },
             {
               "valor": "CURVA HERMETICA 150 / 45º",
-              "etiqueta": "CURVA HERMETICA 150 / 45º"
+              "etiqueta": "CURVA HERMETICA 150 / 45º",
+              "codigo": "TMP-14243"
             },
             {
               "valor": "CURVA HERMETICA 150 / 90º",
-              "etiqueta": "CURVA HERMETICA 150 / 90º"
+              "etiqueta": "CURVA HERMETICA 150 / 90º",
+              "codigo": "TMP-48289"
             }
           ]
         }
@@ -3635,7 +3651,8 @@
         "conexión",
         "accesorio de caño"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_sombreros_no_reglamentarios",
@@ -3649,7 +3666,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -3659,35 +3675,43 @@
           "opciones": [
             {
               "valor": "SOMBR. 2 AROS NO REGL. 75",
-              "etiqueta": "SOMBR. 2 AROS NO REGL. 75"
+              "etiqueta": "SOMBR. 2 AROS NO REGL. 75",
+              "codigo": "TMP-45797"
             },
             {
               "valor": "SOMBR. 2 AROS NO REGL. 100",
-              "etiqueta": "SOMBR. 2 AROS NO REGL. 100"
+              "etiqueta": "SOMBR. 2 AROS NO REGL. 100",
+              "codigo": "TMP-66256"
             },
             {
               "valor": "SOMBR. 2 AROS NO REGL. 125",
-              "etiqueta": "SOMBR. 2 AROS NO REGL. 125"
+              "etiqueta": "SOMBR. 2 AROS NO REGL. 125",
+              "codigo": "TMP-69017"
             },
             {
               "valor": "SOMBR. 2 AROS NO REGL. 150",
-              "etiqueta": "SOMBR. 2 AROS NO REGL. 150"
+              "etiqueta": "SOMBR. 2 AROS NO REGL. 150",
+              "codigo": "TMP-85533"
             },
             {
               "valor": "SOMBR. 2 AROS NO REGL. 175",
-              "etiqueta": "SOMBR. 2 AROS NO REGL. 175"
+              "etiqueta": "SOMBR. 2 AROS NO REGL. 175",
+              "codigo": "TMP-37184"
             },
             {
               "valor": "SOMBR. 2 AROS NO REGL. 200",
-              "etiqueta": "SOMBR. 2 AROS NO REGL. 200"
+              "etiqueta": "SOMBR. 2 AROS NO REGL. 200",
+              "codigo": "TMP-47425"
             },
             {
               "valor": "SOMBR. 2 AROS NO REGL. 250",
-              "etiqueta": "SOMBR. 2 AROS NO REGL. 250"
+              "etiqueta": "SOMBR. 2 AROS NO REGL. 250",
+              "codigo": "TMP-97276"
             },
             {
               "valor": "SOMBR. 2 AROS NO REGL. 300",
-              "etiqueta": "SOMBR. 2 AROS NO REGL. 300"
+              "etiqueta": "SOMBR. 2 AROS NO REGL. 300",
+              "codigo": "TMP-93414"
             }
           ]
         }
@@ -3708,7 +3732,8 @@
         "tiraje",
         "remate de caño"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_aireador_para_membrana",
@@ -3722,7 +3747,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -3753,7 +3777,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-31050",
+      "codigoProvisorio": true
     },
     {
       "id": "h_reducciones_conicas",
@@ -3767,7 +3793,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -3777,23 +3802,28 @@
           "opciones": [
             {
               "valor": "REDUCCION CONICA 100 X 75",
-              "etiqueta": "REDUCCION CONICA 100 X 75"
+              "etiqueta": "REDUCCION CONICA 100 X 75",
+              "codigo": "TMP-88607"
             },
             {
               "valor": "REDUCCION CONICA 110 X 100",
-              "etiqueta": "REDUCCION CONICA 110 X 100"
+              "etiqueta": "REDUCCION CONICA 110 X 100",
+              "codigo": "TMP-40183"
             },
             {
               "valor": "REDUCCION CONICA 125 X 100",
-              "etiqueta": "REDUCCION CONICA 125 X 100"
+              "etiqueta": "REDUCCION CONICA 125 X 100",
+              "codigo": "TMP-55011"
             },
             {
               "valor": "REDUCCION CONICA 150 X 100",
-              "etiqueta": "REDUCCION CONICA 150 X 100"
+              "etiqueta": "REDUCCION CONICA 150 X 100",
+              "codigo": "TMP-10547"
             },
             {
               "valor": "REDUCCION CONICA 150 X 125",
-              "etiqueta": "REDUCCION CONICA 150 X 125"
+              "etiqueta": "REDUCCION CONICA 150 X 125",
+              "codigo": "TMP-41594"
             }
           ]
         }
@@ -3812,7 +3842,8 @@
         "conexión",
         "accesorio de caño"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_reducciones_cilindricas",
@@ -3826,7 +3857,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -3836,35 +3866,43 @@
           "opciones": [
             {
               "valor": "REDUCCION CILINDRICA 100 X 75",
-              "etiqueta": "REDUCCION CILINDRICA 100 X 75"
+              "etiqueta": "REDUCCION CILINDRICA 100 X 75",
+              "codigo": "TMP-31875"
             },
             {
               "valor": "REDUCCION CILINDRICA 110 X 100",
-              "etiqueta": "REDUCCION CILINDRICA 110 X 100"
+              "etiqueta": "REDUCCION CILINDRICA 110 X 100",
+              "codigo": "TMP-38083"
             },
             {
               "valor": "REDUCCION CILINDRICA 125 X 100",
-              "etiqueta": "REDUCCION CILINDRICA 125 X 100"
+              "etiqueta": "REDUCCION CILINDRICA 125 X 100",
+              "codigo": "TMP-13655"
             },
             {
               "valor": "REDUCCION CILINDRICA 150 X 100",
-              "etiqueta": "REDUCCION CILINDRICA 150 X 100"
+              "etiqueta": "REDUCCION CILINDRICA 150 X 100",
+              "codigo": "TMP-80423"
             },
             {
               "valor": "REDUCCION CILINDRICA 150 X 125",
-              "etiqueta": "REDUCCION CILINDRICA 150 X 125"
+              "etiqueta": "REDUCCION CILINDRICA 150 X 125",
+              "codigo": "TMP-46710"
             },
             {
               "valor": "REDUCCION CILINDRICA 200 X 150",
-              "etiqueta": "REDUCCION CILINDRICA 200 X 150"
+              "etiqueta": "REDUCCION CILINDRICA 200 X 150",
+              "codigo": "TMP-55734"
             },
             {
               "valor": "REDUCCION CILINDRICA 250 X 150",
-              "etiqueta": "REDUCCION CILINDRICA 250 X 150"
+              "etiqueta": "REDUCCION CILINDRICA 250 X 150",
+              "codigo": "TMP-43735"
             },
             {
               "valor": "REDUCCION CILINDRICA 250 X 200",
-              "etiqueta": "REDUCCION CILINDRICA 250 X 200"
+              "etiqueta": "REDUCCION CILINDRICA 250 X 200",
+              "codigo": "TMP-46319"
             }
           ]
         }
@@ -3883,7 +3921,8 @@
         "conexión",
         "accesorio de caño"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_extractores_eolicos",
@@ -3897,7 +3936,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -3907,23 +3945,28 @@
           "opciones": [
             {
               "valor": "EXTRACTOR EOLICO 100",
-              "etiqueta": "EXTRACTOR EOLICO 100"
+              "etiqueta": "EXTRACTOR EOLICO 100",
+              "codigo": "TMP-33009"
             },
             {
               "valor": "EXTRACTOR EOLICO 150",
-              "etiqueta": "EXTRACTOR EOLICO 150"
+              "etiqueta": "EXTRACTOR EOLICO 150",
+              "codigo": "TMP-95564"
             },
             {
               "valor": "EXTRACTOR EOLICO 200",
-              "etiqueta": "EXTRACTOR EOLICO 200"
+              "etiqueta": "EXTRACTOR EOLICO 200",
+              "codigo": "TMP-50192"
             },
             {
               "valor": "EXTRACTOR EOLICO 400",
-              "etiqueta": "EXTRACTOR EOLICO 400"
+              "etiqueta": "EXTRACTOR EOLICO 400",
+              "codigo": "TMP-35426"
             },
             {
               "valor": "EXTRACTOR EOLICO 600",
-              "etiqueta": "EXTRACTOR EOLICO 600"
+              "etiqueta": "EXTRACTOR EOLICO 600",
+              "codigo": "TMP-41564"
             }
           ]
         }
@@ -3944,7 +3987,8 @@
         "tiraje",
         "remate de caño"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_adaptacion_5x10_a_100",
@@ -3958,7 +4002,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -3974,7 +4017,9 @@
         "conexión",
         "accesorio de caño"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-75439",
+      "codigoProvisorio": true
     },
     {
       "id": "h_cuchara_aljibe",
@@ -3988,7 +4033,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -4002,7 +4046,9 @@
       "palabrasClave": [
         "zinguería para techos y plegados especiales"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-54337",
+      "codigoProvisorio": true
     },
     {
       "id": "h_codo_soldado_45",
@@ -4016,7 +4062,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -4026,11 +4071,13 @@
           "opciones": [
             {
               "valor": "CODO SOLDADO 75 / 45º",
-              "etiqueta": "CODO SOLDADO 75 / 45º"
+              "etiqueta": "CODO SOLDADO 75 / 45º",
+              "codigo": "TMP-57385"
             },
             {
               "valor": "CODO SOLDADO 100 / 45º",
-              "etiqueta": "CODO SOLDADO 100 / 45º"
+              "etiqueta": "CODO SOLDADO 100 / 45º",
+              "codigo": "TMP-65376"
             }
           ]
         }
@@ -4049,7 +4096,8 @@
         "conexión",
         "accesorio de caño"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_rinconero_1_2_cana",
@@ -4063,7 +4111,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -4073,15 +4120,18 @@
           "opciones": [
             {
               "valor": "RINCONERO 1/2 CAÑA 13",
-              "etiqueta": "RINCONERO 1/2 CAÑA 13"
+              "etiqueta": "RINCONERO 1/2 CAÑA 13",
+              "codigo": "TMP-52261"
             },
             {
               "valor": "RINCONERO 1/2 CAÑA 15",
-              "etiqueta": "RINCONERO 1/2 CAÑA 15"
+              "etiqueta": "RINCONERO 1/2 CAÑA 15",
+              "codigo": "TMP-96547"
             },
             {
               "valor": "RINCONERO 1/2 CAÑA 18",
-              "etiqueta": "RINCONERO 1/2 CAÑA 18"
+              "etiqueta": "RINCONERO 1/2 CAÑA 18",
+              "codigo": "TMP-60356"
             }
           ]
         }
@@ -4100,7 +4150,8 @@
         "canaleta",
         "accesorio de canaleta"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_esquinero_1_2_cana",
@@ -4114,7 +4165,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -4124,15 +4174,18 @@
           "opciones": [
             {
               "valor": "ESQUINERO 1/2 CAÑA 13",
-              "etiqueta": "ESQUINERO 1/2 CAÑA 13"
+              "etiqueta": "ESQUINERO 1/2 CAÑA 13",
+              "codigo": "TMP-15901"
             },
             {
               "valor": "ESQUINERO 1/2 CAÑA 15",
-              "etiqueta": "ESQUINERO 1/2 CAÑA 15"
+              "etiqueta": "ESQUINERO 1/2 CAÑA 15",
+              "codigo": "TMP-60187"
             },
             {
               "valor": "ESQUINERO 1/2 CAÑA 18",
-              "etiqueta": "ESQUINERO 1/2 CAÑA 18"
+              "etiqueta": "ESQUINERO 1/2 CAÑA 18",
+              "codigo": "TMP-52092"
             }
           ]
         }
@@ -4151,7 +4204,8 @@
         "canaleta",
         "accesorio de canaleta"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_intermedia_1_2_cana",
@@ -4165,7 +4219,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -4175,15 +4228,18 @@
           "opciones": [
             {
               "valor": "INTERMEDIA 1/2 CAÑA 13",
-              "etiqueta": "INTERMEDIA 1/2 CAÑA 13"
+              "etiqueta": "INTERMEDIA 1/2 CAÑA 13",
+              "codigo": "TMP-58869"
             },
             {
               "valor": "INTERMEDIA 1/2 CAÑA 15",
-              "etiqueta": "INTERMEDIA 1/2 CAÑA 15"
+              "etiqueta": "INTERMEDIA 1/2 CAÑA 15",
+              "codigo": "TMP-13155"
             },
             {
               "valor": "INTERMEDIA 1/2 CAÑA 18",
-              "etiqueta": "INTERMEDIA 1/2 CAÑA 18"
+              "etiqueta": "INTERMEDIA 1/2 CAÑA 18",
+              "codigo": "TMP-66964"
             }
           ]
         }
@@ -4202,7 +4258,8 @@
         "canaleta",
         "accesorio de canaleta"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_esquinero_moldura",
@@ -4216,7 +4273,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -4232,7 +4288,9 @@
         "canaleta",
         "accesorio de canaleta"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-55730",
+      "codigoProvisorio": true
     },
     {
       "id": "h_tapa_rectangular",
@@ -4246,7 +4304,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -4256,19 +4313,23 @@
           "opciones": [
             {
               "valor": "TAPA 7 X 15 X 10 DER.",
-              "etiqueta": "TAPA 7 X 15 X 10 DER."
+              "etiqueta": "TAPA 7 X 15 X 10 DER.",
+              "codigo": "TMP-84426"
             },
             {
               "valor": "TAPA 7 X 15 X 10 IZQ.",
-              "etiqueta": "TAPA 7 X 15 X 10 IZQ."
+              "etiqueta": "TAPA 7 X 15 X 10 IZQ.",
+              "codigo": "TMP-42909"
             },
             {
               "valor": "TAPA 7 X 18 X 10 DER.",
-              "etiqueta": "TAPA 7 X 18 X 10 DER."
+              "etiqueta": "TAPA 7 X 18 X 10 DER.",
+              "codigo": "TMP-63949"
             },
             {
               "valor": "TAPA 7 X 18 X 10 IZQ.",
-              "etiqueta": "TAPA 7 X 18 X 10 IZQ."
+              "etiqueta": "TAPA 7 X 18 X 10 IZQ.",
+              "codigo": "TMP-12774"
             }
           ]
         }
@@ -4287,7 +4348,8 @@
         "canaleta",
         "accesorio de canaleta"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_tapa_con_boqueta_rectangular",
@@ -4301,7 +4363,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -4311,19 +4372,23 @@
           "opciones": [
             {
               "valor": "TAPA CON BOQUETA 7 X 15 X 10 DER.",
-              "etiqueta": "TAPA CON BOQUETA 7 X 15 X 10 DER."
+              "etiqueta": "TAPA CON BOQUETA 7 X 15 X 10 DER.",
+              "codigo": "TMP-34364"
             },
             {
               "valor": "TAPA CON BOQUETA 7 X 15 X 10 IZQ.",
-              "etiqueta": "TAPA CON BOQUETA 7 X 15 X 10 IZQ."
+              "etiqueta": "TAPA CON BOQUETA 7 X 15 X 10 IZQ.",
+              "codigo": "TMP-81231"
             },
             {
               "valor": "TAPA CON BOQUETA 7 X 18 X 10 DER.",
-              "etiqueta": "TAPA CON BOQUETA 7 X 18 X 10 DER."
+              "etiqueta": "TAPA CON BOQUETA 7 X 18 X 10 DER.",
+              "codigo": "TMP-34319"
             },
             {
               "valor": "TAPA CON BOQUETA 7 X 18 X 10 IZQ.",
-              "etiqueta": "TAPA CON BOQUETA 7 X 18 X 10 IZQ."
+              "etiqueta": "TAPA CON BOQUETA 7 X 18 X 10 IZQ.",
+              "codigo": "TMP-10328"
             }
           ]
         }
@@ -4344,7 +4409,8 @@
         "salida de canaleta",
         "bajada"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_tapa_americana",
@@ -4358,7 +4424,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -4368,11 +4433,13 @@
           "opciones": [
             {
               "valor": "TAPA AMERICANA 15 DER",
-              "etiqueta": "TAPA AMERICANA 15 DER"
+              "etiqueta": "TAPA AMERICANA 15 DER",
+              "codigo": "TMP-19592"
             },
             {
               "valor": "TAPA AMERICANA 15 IZQ",
-              "etiqueta": "TAPA AMERICANA 15 IZQ"
+              "etiqueta": "TAPA AMERICANA 15 IZQ",
+              "codigo": "TMP-85913"
             }
           ]
         }
@@ -4391,7 +4458,8 @@
         "canaleta",
         "accesorio de canaleta"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_tapa_con_boqueta_americana",
@@ -4405,7 +4473,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -4415,11 +4482,13 @@
           "opciones": [
             {
               "valor": "TAPA CON BOQUETA AMERICANA 15 DER",
-              "etiqueta": "TAPA CON BOQUETA AMERICANA 15 DER"
+              "etiqueta": "TAPA CON BOQUETA AMERICANA 15 DER",
+              "codigo": "TMP-16498"
             },
             {
               "valor": "TAPA CON BOQUETA AMERICANA 15 IZQ",
-              "etiqueta": "TAPA CON BOQUETA AMERICANA 15 IZQ"
+              "etiqueta": "TAPA CON BOQUETA AMERICANA 15 IZQ",
+              "codigo": "TMP-91187"
             }
           ]
         }
@@ -4440,7 +4509,8 @@
         "salida de canaleta",
         "bajada"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_intermedia_americana",
@@ -4454,7 +4524,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -4470,7 +4539,9 @@
         "canaleta",
         "accesorio de canaleta"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-65772",
+      "codigoProvisorio": true
     },
     {
       "id": "h_rinconero_americana",
@@ -4484,7 +4555,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -4500,7 +4570,9 @@
         "canaleta",
         "accesorio de canaleta"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-63055",
+      "codigoProvisorio": true
     },
     {
       "id": "h_tapa_con_boqueta_hiper",
@@ -4514,7 +4586,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -4524,11 +4595,13 @@
           "opciones": [
             {
               "valor": "TAPA CON BOQUETA HIPER",
-              "etiqueta": "TAPA CON BOQUETA HIPER"
+              "etiqueta": "TAPA CON BOQUETA HIPER",
+              "codigo": "TMP-61483"
             },
             {
               "valor": "TAPA CON BOQUETA HIPER",
-              "etiqueta": "TAPA CON BOQUETA HIPER"
+              "etiqueta": "TAPA CON BOQUETA HIPER",
+              "codigo": "TMP-61484"
             }
           ]
         }
@@ -4549,7 +4622,8 @@
         "salida de canaleta",
         "bajada"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_tapa_hiper",
@@ -4563,7 +4637,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -4573,11 +4646,13 @@
           "opciones": [
             {
               "valor": "TAPA HIPER 15 DER",
-              "etiqueta": "TAPA HIPER 15 DER"
+              "etiqueta": "TAPA HIPER 15 DER",
+              "codigo": "TMP-44598"
             },
             {
               "valor": "TAPA HIPER 15 IZQ",
-              "etiqueta": "TAPA HIPER 15 IZQ"
+              "etiqueta": "TAPA HIPER 15 IZQ",
+              "codigo": "TMP-59623"
             }
           ]
         }
@@ -4596,7 +4671,8 @@
         "canaleta",
         "accesorio de canaleta"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_tapa_con_boqueta_moldura",
@@ -4610,7 +4686,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -4620,11 +4695,13 @@
           "opciones": [
             {
               "valor": "TAPA CON BOQUETA MOLDURA 15 DER",
-              "etiqueta": "TAPA CON BOQUETA MOLDURA 15 DER"
+              "etiqueta": "TAPA CON BOQUETA MOLDURA 15 DER",
+              "codigo": "TMP-63832"
             },
             {
               "valor": "TAPA CON BOQUETA MOLDURA 15 IZQ",
-              "etiqueta": "TAPA CON BOQUETA MOLDURA 15 IZQ"
+              "etiqueta": "TAPA CON BOQUETA MOLDURA 15 IZQ",
+              "codigo": "TMP-27449"
             }
           ]
         }
@@ -4645,7 +4722,8 @@
         "salida de canaleta",
         "bajada"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_tapa_moldura",
@@ -4659,7 +4737,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -4669,11 +4746,13 @@
           "opciones": [
             {
               "valor": "TAPA MOLDURA 15 DER",
-              "etiqueta": "TAPA MOLDURA 15 DER"
+              "etiqueta": "TAPA MOLDURA 15 DER",
+              "codigo": "TMP-40830"
             },
             {
               "valor": "TAPA MOLDURA 15 IZQ",
-              "etiqueta": "TAPA MOLDURA 15 IZQ"
+              "etiqueta": "TAPA MOLDURA 15 IZQ",
+              "codigo": "TMP-65631"
             }
           ]
         }
@@ -4692,7 +4771,8 @@
         "canaleta",
         "accesorio de canaleta"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_pasatechos_sellos_hermeticos",
@@ -4706,7 +4786,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -4716,51 +4795,63 @@
           "opciones": [
             {
               "valor": "SELLO HERMET. (PASA TECHO) D3 D.57 A 127 MM.",
-              "etiqueta": "SELLO HERMET. (PASA TECHO) D3 D.57 A 127 MM."
+              "etiqueta": "SELLO HERMET. (PASA TECHO) D3 D.57 A 127 MM.",
+              "codigo": "TMP-67981"
             },
             {
               "valor": "SELLO HERMET. (PASA TECHO) D4 D. 75 A 160 MM.",
-              "etiqueta": "SELLO HERMET. (PASA TECHO) D4 D. 75 A 160 MM."
+              "etiqueta": "SELLO HERMET. (PASA TECHO) D4 D. 75 A 160 MM.",
+              "codigo": "TMP-64601"
             },
             {
               "valor": "SELLO HERMET. (PASA TECHO) D5 D.108 A 190 MM.",
-              "etiqueta": "SELLO HERMET. (PASA TECHO) D5 D.108 A 190 MM."
+              "etiqueta": "SELLO HERMET. (PASA TECHO) D5 D.108 A 190 MM.",
+              "codigo": "TMP-16982"
             },
             {
               "valor": "SELLO HERMET. (PASA TECHO) D6 D.125 A 230 MM.",
-              "etiqueta": "SELLO HERMET. (PASA TECHO) D6 D.125 A 230 MM."
+              "etiqueta": "SELLO HERMET. (PASA TECHO) D6 D.125 A 230 MM.",
+              "codigo": "TMP-14329"
             },
             {
               "valor": "SELLO HERMET. (PASA TECHO) D7 D.150 A 280 MM.",
-              "etiqueta": "SELLO HERMET. (PASA TECHO) D7 D.150 A 280 MM."
+              "etiqueta": "SELLO HERMET. (PASA TECHO) D7 D.150 A 280 MM.",
+              "codigo": "TMP-66541"
             },
             {
               "valor": "SELLO HERMET. (PASA TECHO) D8 D.175 A 330 MM.",
-              "etiqueta": "SELLO HERMET. (PASA TECHO) D8 D.175 A 330 MM."
+              "etiqueta": "SELLO HERMET. (PASA TECHO) D8 D.175 A 330 MM.",
+              "codigo": "TMP-57693"
             },
             {
               "valor": "SELLO HERMET. ROJO D3 D.57 A 127 MM. ALTA TEMP.",
-              "etiqueta": "SELLO HERMET. ROJO D3 D.57 A 127 MM. ALTA TEMP."
+              "etiqueta": "SELLO HERMET. ROJO D3 D.57 A 127 MM. ALTA TEMP.",
+              "codigo": "TMP-67670"
             },
             {
               "valor": "SELLO HERMET. ROJO D4 D.75 A 160 MM. ALTA TEMP.",
-              "etiqueta": "SELLO HERMET. ROJO D4 D.75 A 160 MM. ALTA TEMP."
+              "etiqueta": "SELLO HERMET. ROJO D4 D.75 A 160 MM. ALTA TEMP.",
+              "codigo": "TMP-10664"
             },
             {
               "valor": "SELLO HERMET. ROJO D5 D.108 A 190 MM. ALTA TEMP.",
-              "etiqueta": "SELLO HERMET. ROJO D5 D.108 A 190 MM. ALTA TEMP."
+              "etiqueta": "SELLO HERMET. ROJO D5 D.108 A 190 MM. ALTA TEMP.",
+              "codigo": "TMP-30069"
             },
             {
               "valor": "SELLO HERMET. ROJO D6 D.125 A 230 MM. ALTA TEMP.",
-              "etiqueta": "SELLO HERMET. ROJO D6 D.125 A 230 MM. ALTA TEMP."
+              "etiqueta": "SELLO HERMET. ROJO D6 D.125 A 230 MM. ALTA TEMP.",
+              "codigo": "TMP-28000"
             },
             {
               "valor": "SELLO HERMET. ROJO D7 D.150 A 280 MM. ALTA TEMP.",
-              "etiqueta": "SELLO HERMET. ROJO D7 D.150 A 280 MM. ALTA TEMP."
+              "etiqueta": "SELLO HERMET. ROJO D7 D.150 A 280 MM. ALTA TEMP.",
+              "codigo": "TMP-75428"
             },
             {
               "valor": "SELLO HERMET. ROJO D8 D.175 A 330 MM. ALTA TEMP.",
-              "etiqueta": "SELLO HERMET. ROJO D8 D.175 A 330 MM. ALTA TEMP."
+              "etiqueta": "SELLO HERMET. ROJO D8 D.175 A 330 MM. ALTA TEMP.",
+              "codigo": "TMP-68296"
             }
           ]
         }
@@ -4781,7 +4872,8 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_tapa_camara_chapa_reforzada",
@@ -4795,7 +4887,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -4805,31 +4896,38 @@
           "opciones": [
             {
               "valor": "TAPA CAMARA CH.GALV. 20 X 20 REFORZ. FILETE ACERO",
-              "etiqueta": "TAPA CAMARA CH.GALV. 20 X 20 REFORZ. FILETE ACERO"
+              "etiqueta": "TAPA CAMARA CH.GALV. 20 X 20 REFORZ. FILETE ACERO",
+              "codigo": "TMP-17552"
             },
             {
               "valor": "TAPA CAMARA CH.GALV. 25 X 25 REFORZ. FILETE ACERO",
-              "etiqueta": "TAPA CAMARA CH.GALV. 25 X 25 REFORZ. FILETE ACERO"
+              "etiqueta": "TAPA CAMARA CH.GALV. 25 X 25 REFORZ. FILETE ACERO",
+              "codigo": "TMP-59822"
             },
             {
               "valor": "TAPA CAMARA CH.GALV. 30 X 30 REFORZ. FILETE ACERO",
-              "etiqueta": "TAPA CAMARA CH.GALV. 30 X 30 REFORZ. FILETE ACERO"
+              "etiqueta": "TAPA CAMARA CH.GALV. 30 X 30 REFORZ. FILETE ACERO",
+              "codigo": "TMP-60126"
             },
             {
               "valor": "TAPA CAMARA CH.GALV. 40 X 40 REFORZ. FILETE ACERO",
-              "etiqueta": "TAPA CAMARA CH.GALV. 40 X 40 REFORZ. FILETE ACERO"
+              "etiqueta": "TAPA CAMARA CH.GALV. 40 X 40 REFORZ. FILETE ACERO",
+              "codigo": "TMP-95968"
             },
             {
               "valor": "TAPA CAMARA CH.GALV. 50 X 50 REFORZ. FILETE ACERO",
-              "etiqueta": "TAPA CAMARA CH.GALV. 50 X 50 REFORZ. FILETE ACERO"
+              "etiqueta": "TAPA CAMARA CH.GALV. 50 X 50 REFORZ. FILETE ACERO",
+              "codigo": "TMP-78082"
             },
             {
               "valor": "TAPA CAMARA CH.GALV. 60 X 60 REFORZ. FILETE ACERO",
-              "etiqueta": "TAPA CAMARA CH.GALV. 60 X 60 REFORZ. FILETE ACERO"
+              "etiqueta": "TAPA CAMARA CH.GALV. 60 X 60 REFORZ. FILETE ACERO",
+              "codigo": "TMP-35976"
             },
             {
               "valor": "TAPA CAMARA CH.GALV. 70 X 70 REFORZ. FILETE ACERO",
-              "etiqueta": "TAPA CAMARA CH.GALV. 70 X 70 REFORZ. FILETE ACERO"
+              "etiqueta": "TAPA CAMARA CH.GALV. 70 X 70 REFORZ. FILETE ACERO",
+              "codigo": "TMP-73566"
             }
           ]
         }
@@ -4848,7 +4946,8 @@
         "canaleta",
         "accesorio de canaleta"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_hiperflex",
@@ -4862,7 +4961,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -4872,63 +4970,78 @@
           "opciones": [
             {
               "valor": "CAÑO HIPERFLEX 75 X 1 MT.",
-              "etiqueta": "CAÑO HIPERFLEX 75 X 1 MT."
+              "etiqueta": "CAÑO HIPERFLEX 75 X 1 MT.",
+              "codigo": "TMP-68768"
             },
             {
               "valor": "CAÑO HIPERFLEX 75 X 2 MT.",
-              "etiqueta": "CAÑO HIPERFLEX 75 X 2 MT."
+              "etiqueta": "CAÑO HIPERFLEX 75 X 2 MT.",
+              "codigo": "TMP-67313"
             },
             {
               "valor": "CAÑO HIPERFLEX 75 X 3 MT.",
-              "etiqueta": "CAÑO HIPERFLEX 75 X 3 MT."
+              "etiqueta": "CAÑO HIPERFLEX 75 X 3 MT.",
+              "codigo": "TMP-36510"
             },
             {
               "valor": "CAÑO HIPERFLEX 100 X 1 MT.",
-              "etiqueta": "CAÑO HIPERFLEX 100 X 1 MT."
+              "etiqueta": "CAÑO HIPERFLEX 100 X 1 MT.",
+              "codigo": "TMP-64643"
             },
             {
               "valor": "CAÑO HIPERFLEX 100 X 2 MT.",
-              "etiqueta": "CAÑO HIPERFLEX 100 X 2 MT."
+              "etiqueta": "CAÑO HIPERFLEX 100 X 2 MT.",
+              "codigo": "TMP-59958"
             },
             {
               "valor": "CAÑO HIPERFLEX 100 X 3 MT.",
-              "etiqueta": "CAÑO HIPERFLEX 100 X 3 MT."
+              "etiqueta": "CAÑO HIPERFLEX 100 X 3 MT.",
+              "codigo": "TMP-87145"
             },
             {
               "valor": "CAÑO HIPERFLEX 125 X 1 MT.",
-              "etiqueta": "CAÑO HIPERFLEX 125 X 1 MT."
+              "etiqueta": "CAÑO HIPERFLEX 125 X 1 MT.",
+              "codigo": "TMP-80410"
             },
             {
               "valor": "CAÑO HIPERFLEX 125 X 2 MT.",
-              "etiqueta": "CAÑO HIPERFLEX 125 X 2 MT."
+              "etiqueta": "CAÑO HIPERFLEX 125 X 2 MT.",
+              "codigo": "TMP-68567"
             },
             {
               "valor": "CAÑO HIPERFLEX 125 X 3 MT.",
-              "etiqueta": "CAÑO HIPERFLEX 125 X 3 MT."
+              "etiqueta": "CAÑO HIPERFLEX 125 X 3 MT.",
+              "codigo": "TMP-55948"
             },
             {
               "valor": "CAÑO HIPERFLEX 150 X 1 MT.",
-              "etiqueta": "CAÑO HIPERFLEX 150 X 1 MT."
+              "etiqueta": "CAÑO HIPERFLEX 150 X 1 MT.",
+              "codigo": "TMP-97562"
             },
             {
               "valor": "CAÑO HIPERFLEX 150 X 2 MT.",
-              "etiqueta": "CAÑO HIPERFLEX 150 X 2 MT."
+              "etiqueta": "CAÑO HIPERFLEX 150 X 2 MT.",
+              "codigo": "TMP-85719"
             },
             {
               "valor": "CAÑO HIPERFLEX 150 X 3 MT",
-              "etiqueta": "CAÑO HIPERFLEX 150 X 3 MT"
+              "etiqueta": "CAÑO HIPERFLEX 150 X 3 MT",
+              "codigo": "TMP-18938"
             },
             {
               "valor": "CAÑO HIPERFLEX 150 X 5 MT.",
-              "etiqueta": "CAÑO HIPERFLEX 150 X 5 MT."
+              "etiqueta": "CAÑO HIPERFLEX 150 X 5 MT.",
+              "codigo": "TMP-36638"
             },
             {
               "valor": "CAÑO HIPERFLEX 200 X 1 MT.",
-              "etiqueta": "CAÑO HIPERFLEX 200 X 1 MT."
+              "etiqueta": "CAÑO HIPERFLEX 200 X 1 MT.",
+              "codigo": "TMP-83230"
             },
             {
               "valor": "CAÑO HIPERFLEX 200 X 2 MT.",
-              "etiqueta": "CAÑO HIPERFLEX 200 X 2 MT."
+              "etiqueta": "CAÑO HIPERFLEX 200 X 2 MT.",
+              "codigo": "TMP-77675"
             }
           ]
         }
@@ -4949,7 +5062,8 @@
         "conducto",
         "tubo"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_rejas_hierro_fundido",
@@ -4963,7 +5077,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -4973,19 +5086,23 @@
           "opciones": [
             {
               "valor": "REJA DE HIERRO FUND. 15X15 C/MARCO",
-              "etiqueta": "REJA DE HIERRO FUND. 15X15 C/MARCO"
+              "etiqueta": "REJA DE HIERRO FUND. 15X15 C/MARCO",
+              "codigo": "TMP-83634"
             },
             {
               "valor": "REJA DE HIERRO FUND. 20X20 C/MARCO",
-              "etiqueta": "REJA DE HIERRO FUND. 20X20 C/MARCO"
+              "etiqueta": "REJA DE HIERRO FUND. 20X20 C/MARCO",
+              "codigo": "TMP-57494"
             },
             {
               "valor": "REJA DE HIERRO FUND. 25X25 C/MARCO",
-              "etiqueta": "REJA DE HIERRO FUND. 25X25 C/MARCO"
+              "etiqueta": "REJA DE HIERRO FUND. 25X25 C/MARCO",
+              "codigo": "TMP-46512"
             },
             {
               "valor": "REJA DE HIERRO FUND. 30X30 C/MARCO",
-              "etiqueta": "REJA DE HIERRO FUND. 30X30 C/MARCO"
+              "etiqueta": "REJA DE HIERRO FUND. 30X30 C/MARCO",
+              "codigo": "TMP-74720"
             }
           ]
         }
@@ -5004,7 +5121,8 @@
         "ventilación",
         "respiradero"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_reja_de_plastica",
@@ -5018,7 +5136,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -5028,11 +5145,13 @@
           "opciones": [
             {
               "valor": "REJA DE PLASTICO REFORZADA. 20X20 C/MARCO",
-              "etiqueta": "REJA DE PLASTICO REFORZADA. 20X20 C/MARCO"
+              "etiqueta": "REJA DE PLASTICO REFORZADA. 20X20 C/MARCO",
+              "codigo": "TMP-72992"
             },
             {
               "valor": "REJA DE PLASTICO REFORZADA. 25X25 C/MARCO",
-              "etiqueta": "REJA DE PLASTICO REFORZADA. 25X25 C/MARCO"
+              "etiqueta": "REJA DE PLASTICO REFORZADA. 25X25 C/MARCO",
+              "codigo": "TMP-74490"
             }
           ]
         }
@@ -5051,7 +5170,8 @@
         "ventilación",
         "respiradero"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_grampa_1_2_omega",
@@ -5065,7 +5185,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -5075,27 +5194,33 @@
           "opciones": [
             {
               "valor": "GRAMPA 1/2 OMEGA 1/2`",
-              "etiqueta": "GRAMPA 1/2 OMEGA 1/2`"
+              "etiqueta": "GRAMPA 1/2 OMEGA 1/2`",
+              "codigo": "TMP-17808"
             },
             {
               "valor": "GRAMPA 1/2 OMEGA 3/4`",
-              "etiqueta": "GRAMPA 1/2 OMEGA 3/4`"
+              "etiqueta": "GRAMPA 1/2 OMEGA 3/4`",
+              "codigo": "TMP-68448"
             },
             {
               "valor": "GRAMPA 1/2 OMEGA 1`",
-              "etiqueta": "GRAMPA 1/2 OMEGA 1`"
+              "etiqueta": "GRAMPA 1/2 OMEGA 1`",
+              "codigo": "TMP-23163"
             },
             {
               "valor": "GRAMPA 1/2 OMEGA 1 1/4`",
-              "etiqueta": "GRAMPA 1/2 OMEGA 1 1/4`"
+              "etiqueta": "GRAMPA 1/2 OMEGA 1 1/4`",
+              "codigo": "TMP-43023"
             },
             {
               "valor": "GRAMPA 1/2 OMEGA 1 1/2`",
-              "etiqueta": "GRAMPA 1/2 OMEGA 1 1/2`"
+              "etiqueta": "GRAMPA 1/2 OMEGA 1 1/2`",
+              "codigo": "TMP-20617"
             },
             {
               "valor": "GRAMPA 1/2 OMEGA 2`",
-              "etiqueta": "GRAMPA 1/2 OMEGA 2`"
+              "etiqueta": "GRAMPA 1/2 OMEGA 2`",
+              "codigo": "TMP-95376"
             }
           ]
         }
@@ -5122,7 +5247,8 @@
         "sujeción",
         "fijación"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_grampa_amurar",
@@ -5136,7 +5262,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -5146,43 +5271,53 @@
           "opciones": [
             {
               "valor": "GRAMPA AMURAR 1/2` X 8 CM",
-              "etiqueta": "GRAMPA AMURAR 1/2` X 8 CM"
+              "etiqueta": "GRAMPA AMURAR 1/2` X 8 CM",
+              "codigo": "TMP-84175"
             },
             {
               "valor": "GRAMPA AMURAR 3/4` X 8 CM",
-              "etiqueta": "GRAMPA AMURAR 3/4` X 8 CM"
+              "etiqueta": "GRAMPA AMURAR 3/4` X 8 CM",
+              "codigo": "TMP-20335"
             },
             {
               "valor": "GRAMPA AMURAR 1` X 8 CM",
-              "etiqueta": "GRAMPA AMURAR 1` X 8 CM"
+              "etiqueta": "GRAMPA AMURAR 1` X 8 CM",
+              "codigo": "TMP-22910"
             },
             {
               "valor": "GRAMPA AMURAR 1 1/4` X 8 CM",
-              "etiqueta": "GRAMPA AMURAR 1 1/4` X 8 CM"
+              "etiqueta": "GRAMPA AMURAR 1 1/4` X 8 CM",
+              "codigo": "TMP-68210"
             },
             {
               "valor": "GRAMPA AMURAR 2` X 20 CM",
-              "etiqueta": "GRAMPA AMURAR 2` X 20 CM"
+              "etiqueta": "GRAMPA AMURAR 2` X 20 CM",
+              "codigo": "TMP-10575"
             },
             {
               "valor": "GRAMPA AMURAR 75 X 30 CM",
-              "etiqueta": "GRAMPA AMURAR 75 X 30 CM"
+              "etiqueta": "GRAMPA AMURAR 75 X 30 CM",
+              "codigo": "TMP-49518"
             },
             {
               "valor": "GRAMPA AMURAR 100 X 30 CM",
-              "etiqueta": "GRAMPA AMURAR 100 X 30 CM"
+              "etiqueta": "GRAMPA AMURAR 100 X 30 CM",
+              "codigo": "TMP-42799"
             },
             {
               "valor": "GRAMPA AMURAR 125 X 30 CM",
-              "etiqueta": "GRAMPA AMURAR 125 X 30 CM"
+              "etiqueta": "GRAMPA AMURAR 125 X 30 CM",
+              "codigo": "TMP-29294"
             },
             {
               "valor": "GRAMPA AMURAR 150 X 30 CM",
-              "etiqueta": "GRAMPA AMURAR 150 X 30 CM"
+              "etiqueta": "GRAMPA AMURAR 150 X 30 CM",
+              "codigo": "TMP-40846"
             },
             {
               "valor": "GRAMPA AMURAR 200 X 30 CM",
-              "etiqueta": "GRAMPA AMURAR 200 X 30 CM"
+              "etiqueta": "GRAMPA AMURAR 200 X 30 CM",
+              "codigo": "TMP-25854"
             }
           ]
         }
@@ -5202,7 +5337,8 @@
         "sujeción",
         "fijación"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_grampa_omega",
@@ -5216,7 +5352,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -5226,71 +5361,88 @@
           "opciones": [
             {
               "valor": "GRAMPA OMEGA 75",
-              "etiqueta": "GRAMPA OMEGA 75"
+              "etiqueta": "GRAMPA OMEGA 75",
+              "codigo": "TMP-30377"
             },
             {
               "valor": "GRAMPA OMEGA 100",
-              "etiqueta": "GRAMPA OMEGA 100"
+              "etiqueta": "GRAMPA OMEGA 100",
+              "codigo": "TMP-74828"
             },
             {
               "valor": "GRAMPA OMEGA 110",
-              "etiqueta": "GRAMPA OMEGA 110"
+              "etiqueta": "GRAMPA OMEGA 110",
+              "codigo": "TMP-55573"
             },
             {
               "valor": "GRAMPA OMEGA 125",
-              "etiqueta": "GRAMPA OMEGA 125"
+              "etiqueta": "GRAMPA OMEGA 125",
+              "codigo": "TMP-76477"
             },
             {
               "valor": "GRAMPA OMEGA 150",
-              "etiqueta": "GRAMPA OMEGA 150"
+              "etiqueta": "GRAMPA OMEGA 150",
+              "codigo": "TMP-24977"
             },
             {
               "valor": "GRAMPA OMEGA 160",
-              "etiqueta": "GRAMPA OMEGA 160"
+              "etiqueta": "GRAMPA OMEGA 160",
+              "codigo": "TMP-83018"
             },
             {
               "valor": "GRAMPA OMEGA 200",
-              "etiqueta": "GRAMPA OMEGA 200"
+              "etiqueta": "GRAMPA OMEGA 200",
+              "codigo": "TMP-21053"
             },
             {
               "valor": "GRAMPA OMEGA 1/2`",
-              "etiqueta": "GRAMPA OMEGA 1/2`"
+              "etiqueta": "GRAMPA OMEGA 1/2`",
+              "codigo": "TMP-95155"
             },
             {
               "valor": "GRAMPA OMEGA 3/4`",
-              "etiqueta": "GRAMPA OMEGA 3/4`"
+              "etiqueta": "GRAMPA OMEGA 3/4`",
+              "codigo": "TMP-63275"
             },
             {
               "valor": "GRAMPA OMEGA 1`",
-              "etiqueta": "GRAMPA OMEGA 1`"
+              "etiqueta": "GRAMPA OMEGA 1`",
+              "codigo": "TMP-84564"
             },
             {
               "valor": "GRAMPA OMEGA 1 1/4`",
-              "etiqueta": "GRAMPA OMEGA 1 1/4`"
+              "etiqueta": "GRAMPA OMEGA 1 1/4`",
+              "codigo": "TMP-88164"
             },
             {
               "valor": "GRAMPA OMEGA 1 1/2`",
-              "etiqueta": "GRAMPA OMEGA 1 1/2`"
+              "etiqueta": "GRAMPA OMEGA 1 1/2`",
+              "codigo": "TMP-49378"
             },
             {
               "valor": "GRAMPA OMEGA 2`",
-              "etiqueta": "GRAMPA OMEGA 2`"
+              "etiqueta": "GRAMPA OMEGA 2`",
+              "codigo": "TMP-12351"
             },
             {
               "valor": "GRAMPA OMEGA 2 1/2`",
-              "etiqueta": "GRAMPA OMEGA 2 1/2`"
+              "etiqueta": "GRAMPA OMEGA 2 1/2`",
+              "codigo": "TMP-79573"
             },
             {
               "valor": "GRAMPA OMEGA 40",
-              "etiqueta": "GRAMPA OMEGA 40"
+              "etiqueta": "GRAMPA OMEGA 40",
+              "codigo": "TMP-40425"
             },
             {
               "valor": "GRAMPA OMEGA 50",
-              "etiqueta": "GRAMPA OMEGA 50"
+              "etiqueta": "GRAMPA OMEGA 50",
+              "codigo": "TMP-27616"
             },
             {
               "valor": "GRAMPA OMEGA 63",
-              "etiqueta": "GRAMPA OMEGA 63"
+              "etiqueta": "GRAMPA OMEGA 63",
+              "codigo": "TMP-13662"
             }
           ]
         }
@@ -5317,7 +5469,8 @@
         "sujeción",
         "fijación"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_soportes_lavatorios_y_termotanque",
@@ -5331,7 +5484,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -5341,19 +5493,23 @@
           "opciones": [
             {
               "valor": "SOPORTE LAVATORIO FERRUM",
-              "etiqueta": "SOPORTE LAVATORIO FERRUM"
+              "etiqueta": "SOPORTE LAVATORIO FERRUM",
+              "codigo": "TMP-10912"
             },
             {
               "valor": "SOPORTE LAVATORIO `ELE` (PAR)",
-              "etiqueta": "SOPORTE LAVATORIO `ELE` (PAR)"
+              "etiqueta": "SOPORTE LAVATORIO `ELE` (PAR)",
+              "codigo": "TMP-23275"
             },
             {
               "valor": "SOPORTE TERMOTANQUE P/ARRIMAR",
-              "etiqueta": "SOPORTE TERMOTANQUE P/ARRIMAR"
+              "etiqueta": "SOPORTE TERMOTANQUE P/ARRIMAR",
+              "codigo": "TMP-41364"
             },
             {
               "valor": "SOPORTE LAVATORIO LARG. C/NERVIO",
-              "etiqueta": "SOPORTE LAVATORIO LARG. C/NERVIO"
+              "etiqueta": "SOPORTE LAVATORIO LARG. C/NERVIO",
+              "codigo": "TMP-40310"
             }
           ]
         }
@@ -5370,7 +5526,8 @@
       "palabrasClave": [
         "accesorios sanitarios"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_clavo_gancho_x_kg",
@@ -5384,7 +5541,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -5407,7 +5563,9 @@
       "palabrasClave": [
         "accesorios sanitarios"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-96738",
+      "codigoProvisorio": true
     },
     {
       "id": "h_fleje_perforado_chapa_0_7_x_30_mts",
@@ -5421,7 +5579,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -5444,7 +5601,9 @@
       "palabrasClave": [
         "accesorios sanitarios"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-29706",
+      "codigoProvisorio": true
     },
     {
       "id": "h_torniquetes",
@@ -5458,7 +5617,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -5468,11 +5626,13 @@
           "opciones": [
             {
               "valor": "TORNIQUETE MINI `TV`",
-              "etiqueta": "TORNIQUETE MINI `TV`"
+              "etiqueta": "TORNIQUETE MINI `TV`",
+              "codigo": "TMP-97124"
             },
             {
               "valor": "TORNIQUETE N° 7 (5 MM)",
-              "etiqueta": "TORNIQUETE N° 7 (5 MM)"
+              "etiqueta": "TORNIQUETE N° 7 (5 MM)",
+              "codigo": "TMP-52048"
             }
           ]
         }
@@ -5489,7 +5649,8 @@
       "palabrasClave": [
         "accesorios sanitarios"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_torn_bronce",
@@ -5503,7 +5664,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -5513,15 +5673,18 @@
           "opciones": [
             {
               "valor": "TORNILLO BRONCE 22 X 70 C. CROMO HEXAGONAL",
-              "etiqueta": "TORNILLO BRONCE 22 X 70 C. CROMO HEXAGONAL"
+              "etiqueta": "TORNILLO BRONCE 22 X 70 C. CROMO HEXAGONAL",
+              "codigo": "TMP-50208"
             },
             {
               "valor": "TORNILLO BRONCE 22 X 80 C. CROMO HEXAGONAL\"",
-              "etiqueta": "TORNILLO BRONCE 22 X 80 C. CROMO HEXAGONAL\""
+              "etiqueta": "TORNILLO BRONCE 22 X 80 C. CROMO HEXAGONAL\"",
+              "codigo": "TMP-98265"
             },
             {
               "valor": "TORNILLO BRONCE TAPA CAMARA",
-              "etiqueta": "TORNILLO BRONCE TAPA CAMARA"
+              "etiqueta": "TORNILLO BRONCE TAPA CAMARA",
+              "codigo": "TMP-14410"
             }
           ]
         }
@@ -5538,7 +5701,8 @@
       "palabrasClave": [
         "accesorios sanitarios"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_plancheta",
@@ -5552,7 +5716,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -5569,7 +5732,9 @@
         "fogón",
         "asado"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-13520",
+      "codigoProvisorio": true
     },
     {
       "id": "h_fogonero_mediano_parrilla",
@@ -5583,7 +5748,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -5600,7 +5764,9 @@
         "fogón",
         "asado"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-64993",
+      "codigoProvisorio": true
     },
     {
       "id": "h_estaca_mediana",
@@ -5614,7 +5780,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -5631,7 +5796,9 @@
         "fogón",
         "asado"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-31889",
+      "codigoProvisorio": true
     },
     {
       "id": "h_fogonero_grande",
@@ -5645,7 +5812,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -5662,7 +5828,9 @@
         "fogón",
         "asado"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-31674",
+      "codigoProvisorio": true
     },
     {
       "id": "h_estaca_grande",
@@ -5676,7 +5844,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -5693,7 +5860,9 @@
         "fogón",
         "asado"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-52453",
+      "codigoProvisorio": true
     },
     {
       "id": "h_parrilla_grande_con_soportes",
@@ -5707,7 +5876,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -5724,7 +5892,9 @@
         "fogón",
         "asado"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-61188",
+      "codigoProvisorio": true
     },
     {
       "id": "h_montante",
@@ -5738,7 +5908,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -5748,23 +5917,28 @@
           "opciones": [
             {
               "valor": "MONTANTE 34 MM X 2,6 MT.",
-              "etiqueta": "MONTANTE 34 MM X 2,6 MT."
+              "etiqueta": "MONTANTE 34 MM X 2,6 MT.",
+              "codigo": "TMP-20342"
             },
             {
               "valor": "MONTANTE 34 MM X 3 MT. LARGO ESPEC.",
-              "etiqueta": "MONTANTE 34 MM X 3 MT. LARGO ESPEC."
+              "etiqueta": "MONTANTE 34 MM X 3 MT. LARGO ESPEC.",
+              "codigo": "TMP-64168"
             },
             {
               "valor": "MONTANTE 69 MM X 2,6 MT.",
-              "etiqueta": "MONTANTE 69 MM X 2,6 MT."
+              "etiqueta": "MONTANTE 69 MM X 2,6 MT.",
+              "codigo": "TMP-68520"
             },
             {
               "valor": "MONTANTE 69 MM X 3 MT. LARGO ESPEC.",
-              "etiqueta": "MONTANTE 69 MM X 3 MT. LARGO ESPEC."
+              "etiqueta": "MONTANTE 69 MM X 3 MT. LARGO ESPEC.",
+              "codigo": "TMP-22898"
             },
             {
               "valor": "MONTANTE 99 MM X 2,6 MT.",
-              "etiqueta": "MONTANTE 99 MM X 2,6 MT."
+              "etiqueta": "MONTANTE 99 MM X 2,6 MT.",
+              "codigo": "TMP-69461"
             }
           ]
         }
@@ -5788,7 +5962,8 @@
         "tabique",
         "cielorraso"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_solera",
@@ -5802,7 +5977,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -5812,23 +5986,28 @@
           "opciones": [
             {
               "valor": "SOLERA 35 MM X 2,6 MT.",
-              "etiqueta": "SOLERA 35 MM X 2,6 MT."
+              "etiqueta": "SOLERA 35 MM X 2,6 MT.",
+              "codigo": "TMP-91479"
             },
             {
               "valor": "SOLERA 35 MM X 3 MT. LARGO ESPEC.",
-              "etiqueta": "SOLERA 35 MM X 3 MT. LARGO ESPEC."
+              "etiqueta": "SOLERA 35 MM X 3 MT. LARGO ESPEC.",
+              "codigo": "TMP-45747"
             },
             {
               "valor": "SOLERA 70 MM X 2,6 MT.",
-              "etiqueta": "SOLERA 70 MM X 2,6 MT."
+              "etiqueta": "SOLERA 70 MM X 2,6 MT.",
+              "codigo": "TMP-42274"
             },
             {
               "valor": "SOLERA 70 MM X 3 MT. LARGO ESPEC.",
-              "etiqueta": "SOLERA 70 MM X 3 MT. LARGO ESPEC."
+              "etiqueta": "SOLERA 70 MM X 3 MT. LARGO ESPEC.",
+              "codigo": "TMP-30060"
             },
             {
               "valor": "SOLERA 100 MM X 2,6 MT.",
-              "etiqueta": "SOLERA 100 MM X 2,6 MT."
+              "etiqueta": "SOLERA 100 MM X 2,6 MT.",
+              "codigo": "TMP-13310"
             }
           ]
         }
@@ -5852,7 +6031,8 @@
         "tabique",
         "cielorraso"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_omega",
@@ -5866,7 +6046,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -5887,7 +6066,9 @@
         "tabique",
         "cielorraso"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-52227",
+      "codigoProvisorio": true
     },
     {
       "id": "h_buna_perimetral",
@@ -5901,7 +6082,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -5922,7 +6102,9 @@
         "tabique",
         "cielorraso"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-91342",
+      "codigoProvisorio": true
     },
     {
       "id": "h_cantonera",
@@ -5936,7 +6118,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -5957,7 +6138,9 @@
         "tabique",
         "cielorraso"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-92035",
+      "codigoProvisorio": true
     },
     {
       "id": "h_angulo_de_ajuste",
@@ -5971,7 +6154,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -5992,7 +6174,9 @@
         "tabique",
         "cielorraso"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-95105",
+      "codigoProvisorio": true
     },
     {
       "id": "h_perfiles_pgc",
@@ -6006,7 +6190,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -6016,43 +6199,53 @@
           "opciones": [
             {
               "valor": "PGC 70 C/PUNCH X 0.9 MM X 6 MT",
-              "etiqueta": "PGC 70 C/PUNCH X 0.9 MM X 6 MT"
+              "etiqueta": "PGC 70 C/PUNCH X 0.9 MM X 6 MT",
+              "codigo": "TMP-24898"
             },
             {
               "valor": "PGC 100 C/PUNCH X 0.9 MM X 6 MT",
-              "etiqueta": "PGC 100 C/PUNCH X 0.9 MM X 6 MT"
+              "etiqueta": "PGC 100 C/PUNCH X 0.9 MM X 6 MT",
+              "codigo": "TMP-37372"
             },
             {
               "valor": "PGC 100 C/PUNCH X 0.9 MM X MT ESPECIAL",
-              "etiqueta": "PGC 100 C/PUNCH X 0.9 MM X MT ESPECIAL"
+              "etiqueta": "PGC 100 C/PUNCH X 0.9 MM X MT ESPECIAL",
+              "codigo": "TMP-16420"
             },
             {
               "valor": "PGC 100 C/PUNCH X 1.25 MM X 6 MT",
-              "etiqueta": "PGC 100 C/PUNCH X 1.25 MM X 6 MT"
+              "etiqueta": "PGC 100 C/PUNCH X 1.25 MM X 6 MT",
+              "codigo": "TMP-90035"
             },
             {
               "valor": "PGC 100 C/PUNCH X 1.25 MM X MT ESPECIAL",
-              "etiqueta": "PGC 100 C/PUNCH X 1.25 MM X MT ESPECIAL"
+              "etiqueta": "PGC 100 C/PUNCH X 1.25 MM X MT ESPECIAL",
+              "codigo": "TMP-91837"
             },
             {
               "valor": "PGC 150 C/PUNCH X 0.9 MM X 6 MT",
-              "etiqueta": "PGC 150 C/PUNCH X 0.9 MM X 6 MT"
+              "etiqueta": "PGC 150 C/PUNCH X 0.9 MM X 6 MT",
+              "codigo": "TMP-76021"
             },
             {
               "valor": "PGC 150 C/PUNCH X 1.25 MM X 6 MT",
-              "etiqueta": "PGC 150 C/PUNCH X 1.25 MM X 6 MT"
+              "etiqueta": "PGC 150 C/PUNCH X 1.25 MM X 6 MT",
+              "codigo": "TMP-96108"
             },
             {
               "valor": "PGC 150 C/PUNCH X 1.6 MM X 6 MT",
-              "etiqueta": "PGC 150 C/PUNCH X 1.6 MM X 6 MT"
+              "etiqueta": "PGC 150 C/PUNCH X 1.6 MM X 6 MT",
+              "codigo": "TMP-43879"
             },
             {
               "valor": "PGC 200 C/PUNCH X 1.6 MM X 6 MT",
-              "etiqueta": "PGC 200 C/PUNCH X 1.6 MM X 6 MT"
+              "etiqueta": "PGC 200 C/PUNCH X 1.6 MM X 6 MT",
+              "codigo": "TMP-76263"
             },
             {
               "valor": "PGC 200 C/PUNCH X 2 MM X 6 MT",
-              "etiqueta": "PGC 200 C/PUNCH X 2 MM X 6 MT"
+              "etiqueta": "PGC 200 C/PUNCH X 2 MM X 6 MT",
+              "codigo": "TMP-66098"
             }
           ]
         }
@@ -6076,7 +6269,8 @@
         "tabique",
         "cielorraso"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_perfiles_pgu",
@@ -6090,7 +6284,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -6100,31 +6293,38 @@
           "opciones": [
             {
               "valor": "PGU 70 X 0.9 MM X 6 MT",
-              "etiqueta": "PGU 70 X 0.9 MM X 6 MT"
+              "etiqueta": "PGU 70 X 0.9 MM X 6 MT",
+              "codigo": "TMP-34456"
             },
             {
               "valor": "PGU 100 X 0.9 MM X 6 MT",
-              "etiqueta": "PGU 100 X 0.9 MM X 6 MT"
+              "etiqueta": "PGU 100 X 0.9 MM X 6 MT",
+              "codigo": "TMP-78042"
             },
             {
               "valor": "PGU 100 X 1.25 MM X 6 MT",
-              "etiqueta": "PGU 100 X 1.25 MM X 6 MT"
+              "etiqueta": "PGU 100 X 1.25 MM X 6 MT",
+              "codigo": "TMP-92457"
             },
             {
               "valor": "PGU 150 X 1.25 MM X 6 MT",
-              "etiqueta": "PGU 150 X 1.25 MM X 6 MT"
+              "etiqueta": "PGU 150 X 1.25 MM X 6 MT",
+              "codigo": "TMP-63446"
             },
             {
               "valor": "PGU 150 X 1.6 MM X 6 MT",
-              "etiqueta": "PGU 150 X 1.6 MM X 6 MT"
+              "etiqueta": "PGU 150 X 1.6 MM X 6 MT",
+              "codigo": "TMP-95373"
             },
             {
               "valor": "PGU 200 X 1.6 MM X 6 MT",
-              "etiqueta": "PGU 200 X 1.6 MM X 6 MT"
+              "etiqueta": "PGU 200 X 1.6 MM X 6 MT",
+              "codigo": "TMP-99445"
             },
             {
               "valor": "PGU 200 X 2 MM X 6 MT",
-              "etiqueta": "PGU 200 X 2 MM X 6 MT"
+              "etiqueta": "PGU 200 X 2 MM X 6 MT",
+              "codigo": "TMP-66228"
             }
           ]
         }
@@ -6148,7 +6348,8 @@
         "tabique",
         "cielorraso"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_anclaje_steel",
@@ -6162,7 +6363,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -6183,7 +6383,9 @@
         "tabique",
         "cielorraso"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-82686",
+      "codigoProvisorio": true
     },
     {
       "id": "h_cartela",
@@ -6197,7 +6399,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -6207,11 +6408,13 @@
           "opciones": [
             {
               "valor": "CARTELA 200 X 200MM ESPESOR 1.25MM",
-              "etiqueta": "CARTELA 200 X 200MM ESPESOR 1.25MM"
+              "etiqueta": "CARTELA 200 X 200MM ESPESOR 1.25MM",
+              "codigo": "TMP-15313"
             },
             {
               "valor": "CARTELA 300 X 300MM ESPESOR 1.25MM",
-              "etiqueta": "CARTELA 300 X 300MM ESPESOR 1.25MM"
+              "etiqueta": "CARTELA 300 X 300MM ESPESOR 1.25MM",
+              "codigo": "TMP-83817"
             }
           ]
         }
@@ -6235,7 +6438,8 @@
         "tabique",
         "cielorraso"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_soporte_l_chico",
@@ -6249,7 +6453,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -6270,7 +6473,9 @@
         "tabique",
         "cielorraso"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-56348",
+      "codigoProvisorio": true
     },
     {
       "id": "h_soporte_l_grande",
@@ -6284,7 +6489,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -6305,7 +6509,9 @@
         "tabique",
         "cielorraso"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-10429",
+      "codigoProvisorio": true
     },
     {
       "id": "h_tensor_cruz_de_san_andres",
@@ -6319,7 +6525,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -6340,7 +6545,9 @@
         "tabique",
         "cielorraso"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-65881",
+      "codigoProvisorio": true
     },
     {
       "id": "h_conector_cabio",
@@ -6354,7 +6561,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [],
       "empresas": [
         "hiper",
@@ -6375,7 +6581,9 @@
         "tabique",
         "cielorraso"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-72800",
+      "codigoProvisorio": true
     },
     {
       "id": "h_bases_extractores_eolicos",
@@ -6389,7 +6597,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -6399,15 +6606,18 @@
           "opciones": [
             {
               "valor": "BASE COMUN EXTRACTOR EOLICO 200",
-              "etiqueta": "BASE COMUN EXTRACTOR EOLICO 200"
+              "etiqueta": "BASE COMUN EXTRACTOR EOLICO 200",
+              "codigo": "TMP-85350"
             },
             {
               "valor": "BASE COMUN EXTRACTOR EOLICO 400",
-              "etiqueta": "BASE COMUN EXTRACTOR EOLICO 400"
+              "etiqueta": "BASE COMUN EXTRACTOR EOLICO 400",
+              "codigo": "TMP-36860"
             },
             {
               "valor": "BASE COMUN EXTRACTOR EOLICO 600",
-              "etiqueta": "BASE COMUN EXTRACTOR EOLICO 600"
+              "etiqueta": "BASE COMUN EXTRACTOR EOLICO 600",
+              "codigo": "TMP-29074"
             }
           ]
         }
@@ -6428,7 +6638,8 @@
         "tiraje",
         "remate de caño"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_espina_perimetral",
@@ -6442,7 +6653,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -6465,7 +6675,9 @@
         "artesanías"
       ],
       "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
-      "notaOrigen": "[A CONFIRMAR] Marca Abasto en la web; no se publica dónde se fabrica."
+      "notaOrigen": "[A CONFIRMAR] Marca Abasto en la web; no se publica dónde se fabrica.",
+      "codigo": "TMP-47109",
+      "codigoProvisorio": true
     },
     {
       "id": "h_canos_chapa_n_30",
@@ -6479,7 +6691,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -6489,35 +6700,43 @@
           "opciones": [
             {
               "valor": "CAÑO 75 X 1 MT. CH.Nº 30",
-              "etiqueta": "CAÑO 75 X 1 MT. CH.Nº 30"
+              "etiqueta": "CAÑO 75 X 1 MT. CH.Nº 30",
+              "codigo": "TMP-41501"
             },
             {
               "valor": "CAÑO 100 X 1 MT. CH.Nº 30",
-              "etiqueta": "CAÑO 100 X 1 MT. CH.Nº 30"
+              "etiqueta": "CAÑO 100 X 1 MT. CH.Nº 30",
+              "codigo": "TMP-73730"
             },
             {
               "valor": "CAÑO 125 X 1 MT. CH.Nº 30",
-              "etiqueta": "CAÑO 125 X 1 MT. CH.Nº 30"
+              "etiqueta": "CAÑO 125 X 1 MT. CH.Nº 30",
+              "codigo": "TMP-89917"
             },
             {
               "valor": "CAÑO 150 X 1 MT. CH.Nº 30",
-              "etiqueta": "CAÑO 150 X 1 MT. CH.Nº 30"
+              "etiqueta": "CAÑO 150 X 1 MT. CH.Nº 30",
+              "codigo": "TMP-21869"
             },
             {
               "valor": "CAÑO 175 X 1 MT. CH.Nº 30",
-              "etiqueta": "CAÑO 175 X 1 MT. CH.Nº 30"
+              "etiqueta": "CAÑO 175 X 1 MT. CH.Nº 30",
+              "codigo": "TMP-20542"
             },
             {
               "valor": "CAÑO 200 X 1 MT. CH.Nº30",
-              "etiqueta": "CAÑO 200 X 1 MT. CH.Nº30"
+              "etiqueta": "CAÑO 200 X 1 MT. CH.Nº30",
+              "codigo": "TMP-89921"
             },
             {
               "valor": "CAÑO 250 X 1 MT. CH.Nº 30",
-              "etiqueta": "CAÑO 250 X 1 MT. CH.Nº 30"
+              "etiqueta": "CAÑO 250 X 1 MT. CH.Nº 30",
+              "codigo": "TMP-33834"
             },
             {
               "valor": "CAÑO 300 X 1 MT. CH.Nº 30",
-              "etiqueta": "CAÑO 300 X 1 MT. CH.Nº 30"
+              "etiqueta": "CAÑO 300 X 1 MT. CH.Nº 30",
+              "codigo": "TMP-62696"
             }
           ]
         }
@@ -6538,7 +6757,8 @@
         "conducto",
         "tubo"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_canos_x_2_3_mts_soldados",
@@ -6552,7 +6772,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -6562,19 +6781,23 @@
           "opciones": [
             {
               "valor": "CAÑO REMACH/SOLDADOS 75 X 2 MT.",
-              "etiqueta": "CAÑO REMACH/SOLDADOS 75 X 2 MT."
+              "etiqueta": "CAÑO REMACH/SOLDADOS 75 X 2 MT.",
+              "codigo": "TMP-78440"
             },
             {
               "valor": "CAÑO REMACH/SOLDADOS 75 X 3 MT.",
-              "etiqueta": "CAÑO REMACH/SOLDADOS 75 X 3 MT."
+              "etiqueta": "CAÑO REMACH/SOLDADOS 75 X 3 MT.",
+              "codigo": "TMP-77155"
             },
             {
               "valor": "CAÑO REMACH/SOLDADOS 100 X 2 MT.",
-              "etiqueta": "CAÑO REMACH/SOLDADOS 100 X 2 MT."
+              "etiqueta": "CAÑO REMACH/SOLDADOS 100 X 2 MT.",
+              "codigo": "TMP-90569"
             },
             {
               "valor": "CAÑO REMACH/SOLDADOS 100 X 3 MT.",
-              "etiqueta": "CAÑO REMACH/SOLDADOS 100 X 3 MT."
+              "etiqueta": "CAÑO REMACH/SOLDADOS 100 X 3 MT.",
+              "codigo": "TMP-63382"
             }
           ]
         }
@@ -6595,7 +6818,8 @@
         "conducto",
         "tubo"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_canos_chapa_n_25",
@@ -6609,7 +6833,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -6619,51 +6842,63 @@
           "opciones": [
             {
               "valor": "CAÑO ESPECIAL 100 X 1 MT. CHAPA Nº 25",
-              "etiqueta": "CAÑO ESPECIAL 100 X 1 MT. CHAPA Nº 25"
+              "etiqueta": "CAÑO ESPECIAL 100 X 1 MT. CHAPA Nº 25",
+              "codigo": "TMP-15802"
             },
             {
               "valor": "CAÑO ESPECIAL 125 X 1 MT. CHAPA Nº 25",
-              "etiqueta": "CAÑO ESPECIAL 125 X 1 MT. CHAPA Nº 25"
+              "etiqueta": "CAÑO ESPECIAL 125 X 1 MT. CHAPA Nº 25",
+              "codigo": "TMP-86183"
             },
             {
               "valor": "CAÑO ESPECIAL 150 X 1 MT. CHAPA Nº 25",
-              "etiqueta": "CAÑO ESPECIAL 150 X 1 MT. CHAPA Nº 25"
+              "etiqueta": "CAÑO ESPECIAL 150 X 1 MT. CHAPA Nº 25",
+              "codigo": "TMP-86579"
             },
             {
               "valor": "CAÑO ESPECIAL 175 X 1 MT. CHAPA Nº 25",
-              "etiqueta": "CAÑO ESPECIAL 175 X 1 MT. CHAPA Nº 25"
+              "etiqueta": "CAÑO ESPECIAL 175 X 1 MT. CHAPA Nº 25",
+              "codigo": "TMP-26730"
             },
             {
               "valor": "CAÑO ESPECIAL 200 X 1 MT. CHAPA Nº 25",
-              "etiqueta": "CAÑO ESPECIAL 200 X 1 MT. CHAPA Nº 25"
+              "etiqueta": "CAÑO ESPECIAL 200 X 1 MT. CHAPA Nº 25",
+              "codigo": "TMP-83551"
             },
             {
               "valor": "CAÑO ESPECIAL 250 X 1 MT. CHAPA Nº 25",
-              "etiqueta": "CAÑO ESPECIAL 250 X 1 MT. CHAPA Nº 25"
+              "etiqueta": "CAÑO ESPECIAL 250 X 1 MT. CHAPA Nº 25",
+              "codigo": "TMP-29518"
             },
             {
               "valor": "CAÑO ESPECIAL 300 X 1 MT. CHAPA Nº 25",
-              "etiqueta": "CAÑO ESPECIAL 300 X 1 MT. CHAPA Nº 25"
+              "etiqueta": "CAÑO ESPECIAL 300 X 1 MT. CHAPA Nº 25",
+              "codigo": "TMP-80668"
             },
             {
               "valor": "CAÑO ESPECIAL 350 X 1 MT. CHAPA Nº 25",
-              "etiqueta": "CAÑO ESPECIAL 350 X 1 MT. CHAPA Nº 25"
+              "etiqueta": "CAÑO ESPECIAL 350 X 1 MT. CHAPA Nº 25",
+              "codigo": "TMP-35925"
             },
             {
               "valor": "CAÑO 400 X 1 MT. CH.Nº 25",
-              "etiqueta": "CAÑO 400 X 1 MT. CH.Nº 25"
+              "etiqueta": "CAÑO 400 X 1 MT. CH.Nº 25",
+              "codigo": "TMP-91327"
             },
             {
               "valor": "CAÑO 450 X 1 MT. CH.Nº 25",
-              "etiqueta": "CAÑO 450 X 1 MT. CH.Nº 25"
+              "etiqueta": "CAÑO 450 X 1 MT. CH.Nº 25",
+              "codigo": "TMP-36192"
             },
             {
               "valor": "CAÑO 500 X 1 MT. CH.Nº 25",
-              "etiqueta": "CAÑO 500 X 1 MT. CH.Nº 25"
+              "etiqueta": "CAÑO 500 X 1 MT. CH.Nº 25",
+              "codigo": "TMP-42326"
             },
             {
               "valor": "CAÑO 600 X 1 MT. CH.Nº 25",
-              "etiqueta": "CAÑO 600 X 1 MT. CH.Nº 25"
+              "etiqueta": "CAÑO 600 X 1 MT. CH.Nº 25",
+              "codigo": "TMP-90329"
             }
           ]
         }
@@ -6684,7 +6919,8 @@
         "conducto",
         "tubo"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_canos_rectangulares",
@@ -6698,7 +6934,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -6708,15 +6943,18 @@
           "opciones": [
             {
               "valor": "CAÑO RECTANG. 5 X 10",
-              "etiqueta": "CAÑO RECTANG. 5 X 10"
+              "etiqueta": "CAÑO RECTANG. 5 X 10",
+              "codigo": "TMP-23305"
             },
             {
               "valor": "CAÑO RECTANG. 7,5 X 15",
-              "etiqueta": "CAÑO RECTANG. 7,5 X 15"
+              "etiqueta": "CAÑO RECTANG. 7,5 X 15",
+              "codigo": "TMP-66737"
             },
             {
               "valor": "CAÑO RECTANG. 10 X 10",
-              "etiqueta": "CAÑO RECTANG. 10 X 10"
+              "etiqueta": "CAÑO RECTANG. 10 X 10",
+              "codigo": "TMP-59989"
             }
           ]
         }
@@ -6737,7 +6975,8 @@
         "conducto",
         "tubo"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_canos_1_2_metro",
@@ -6751,7 +6990,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -6761,19 +6999,23 @@
           "opciones": [
             {
               "valor": "CAÑO 75 X 0.5 MT. CH.Nº 30",
-              "etiqueta": "CAÑO 75 X 0.5 MT. CH.Nº 30"
+              "etiqueta": "CAÑO 75 X 0.5 MT. CH.Nº 30",
+              "codigo": "TMP-65735"
             },
             {
               "valor": "CAÑO 100 X 0.5 MT. CH.Nº 30",
-              "etiqueta": "CAÑO 100 X 0.5 MT. CH.Nº 30"
+              "etiqueta": "CAÑO 100 X 0.5 MT. CH.Nº 30",
+              "codigo": "TMP-90404"
             },
             {
               "valor": "CAÑO 125 X 0.5 MT. CH.Nº 30",
-              "etiqueta": "CAÑO 125 X 0.5 MT. CH.Nº 30"
+              "etiqueta": "CAÑO 125 X 0.5 MT. CH.Nº 30",
+              "codigo": "TMP-10711"
             },
             {
               "valor": "CAÑO 150 X 0.5 MT. CH.Nº 30",
-              "etiqueta": "CAÑO 150 X 0.5 MT. CH.Nº 30"
+              "etiqueta": "CAÑO 150 X 0.5 MT. CH.Nº 30",
+              "codigo": "TMP-76295"
             }
           ]
         }
@@ -6794,7 +7036,8 @@
         "conducto",
         "tubo"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "h_canos_acero_inoxidable_0_5_mm",
@@ -6808,7 +7051,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -6818,19 +7060,23 @@
           "opciones": [
             {
               "valor": "CAÑO ACERO INOX. 100 X 1MT 0.5 MM",
-              "etiqueta": "CAÑO ACERO INOX. 100 X 1MT 0.5 MM"
+              "etiqueta": "CAÑO ACERO INOX. 100 X 1MT 0.5 MM",
+              "codigo": "TMP-70525"
             },
             {
               "valor": "CAÑO ACERO INOX. 125 X 1MT 0.5 MM",
-              "etiqueta": "CAÑO ACERO INOX. 125 X 1MT 0.5 MM"
+              "etiqueta": "CAÑO ACERO INOX. 125 X 1MT 0.5 MM",
+              "codigo": "TMP-46082"
             },
             {
               "valor": "CAÑO ACERO INOX. 150 X 1MT 0.5 MM",
-              "etiqueta": "CAÑO ACERO INOX. 150 X 1MT 0.5 MM"
+              "etiqueta": "CAÑO ACERO INOX. 150 X 1MT 0.5 MM",
+              "codigo": "TMP-47970"
             },
             {
               "valor": "CAÑO ACERO INOX. 200 X 1MT 0.5 MM",
-              "etiqueta": "CAÑO ACERO INOX. 200 X 1MT 0.5 MM"
+              "etiqueta": "CAÑO ACERO INOX. 200 X 1MT 0.5 MM",
+              "codigo": "TMP-32858"
             }
           ]
         }
@@ -6851,7 +7097,8 @@
         "conducto",
         "tubo"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_codo_enlozado",
@@ -6865,7 +7112,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -6890,7 +7136,9 @@
         "accesorio de caño"
       ],
       "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
-      "notaOrigen": "[A CONFIRMAR] Marca Abasto en la web; no se publica dónde se fabrica."
+      "notaOrigen": "[A CONFIRMAR] Marca Abasto en la web; no se publica dónde se fabrica.",
+      "codigo": "TMP-75839",
+      "codigoProvisorio": true
     },
     {
       "id": "h_codo_soldado_90",
@@ -6904,7 +7152,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "variante",
@@ -6914,11 +7161,13 @@
           "opciones": [
             {
               "valor": "CODO SOLDADO 75 / 90º",
-              "etiqueta": "CODO SOLDADO 75 / 90º"
+              "etiqueta": "CODO SOLDADO 75 / 90º",
+              "codigo": "TMP-12541"
             },
             {
               "valor": "CODO SOLDADO 100 / 90º",
-              "etiqueta": "CODO SOLDADO 100 / 90º"
+              "etiqueta": "CODO SOLDADO 100 / 90º",
+              "codigo": "TMP-35888"
             }
           ]
         }
@@ -6937,7 +7186,8 @@
         "conexión",
         "accesorio de caño"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_placa_estandar",
@@ -6951,7 +7201,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -6977,7 +7226,9 @@
         "tabique",
         "construcción en seco"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-35585",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_placa_resistente_al_fuego",
@@ -6991,7 +7242,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7017,7 +7267,9 @@
         "tabique",
         "construcción en seco"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-75866",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_placa_ciel",
@@ -7031,7 +7283,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7057,7 +7308,9 @@
         "tabique",
         "construcción en seco"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-21758",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_placa_anti_humedas",
@@ -7071,7 +7324,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7097,7 +7349,9 @@
         "tabique",
         "construcción en seco"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-90871",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_placa_resistente_a_humedad",
@@ -7111,7 +7365,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7137,7 +7390,9 @@
         "tabique",
         "construcción en seco"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-75364",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_placa_uso_multiple",
@@ -7151,7 +7406,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7177,7 +7431,9 @@
         "tabique",
         "construcción en seco"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-84785",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_paredes_exteriores",
@@ -7191,7 +7447,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7213,7 +7468,9 @@
       "palabrasClave": [
         "placas"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-19878",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_entrepisos",
@@ -7227,7 +7484,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7249,7 +7505,9 @@
       "palabrasClave": [
         "placas"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-42221",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_multicapa_clavable",
@@ -7263,7 +7521,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7285,7 +7542,9 @@
       "palabrasClave": [
         "placas"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-76240",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_tablero_estructural_certificado",
@@ -7299,7 +7558,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7321,7 +7579,9 @@
       "palabrasClave": [
         "placas"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-72547",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_aislante_acustiver",
@@ -7335,7 +7595,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7361,7 +7620,9 @@
         "térmico",
         "acústico"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-94149",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_aislante_bajo_teja",
@@ -7375,7 +7636,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7401,7 +7661,9 @@
         "térmico",
         "acústico"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-76236",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_aislante_fieltro_liviano",
@@ -7415,7 +7677,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7441,7 +7702,9 @@
         "térmico",
         "acústico"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-84931",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_aislante_fieltro_fachada",
@@ -7455,7 +7718,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7481,7 +7743,9 @@
         "térmico",
         "acústico"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-66535",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_aislante_fieltro_aluminio",
@@ -7495,7 +7759,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7521,7 +7784,9 @@
         "térmico",
         "acústico"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-36451",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_aislante_fieltro_poli",
@@ -7535,7 +7800,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7561,7 +7825,9 @@
         "térmico",
         "acústico"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-46993",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_aislante_rolac_plata_cub",
@@ -7575,7 +7841,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7601,7 +7866,9 @@
         "térmico",
         "acústico"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-31522",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_aisante_hidrorepelente",
@@ -7615,7 +7882,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7637,7 +7903,9 @@
       "palabrasClave": [
         "aislantes"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-18791",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_banda_acustica",
@@ -7651,7 +7919,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7673,7 +7940,9 @@
       "palabrasClave": [
         "aislantes"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-39967",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_cil_de_polietileno",
@@ -7687,7 +7956,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7709,7 +7977,9 @@
       "palabrasClave": [
         "aislantes"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-14376",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_doble_aluminio_con_red",
@@ -7723,7 +7993,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7745,7 +8014,9 @@
       "palabrasClave": [
         "aislantes"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-30063",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_rufi_doble_aluminio",
@@ -7759,7 +8030,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7785,7 +8055,9 @@
         "térmico",
         "acústico"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-95775",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_rufi_aluminio",
@@ -7799,7 +8071,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7825,7 +8096,9 @@
         "térmico",
         "acústico"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-45516",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_red_plastica",
@@ -7839,7 +8112,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7861,7 +8133,9 @@
       "palabrasClave": [
         "aislantes"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-24316",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_akustar",
@@ -7875,7 +8149,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7897,7 +8170,9 @@
       "palabrasClave": [
         "aislantes"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-82186",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_curtain_wall",
@@ -7911,7 +8186,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7933,7 +8207,9 @@
       "palabrasClave": [
         "aislantes"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-81824",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_iso_acustic",
@@ -7947,7 +8223,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -7969,7 +8244,9 @@
       "palabrasClave": [
         "aislantes"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-29303",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_paneletics",
@@ -7983,7 +8260,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8009,7 +8285,9 @@
         "térmico",
         "acústico"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-11627",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_panel_fachada",
@@ -8023,7 +8301,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8049,7 +8326,9 @@
         "térmico",
         "acústico"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-52042",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_panel_fachada_vn",
@@ -8063,7 +8342,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8089,7 +8367,9 @@
         "térmico",
         "acústico"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-21503",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_pintura_asfaltica",
@@ -8103,7 +8383,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8129,7 +8408,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-14643",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_emulsion_asfaltica",
@@ -8143,7 +8424,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8169,7 +8449,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-74491",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_geotrans",
@@ -8183,7 +8465,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8205,7 +8486,9 @@
       "palabrasClave": [
         "impermeabilizantes"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-27442",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_membrana_techos",
@@ -8219,7 +8502,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8245,7 +8527,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-39001",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_techos_l",
@@ -8259,7 +8543,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8285,7 +8568,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-89818",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_techos_f",
@@ -8299,7 +8584,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8325,7 +8609,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-73628",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_asfaltica",
@@ -8339,7 +8625,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8365,7 +8650,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-93549",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sikalastic_612",
@@ -8379,7 +8666,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8405,7 +8691,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-55461",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sikalastic_560",
@@ -8419,7 +8707,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8445,7 +8732,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-85534",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sikafill_fibrado",
@@ -8459,7 +8748,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8485,7 +8773,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-91148",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sikafill_techos",
@@ -8499,7 +8789,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8525,7 +8814,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-26973",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_tapa_goteras",
@@ -8539,7 +8830,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8567,7 +8857,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-67181",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sika_ladrillos",
@@ -8581,7 +8873,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8607,7 +8898,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-97154",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sika_frentes",
@@ -8621,7 +8914,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8647,7 +8939,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-96601",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sikacryl",
@@ -8661,7 +8955,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8687,7 +8980,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-20919",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sikasil_e",
@@ -8701,7 +8996,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8727,7 +9021,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-97021",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sika_sanisil",
@@ -8741,7 +9037,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8767,7 +9062,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-59107",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sikasil_c",
@@ -8781,7 +9078,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8807,7 +9103,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-51307",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sikaflex_a1_plus",
@@ -8821,7 +9119,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8847,7 +9144,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-25128",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sikaflex_11_fc",
@@ -8861,7 +9160,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8887,7 +9185,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-95595",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sikabond",
@@ -8901,7 +9201,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8927,7 +9226,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-41602",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sikaflex_crystal",
@@ -8941,7 +9242,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -8967,7 +9267,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-34425",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sikaboom",
@@ -8981,7 +9283,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9007,7 +9308,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-50600",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sikaflex_501",
@@ -9021,7 +9324,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9047,7 +9349,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-28739",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_anchorfix_2",
@@ -9061,7 +9365,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9083,7 +9386,9 @@
       "palabrasClave": [
         "adhesivos"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-63392",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sikadur_31",
@@ -9097,7 +9402,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9123,7 +9427,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-19855",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sikadur_32_gel",
@@ -9137,7 +9443,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9163,7 +9468,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-88841",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_masilla_lista_para_usar",
@@ -9177,7 +9484,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9203,7 +9509,9 @@
         "tabique",
         "construcción en seco"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-25419",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_masilla_secado_rapido",
@@ -9217,7 +9525,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9243,7 +9550,9 @@
         "tabique",
         "construcción en seco"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-89850",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_masilla_semi_cubiertos",
@@ -9257,7 +9566,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9283,7 +9591,9 @@
         "tabique",
         "construcción en seco"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-61272",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_masilla_anti_humedad",
@@ -9297,7 +9607,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9323,7 +9632,9 @@
         "tabique",
         "construcción en seco"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-56516",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_masilla_superboard",
@@ -9337,7 +9648,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9363,7 +9673,9 @@
         "tabique",
         "construcción en seco"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-28276",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_membrana_megafacil",
@@ -9377,7 +9689,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9403,7 +9714,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-95680",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_membrana_no_crack",
@@ -9417,7 +9730,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9443,7 +9755,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-58917",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_membrana_megalum",
@@ -9457,7 +9771,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9483,7 +9796,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-15297",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_membrana_geotrans",
@@ -9497,7 +9812,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9523,7 +9837,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-25906",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_membraba_geomax",
@@ -9537,7 +9853,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9559,7 +9874,9 @@
       "palabrasClave": [
         "membranas"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-63466",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_membraba_auminio_mgx",
@@ -9573,7 +9890,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9595,7 +9911,9 @@
       "palabrasClave": [
         "membranas"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-55444",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_weber_alu",
@@ -9609,7 +9927,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9635,7 +9952,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-30051",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_weber_alu_plus",
@@ -9649,7 +9968,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9675,7 +9993,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-71828",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_weber_alu_max",
@@ -9689,7 +10009,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9715,7 +10034,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-66178",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sika_antisol",
@@ -9729,7 +10050,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9755,7 +10075,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-13674",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sikasim",
@@ -9769,7 +10091,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9795,7 +10116,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-80510",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sikalatex",
@@ -9809,7 +10132,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9835,7 +10157,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-23617",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sika_grout_212",
@@ -9849,7 +10173,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9875,7 +10198,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-76645",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sika_molotop_620",
@@ -9889,7 +10214,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9915,7 +10239,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-22819",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sika_1",
@@ -9929,7 +10255,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9955,7 +10280,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-64851",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sika_intertol",
@@ -9969,7 +10296,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -9995,7 +10321,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-24265",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_weber_basic",
@@ -10009,7 +10337,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10035,7 +10362,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-61425",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_weber_gris",
@@ -10049,7 +10378,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10075,7 +10403,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-70696",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_weber_pro",
@@ -10089,7 +10419,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10115,7 +10444,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-19364",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_weber_impermeable",
@@ -10129,7 +10460,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10159,7 +10489,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-37724",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_weber_fino",
@@ -10173,7 +10505,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10199,7 +10530,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-66451",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_weber_fino_interior",
@@ -10213,7 +10546,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10239,7 +10571,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-42244",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_weber_fino_exterior",
@@ -10253,7 +10587,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10279,7 +10612,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-37262",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_weber_therm",
@@ -10293,7 +10628,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10319,7 +10653,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-32673",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_promex_i",
@@ -10333,7 +10669,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10359,7 +10694,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-81296",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_promex_e",
@@ -10373,7 +10710,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10399,7 +10735,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-82724",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_pastina",
@@ -10413,7 +10751,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10439,7 +10776,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-78947",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_pastina_prestige",
@@ -10453,7 +10792,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10479,7 +10817,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-63053",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_iggamflex",
@@ -10493,7 +10833,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10519,7 +10858,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-48389",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_ceresita",
@@ -10533,7 +10874,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10559,7 +10899,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-84205",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_ceresita_c_50",
@@ -10573,7 +10915,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10599,7 +10940,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-75373",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_base_coat",
@@ -10613,7 +10956,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10635,7 +10977,9 @@
       "palabrasClave": [
         "aditivos y morteros"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-33908",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_yeso_yamaco",
@@ -10649,7 +10993,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10675,7 +11018,9 @@
         "cerámicos",
         "albañilería"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-49554",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_sika_tex_75",
@@ -10689,7 +11034,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10715,7 +11059,9 @@
         "humedad",
         "impermeabilizar"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-13454",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_chapa_sinusoidal_galvanizada",
@@ -10729,7 +11075,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10755,7 +11100,9 @@
         "acanalada"
       ],
       "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
-      "notaOrigen": "[A CONFIRMAR] Marca Abasto en la web; no se publica dónde se fabrica."
+      "notaOrigen": "[A CONFIRMAR] Marca Abasto en la web; no se publica dónde se fabrica.",
+      "codigo": "TMP-55867",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_chapa_sinusoidal_negra",
@@ -10769,7 +11116,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10795,7 +11141,9 @@
         "acanalada"
       ],
       "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
-      "notaOrigen": "[A CONFIRMAR] Marca Abasto en la web; no se publica dónde se fabrica."
+      "notaOrigen": "[A CONFIRMAR] Marca Abasto en la web; no se publica dónde se fabrica.",
+      "codigo": "TMP-21734",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_chapa_trapezoidal_galvanizada",
@@ -10809,7 +11157,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10835,7 +11182,9 @@
         "acanalada"
       ],
       "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
-      "notaOrigen": "[A CONFIRMAR] Marca Abasto en la web; no se publica dónde se fabrica."
+      "notaOrigen": "[A CONFIRMAR] Marca Abasto en la web; no se publica dónde se fabrica.",
+      "codigo": "TMP-10479",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_chapa_trapezoidal_negra",
@@ -10849,7 +11198,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10875,7 +11223,9 @@
         "acanalada"
       ],
       "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
-      "notaOrigen": "[A CONFIRMAR] Marca Abasto en la web; no se publica dónde se fabrica."
+      "notaOrigen": "[A CONFIRMAR] Marca Abasto en la web; no se publica dónde se fabrica.",
+      "codigo": "TMP-90378",
+      "codigoProvisorio": true
     },
     {
       "id": "ab_chapas_polipropileno",
@@ -10889,7 +11239,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "parametros": [
         {
           "id": "presentacion",
@@ -10914,7 +11263,9 @@
         "cubierta",
         "acanalada"
       ],
-      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración."
+      "ayuda": "Artículo de catálogo: se vende tal cual. El código lo completa administración.",
+      "codigo": "TMP-68880",
+      "codigoProvisorio": true
     },
     {
       "id": "gt_desarrollo_especial",
@@ -10928,7 +11279,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "cantidadDecimal": true,
       "aMedida": true,
       "parametros": [
@@ -11061,7 +11411,9 @@
         "servicio",
         "g-tec"
       ],
-      "ayuda": "Servicio de G-TEC. Diseño a pedido con simulaciones en 3D; proyectos de baja, mediana y alta complejidad. El código lo completa administración."
+      "ayuda": "Servicio de G-TEC. Diseño a pedido con simulaciones en 3D; proyectos de baja, mediana y alta complejidad. El código lo completa administración.",
+      "codigo": "TMP-83269",
+      "codigoProvisorio": true
     },
     {
       "id": "gt_corte_laser",
@@ -11075,7 +11427,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "cantidadDecimal": true,
       "aMedida": true,
       "parametros": [
@@ -11211,7 +11562,9 @@
         "servicio",
         "g-tec"
       ],
-      "ayuda": "Servicio de G-TEC. Acero al carbono, aluminio, acero inoxidable y SAE 1010; hasta 20 mm; tolerancia ±0,2 mm; programado con Lantek. El código lo completa administración."
+      "ayuda": "Servicio de G-TEC. Acero al carbono, aluminio, acero inoxidable y SAE 1010; hasta 20 mm; tolerancia ±0,2 mm; programado con Lantek. El código lo completa administración.",
+      "codigo": "TMP-28642",
+      "codigoProvisorio": true
     },
     {
       "id": "gt_corte_laser_cano",
@@ -11225,7 +11578,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "cantidadDecimal": true,
       "aMedida": true,
       "parametros": [
@@ -11362,7 +11714,9 @@
         "servicio",
         "g-tec"
       ],
-      "ayuda": "Servicio de G-TEC. Caños redondos y cuadrados; diámetro hasta 160 mm; espesor hasta 8 mm. El código lo completa administración."
+      "ayuda": "Servicio de G-TEC. Caños redondos y cuadrados; diámetro hasta 160 mm; espesor hasta 8 mm. El código lo completa administración.",
+      "codigo": "TMP-94988",
+      "codigoProvisorio": true
     },
     {
       "id": "gt_chorro_agua",
@@ -11376,7 +11730,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "cantidadDecimal": true,
       "aMedida": true,
       "parametros": [
@@ -11511,7 +11864,9 @@
         "servicio",
         "g-tec"
       ],
-      "ayuda": "Servicio de G-TEC. Espesores de hasta 150 mm; variedad de materiales. El código lo completa administración."
+      "ayuda": "Servicio de G-TEC. Espesores de hasta 150 mm; variedad de materiales. El código lo completa administración.",
+      "codigo": "TMP-45281",
+      "codigoProvisorio": true
     },
     {
       "id": "gt_plegado_cnc",
@@ -11525,7 +11880,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "cantidadDecimal": true,
       "aMedida": true,
       "parametros": [
@@ -11666,7 +12020,9 @@
         "servicio",
         "g-tec"
       ],
-      "ayuda": "Servicio de G-TEC. Largo hasta 3.000 mm; espesor 6,3 mm en plegado y 2 mm en aplastado; precisión ±0,2 mm. El código lo completa administración."
+      "ayuda": "Servicio de G-TEC. Largo hasta 3.000 mm; espesor 6,3 mm en plegado y 2 mm en aplastado; precisión ±0,2 mm. El código lo completa administración.",
+      "codigo": "TMP-11886",
+      "codigoProvisorio": true
     },
     {
       "id": "gt_mecanizado_cnc",
@@ -11680,7 +12036,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "cantidadDecimal": true,
       "aMedida": true,
       "parametros": [
@@ -11813,7 +12168,9 @@
         "servicio",
         "g-tec"
       ],
-      "ayuda": "Servicio de G-TEC. Centros CNC: fresado, torneado y roscado. El código lo completa administración."
+      "ayuda": "Servicio de G-TEC. Centros CNC: fresado, torneado y roscado. El código lo completa administración.",
+      "codigo": "TMP-42461",
+      "codigoProvisorio": true
     },
     {
       "id": "gt_soldadura_mig",
@@ -11827,7 +12184,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "cantidadDecimal": true,
       "aMedida": true,
       "parametros": [
@@ -11959,7 +12315,9 @@
         "servicio",
         "g-tec"
       ],
-      "ayuda": "Servicio de G-TEC. Estructuras metálicas; baja y alta rotación. El código lo completa administración."
+      "ayuda": "Servicio de G-TEC. Estructuras metálicas; baja y alta rotación. El código lo completa administración.",
+      "codigo": "TMP-91526",
+      "codigoProvisorio": true
     },
     {
       "id": "gt_soldadura_laser",
@@ -11973,7 +12331,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "cantidadDecimal": true,
       "aMedida": true,
       "parametros": [
@@ -12109,7 +12466,9 @@
         "servicio",
         "g-tec"
       ],
-      "ayuda": "Servicio de G-TEC. Hasta 2,5 mm en aluminio y acero inoxidable; sin pulido posterior. El código lo completa administración."
+      "ayuda": "Servicio de G-TEC. Hasta 2,5 mm en aluminio y acero inoxidable; sin pulido posterior. El código lo completa administración.",
+      "codigo": "TMP-96482",
+      "codigoProvisorio": true
     },
     {
       "id": "gt_soldadura_robotizada",
@@ -12123,7 +12482,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "cantidadDecimal": true,
       "aMedida": true,
       "parametros": [
@@ -12254,7 +12612,9 @@
         "servicio",
         "g-tec"
       ],
-      "ayuda": "Servicio de G-TEC. Producciones de alta escala, con dispositivos por diseño. El código lo completa administración."
+      "ayuda": "Servicio de G-TEC. Producciones de alta escala, con dispositivos por diseño. El código lo completa administración.",
+      "codigo": "TMP-94226",
+      "codigoProvisorio": true
     },
     {
       "id": "gt_pieza_a_medida",
@@ -12268,7 +12628,6 @@
       "generador3d": "articulo",
       "sinMaterial": true,
       "sinDibujo": true,
-      "codigoPendiente": true,
       "aMedida": true,
       "parametros": [
         {
@@ -12400,7 +12759,9 @@
         "soporte",
         "estructura"
       ],
-      "ayuda": "No lleva dibujo por tramos: descripción, medidas, material y espesor en mm, con el plano si lo hay. El código lo completa administración."
+      "ayuda": "No lleva dibujo por tramos: descripción, medidas, material y espesor en mm, con el plano si lo hay. El código lo completa administración.",
+      "codigo": "TMP-24489",
+      "codigoProvisorio": true
     }
   ]
 }

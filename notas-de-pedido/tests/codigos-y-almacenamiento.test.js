@@ -6,9 +6,9 @@ import { generarCodigosEjemplo } from '../herramientas/generar-codigos-ejemplo.j
 import * as almacenamiento from '../src/datos/almacenamiento.js';
 import { leerDatos, crearMotorEnMemoria } from './ayudante.js';
 
-test('la tabla de ejemplo incluye CG05P60 y coincide con el generador', () => {
+test('la tabla de ejemplo incluye CG05P61 y coincide con el generador', () => {
   const generada = generarCodigosEjemplo(leerDatos('materiales.json'), leerDatos('config.json'));
-  assert.ok(generada.some((f) => f.codigo === 'CG05P60'));
+  assert.ok(generada.some((f) => f.codigo === 'CG05P61'));
   assert.deepEqual(leerDatos('codigos.json'), generada, 'datos/codigos.json está desactualizado: correr npm run generar-codigos');
 });
 

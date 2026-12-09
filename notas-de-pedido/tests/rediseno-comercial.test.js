@@ -172,7 +172,7 @@ test('hoja impresa: ningún dato aparece dos veces (canaleta con tapas y boqueta
   // Zona de facturación: la descripción (regla confirmada, no se toca) y una fila con código por cada accesorio.
   assert.equal(r.descripcion, '2,44 mts canaleta pp negro D60 CH 25 c/ tapa izq. soldada, tapa der. engrampada y 1 boqueta');
   assert.deepEqual(r.adicionales.map((x) => x.codigo), ['TS60N', 'BQ10N']);
-  assert.equal(r.codigo, 'CG05P60');
+  assert.equal(r.codigo, 'CG05P61');
 
   // R1 Desarrollo: una vez (en la descripción); no hay línea "Desarrollo" ni suma de tramos.
   assert.equal(contar(facturacion, /\bD60\b/), 1);
@@ -208,15 +208,17 @@ test('hoja impresa: ningún dato aparece dos veces (canaleta con tapas y boqueta
 
   // Y nada de producción se perdió: todo lo que antes se escribía sigue en algún lugar de la hoja.
   const todo = facturacion.concat(fabricacion).join(' | ');
-  for (const dato of ['2,44', 'D60', 'CH 25', 'negro', 'AFUERA', '20', '32', '7', 'dobl. aplast.', 'soldada', 'engrampada', 'Ø10', 'boca 10 cm', '30', '16', 'CG05P60', 'TS60N', 'BQ10N']) {
+  for (const dato of ['2,44', 'D60', 'CH 25', 'negro', 'AFUERA', '20', '32', '7', 'dobl. aplast.', 'soldada', 'engrampada', 'Ø10', 'boca 10 cm', '30', '16', 'CG05P61', 'TS60N', 'BQ10N']) {
     assert.ok(todo.includes(dato), `falta ${dato}`);
   }
 });
 
 test('hoja impresa: código pendiente y genérico una sola vez; avisos sin repetir; notas solo con lo que el dibujo no dice', () => {
-  // R11 Código pendiente: en la columna y nada más.
+  // R11 Código pendiente: en la columna y nada más (los productos relevados ahora tienen código provisorio).
   const articulo = armarRenglonDeHoja({ ...nuevo('h_montante'), id: 'a' }, 0, notaCon([]), datos);
-  assert.equal(articulo.codigo, 'PENDIENTE');
+  assert.match(articulo.codigo, /^TMP-/);
+  const sinCodigo = armarRenglonDeHoja({ ...nuevo('pieza_libre'), id: 'b', codigoPendiente: true }, 0, notaCon([]), datos);
+  assert.equal(sinCodigo.codigo, 'PENDIENTE');
   assert.deepEqual(articulo.notas, []);
   assert.equal(articulo.dibujo, null, 'un artículo no lleva dibujo');
   assert.deepEqual(articulo.ficha, [], 'ni ficha de material');
@@ -275,7 +277,7 @@ test('hoja impresa: una nota emitida sigue mostrando la foto, aunque después ca
   const hoja = armarHoja(emitida, sinCodigos);
   assert.equal(hoja.numero, '77');
   assert.equal(hoja.identificador, 'AB-C-77');
-  assert.equal(hoja.renglones[0].codigo, 'CG05P60', 'el código es el de la foto');
+  assert.equal(hoja.renglones[0].codigo, 'CG05P61', 'el código es el de la foto');
   assert.equal(hoja.renglones[0].descripcion, renglon.calculado.descripcion);
   assert.equal(hoja.renglones[0].cantidad, '1');
   assert.equal(hoja.renglones[0].piezas, '1');
