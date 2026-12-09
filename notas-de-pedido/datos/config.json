@@ -112,15 +112,11 @@
   "ladosPintura": [
     {
       "valor": "afuera",
-      "texto": "Pintura afuera (lado externo)"
+      "texto": "Pintura afuera"
     },
     {
       "valor": "adentro",
-      "texto": "Pintura adentro (lado interno)"
-    },
-    {
-      "valor": "ambos",
-      "texto": "Pintura de los dos lados"
+      "texto": "Pintura adentro"
     }
   ],
   "cortes": {
@@ -167,5 +163,8 @@
   "cantidadAvisoDesde": 1000,
   "_cantidadAvisoDesde": "SUPUESTO: desde 1.000 piezas en un renglón se pide revisar la cantidad (aviso, no frena).",
   "diasEntregaPasadaPermitidos": 0,
-  "_diasEntregaPasadaPermitidos": "Fecha de entrega anterior a hoy: aviso al emitir (no frena, por si se carga una nota atrasada)."
+  "_diasEntregaPasadaPermitidos": "Fecha de entrega anterior a hoy: aviso al emitir (no frena, por si se carga una nota atrasada).",
+  "digitosNumeroNP": 7,
+  "_digitosNumeroNP": "El número de la nota se imprime con ceros adelante, como en el talonario (0011506).",
+  "_ladosPintura": "Una sola cara pintada (pedido del área comercial, 09/12/2026: no se prepinta de los dos lados). En pantalla se elige mirando el dibujo: la cara pintada queda marcada y \"Pintar la otra cara\" la cambia."
 }

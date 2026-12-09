@@ -31,6 +31,8 @@ import { duplicarRenglon, datosParaRepetir } from '../logica/renglones.js';
 import { registrarAtajos, etiquetaAtajo } from './atajos.js';
 import { svgDelPerfil } from '../vistas2d/perfilSvg.js';
 import { svgDeEspecial } from '../vistas2d/especialSvg.js';
+import { svgDelCroquis } from '../vistas2d/croquisSvg.js';
+import { llevaDibujo, tieneCroquis } from '../logica/dibujo.js';
 import { cargar3d } from '../vistas3d/cargar3d.js';
 
 /**
@@ -255,10 +257,16 @@ export async function pantallaNota(contenedor, notaId) {
       const diferencia = explicarDiferencia(renglon, r, datos.config);
       // Sin medidas válidas no se intenta la foto 3D (queda el 2D).
       const con3d = mostrar3d(renglon, nota, datos) && medidasDibujables(renglon, r);
-      const miniatura = renglon.sinDibujo ? null : h('div', { class: 'miniatura-renglon', 'data-renglon': renglon.id, 'data-con3d': con3d ? 'si' : 'no',
-        html: renglon.tipoPieza === 'plegada' || renglon.usaPerfil
-          ? svgDelPerfil(renglon.perfil, { config: datos.config, ancho: 200, alto: 140, miniatura: true })
-          : svgDeEspecial(renglon, 640, 420) });
+      // Lo estándar va sin dibujo (como en el talonario); el croquis a mano, si hay, se ve en la tarjeta.
+      let miniatura = null;
+      if (tieneCroquis(renglon)) {
+        miniatura = h('div', { class: 'miniatura-renglon', html: svgDelCroquis(renglon.croquis, { ancho: 200 }) });
+      } else if (llevaDibujo(renglon, datos.catalogo) && !renglon.sinDibujo && renglon.generador3d !== 'articulo') {
+        miniatura = h('div', { class: 'miniatura-renglon', 'data-renglon': renglon.id, 'data-con3d': con3d ? 'si' : 'no',
+          html: renglon.tipoPieza === 'plegada' || renglon.usaPerfil
+            ? svgDelPerfil(renglon.perfil, { config: datos.config, ancho: 200, alto: 140, miniatura: true, ladoPintura: renglon.terminacion === 'P' ? renglon.ladoPintura : null })
+            : svgDeEspecial(renglon, 640, 420) });
+      }
       // Cantidad editable en la tarjeta: cambiarla no obliga a abrir la pieza.
       const campoCantidad = h('input', {
         type: 'text', inputmode: renglon.cantidadDecimal ? 'decimal' : 'numeric', class: 'campo-cantidad', 'aria-label': `Cantidad del renglón ${i + 1}`,

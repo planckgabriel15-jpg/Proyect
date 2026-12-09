@@ -17,7 +17,8 @@ El vendedor:
 4. obtiene solo el **desarrollo**, la **banda** y el **código** (de la tabla de facturación o, si el producto no está, un código genérico como CL1010N);
 5. elige material, calibre, color y cantidad de piezas (la nota muestra además la **cantidad de chapas** = piezas × largo ÷ 2,44 y el **tiempo estándar** de fabricación);
 6. emite e imprime (o guarda en PDF) una nota prolija para producción, **con cada dato una sola vez** (el 3D es opcional por nota y por renglón); si falta algo, se marca al lado del campo;
-7. puede **repetir** una nota anterior (mismo cliente y mismas piezas) y ve en Inicio el **estado de producción** de sus notas.
+7. para trabajos especiales (tapa cielo, gabinete, replegado…) escribe el desarrollo y **dibuja un croquis a mano** con sus medidas, que se imprime en la nota; lo estándar va sin dibujo, como en el talonario;
+8. puede **repetir** una nota anterior (mismo cliente y mismas piezas) y ve en Inicio el **estado de producción** de sus notas.
 
 Además de piezas plegadas y especiales, una nota puede llevar **artículos de reventa**, **piezas metalmecánicas a
 medida** (descripción, medidas, material, espesor en mm, procesos y plano) y **servicios** (alcance, horas o
@@ -205,6 +206,7 @@ docs/ESPECIFICACION.md         la especificación original
 | Agregar una pieza a la galería | `catalogo.json` | copiar una plantilla parecida, cambiarle el `id` (único) y las medidas |
 | Poner la lista real de códigos | pantalla **Configuración → Códigos → Importar** (CSV o JSON), o reemplazar `codigos.json` | columnas `elemento, material, espesor, terminacion, banda, codigo` |
 | Agregar un término al glosario ("?") | `glosario.json` | copiar una línea |
+| Cambiar la sigla o el teléfono de una sucursal (lo grande de la hoja: JBJ, D.A.…) | `sucursales.json` | `abreviatura`, `telefono` |
 | Cambiar el logo de una empresa | `recursos/` y `empresas.json` | copiar el archivo a `recursos/` y escribir su ruta en `logo` de esa empresa (por ejemplo `"recursos/logo-hiper.png"`). Mientras `logo` esté en `null` se muestra el texto de `logoTexto` en un recuadro |
 | Poner los nombres reales de los vendedores | `vendedores.json` | cambiar `nombre` (hoy "Vendedor 1", "Vendedor 2"…) |
 | Cambiar las opciones del lado de la pintura | `config.json` | `ladosPintura` (afuera, adentro, los dos lados) |

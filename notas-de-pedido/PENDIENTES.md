@@ -201,6 +201,18 @@ Detalle, fuentes y mediciones en `docs/CAMBIOS.md` (etapas D y E) y `docs/DIAGNO
 | 129 | **Dos pestañas con la misma nota:** la que guarda segunda no pisa a la primera; avisa y ofrece abrir lo guardado. Con Google (varios equipos) hará falta lo mismo en el servidor | `almacenamiento.js` → `guardarBorrador` |
 | 126 | En fin de semana la **demo** fecha las notas "de hoy" en el lunes siguiente (toma días hábiles). Ya pasaba antes; no afecta los cálculos | `logica/demo.js` |
 
+## K. Notas de pedido reales (09/12/2026): lo que se vio en las fotos y falta confirmar
+
+| # | Tema | Dónde se cambia |
+|---|---|---|
+| 130 | **Bandas de las notas reales:** en las fotos aparecen códigos como CG05P40 (babeta D36,5), CG05P50 (plegado D47) y CG05P15 (D14): parece que la banda sube de a 5 cm, no 30 / 60 / 120 como dice la regla confirmada 5.3. **No se cambió** (es una regla confirmada y la tabla de códigos de ejemplo solo tiene 30, 60 y 120). **Confirmar** y pasar la tabla real de códigos | `datos/config.json` → `bandas`; Configuración → Códigos → Importar |
+| 131 | **Productos estándar con código propio por largo:** "med cumb D33 x 2 mt" → MC2, "canaleta Am x 2 mt" → CA2, con cantidad 30 = 30 **piezas** (no chapas). El programa hoy los cotiza por banda y en chapas. **Confirmar** y pasar la lista de esos códigos | `catalogo.json` (campo `codigo` por plantilla o modelo) |
+| 132 | **[A CONFIRMAR] Siglas de sucursal:** JBJ, D.A., MONSE, O, CIRCU, C.PAZ y COLÓN salen de las notas; FERREYRA y ARTEAGA son provisorias. Se supuso que la "Sucursal 10" es **Circunvalación** (CIRCU). Falta el **teléfono** de cada sucursal (va debajo de la sigla) | `datos/sucursales.json` → `abreviatura`, `telefono` |
+| 133 | **Último número de cada talonario** (JBJ 0011506, D.A. 0009667, MONSE 0010322, CIRCU 0018605…): cargarlo para seguir la numeración | Configuración → Sucursales |
+| 134 | **Gabinete de gas:** su código en la nota real no se lee completo (G6150F…) → sale "código pendiente" | `catalogo.json` → `gabinete_gas` |
+| 135 | La **hoja de producción** que imprime hoy la planilla (ENVIAR A, tiempos estimado/real por corte, plegado, accesorios, soldadura y control, CONTROLÓ, BULTOS) no se reprodujo: ¿se quiere como segunda hoja? | — |
+| 136 | Los **logos** de HIPER y G-TEC se tomaron de sus sitios web: si hay archivos en mejor calidad, reemplazar los de `recursos/` | `recursos/logo-hiper.png`, `recursos/logo-gtec.png` |
+
 ## G. Para cuando se pase a Google (Apps Script)
 
 - La numeración tiene que hacerse en el servidor con `LockService`, que es un candado para que dos vendedores no saquen el mismo número a la vez.

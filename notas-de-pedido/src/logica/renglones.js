@@ -101,6 +101,10 @@ export function crearRenglonDesdePlantilla(plantilla, config) {
     cortes: [],
     // Empalme cuando la pieza es más larga que la chapa (ver empalme.js). null = automático.
     empalme: null,
+    // Croquis a mano (trabajos especiales, ver vistas2d/croquisSvg.js). null = sin croquis.
+    croquis: null,
+    // Dibujo en la nota impresa: null = automático (solo trabajos específicos), true = sí, false = no.
+    conDibujo: null,
   };
 }
 

@@ -24,6 +24,7 @@ import { buscarPlantilla } from './renglones.js';
 import { normalizarBoqueta, tipoDeTapa } from './accesoriosCanaleta.js';
 import { calcularItem, tiempoDelPedido, COMPONENTES_SETUP } from './tiempos.js';
 import { calcularRenglon } from './calculoRenglon.js';
+import { perfilSinCambios } from './dibujo.js';
 import { abastecimientoDe } from './empresas.js';
 
 /** Cuenta los pliegues del perfil por tipo. */
@@ -41,16 +42,6 @@ export function contarPliegues(perfil, modelo, config) {
     sentidoAnterior = giro.sentido;
   }
   return cuenta;
-}
-
-/** ¿Perfil igual al de la plantilla del catálogo? (mismas medidas, ángulos, sentidos y tipos) */
-function perfilSinCambios(renglon, plantilla) {
-  const a = plantilla?.perfil?.tramos || [];
-  const b = renglon.perfil?.tramos || [];
-  if (!a.length || a.length !== b.length) return false;
-  return a.every((t, i) => leerNumero(t.medidaCm) === leerNumero(b[i].medidaCm)
-    && leerNumero(t.anguloPliegue) === leerNumero(b[i].anguloPliegue)
-    && (t.sentido || 'izquierda') === (b[i].sentido || 'izquierda') && (t.tipo || 'normal') === (b[i].tipo || 'normal'));
 }
 
 /** ESTANDAR o ESPECIAL (ver arriba). */

@@ -433,3 +433,19 @@ Los límites nuevos están en `datos/config.json` (`medidaMinimaTramoCm`, `largo
 `cantidadMaxima`, `cantidadAvisoDesde`) y se pueden cambiar sin programar. **Producción no pierde nada:** ningún
 pedido real queda afuera (la canaleta más larga de la demo mide 4 m y el pedido más grande es de 200 piezas), y las
 175 pruebas pasan.
+
+---
+
+## Pedido del 09/12/2026: notas de pedido reales como referencia
+
+El área comercial mandó fotos de notas de pedido reales (JBJ, D.A., MONSE, CIRCU, O) y pidió seis cosas.
+
+| # | Pedido | Qué se hizo | Cómo se verificó |
+|---|---|---|---|
+| F1 | Logos originales de HIPER y G-TEC | Se bajaron de sus sitios (`hiperargentina.com/img/logo-1694821164.jpg` y `gtecdesarrollosyservicios.com/wp-content/uploads/2024/05/gtec-logo-180px-b.png`, 09/12/2026) a `recursos/`. Los colores del menú salen de cada logo (rojo HIPER; gris y verde G-TEC) | Prueba "logos originales" (los archivos existen); captura del menú de cada empresa |
+| F2 | Lo estándar sin dibujo (ni 2D ni 3D); dibujo solo para trabajos específicos | Regla nueva en `logica/dibujo.js`: lleva dibujo un perfil cambiado o dibujado, tapas, boquetas, cortes, corte láser, pendiente, empalme elegido a mano, desarrollo a mano o croquis. Un producto del catálogo tal cual no lleva dibujo, ni en la tarjeta ni en la hoja ni en 3D. En "Más opciones" se puede forzar ("Dibujo en la nota: automático / sí / no") | Pruebas "dibujo: lo estándar no lleva…" y "un pedido de productos estándar sale sin dibujos". **Producción no pierde nada**: lo estándar se identifica por la descripción y el código; la cara pintada se escribe en la hoja ("Pintura: 1 cara, AFUERA") |
+| F3 | Todo el catálogo disponible | La galería muestra por defecto **todo el grupo** (233 plantillas); la casilla permite ver solo la propia empresa. Se sumaron productos de las notas reales: **trabajo especial** (desarrollo escrito a mano + croquis), **mano de obra** (código `MO`), **gabinete de gas a medida** y **grampa plana 5x10** (código `GP510`) | Prueba "mano de obra, gabinete de gas y grampa plana" |
+| F4 | No se prepinta de los dos lados | Se sacó la opción; un borrador viejo con "los dos lados" marca el error (las notas ya emitidas no cambian) | Prueba "prepintada de los dos lados: ya no se puede" (adaptada: antes pedía que se aceptara) |
+| F5 | "Pongo adentro y marca afuera": que se pinte una cara y se pueda cambiar a la otra | Se revisó: 2D y 3D marcan siempre la misma cara (se comprobó con capturas en canaleta, limahoya y babeta). La confusión es de las palabras: el programa llama "afuera" a la cara de afuera del pliegue, y en una limahoya esa es la de **abajo**. Ahora la cara pintada queda **marcada a lo largo de toda la pieza** con una línea gruesa cortada y el botón **"⇄ Pintar la otra cara"** la cambia; se elige mirando el dibujo, no las palabras | Prueba "pintura: una sola cara; la cara pintada queda marcada…" |
+| F6 | La nota armada como el talonario | Hoja nueva: sigla de la sucursal en grande (JBJ, D.A., MONSE, O, CIRCU…), teléfono abajo, cuadradito (X si es urgente), "NOTA DE PEDIDO", **Nº con 7 dígitos** (0011506), **fecha en casillas**, Cliente y Factura en una línea, y la tabla **Cantidad · Descripción · Código · Cantidad** con el dibujo debajo de la descripción | Prueba "hoja: sigla de la sucursal, número con ceros…"; PDF A4 revisado |
+| F7 | Dibujar trabajos especiales | **Croquis a mano** (lápiz, línea, rectángulo, círculo, cota con su medida y texto; deshacer y borrar), con mouse o dedo, en cualquier renglón. Se guarda con la nota, se ve en la tarjeta y se imprime debajo de la descripción | Prueba "croquis: limpia datos rotos, escapa el texto…"; dibujado con el mouse en el navegador y abierto en un celular de 360 px |

@@ -228,7 +228,7 @@ test('textos: completar parámetros y tramos', () => {
 test('prepintado sin color ni lado de pintura → errores', () => {
   const r = calcularRenglon({ ...nuevo('babeta_l_15'), terminacion: 'P', colorId: null, ladoPintura: null }, datos);
   assert.ok(r.errores.includes('Elegí el color de la chapa prepintada'));
-  assert.ok(r.errores.includes('Indicá de qué lado va la pintura (afuera, adentro o los dos lados)'));
+  assert.ok(r.errores.includes('Indicá qué cara va pintada'));
 });
 
 test('canaleta con tapas y boquetas: además del código de la canaleta, lleva el de cada tapa y boqueta', () => {
@@ -263,10 +263,12 @@ test('artículos de catálogo: sin material ni calibre, con código genérico', 
   assert.equal(calcularRenglon({ ...nuevo('soporte_canaleta'), parametros: { forma: 'moldura' } }, datos).codigo.codigo, 'SPM');
 });
 
-test('prepintada de los dos lados', () => {
+test('prepintada de los dos lados: ya no se puede (una sola cara)', () => {
+  // Antes se aceptaba y la descripción decía "2 caras". Desde el 09/12/2026 el área comercial pidió que no:
+  // no se prepinta de los dos lados (ver docs/CAMBIOS.md, F4). Una nota vieja ya emitida conserva su foto.
   const r = calcularRenglon({ ...nuevo('babeta_l_15'), terminacion: 'P', colorId: 'negro', ladoPintura: 'ambos' }, datos);
-  assert.deepEqual(r.errores, []);
-  assert.equal(r.descripcion, '2,44 mts babeta 15x15 pp negro 2 caras D30 CH 25');
+  assert.deepEqual(r.errores, ['No se prepinta de los dos lados: elegí qué cara va pintada']);
+  assert.ok(!config.ladosPintura.some((o) => o.valor === 'ambos'), 'la opción ya no se ofrece');
 });
 
 test('vendedores numerados (sin nombres)', async () => {

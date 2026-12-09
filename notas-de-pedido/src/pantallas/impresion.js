@@ -1,9 +1,10 @@
 // =============================================================
 // impresion.js
-// Vista de impresión (A4 vertical). Cada dato aparece UNA sola vez:
-//   Encabezado: empresa que emite · ORIGEN (grande) · NP Nº · Fecha · Factura · Cliente
-//               (y la entrega comprometida y URGENTE, si se cargaron)
-//   Tabla (lo que se factura): Descripción | Código | Piezas | Cantidad (chapas)
+// Vista de impresión (A4 vertical), armada como el talonario de papel de la empresa:
+//   ┌ SIGLA DE LA SUCURSAL (JBJ, D.A., MONSE…) + teléfono ┬ ☐ NOTA DE PEDIDO  Nº 0011506  FECHA [dd][mm][aa] ┐
+//   │ Cliente: …                                          Factura Nº: …                                      │
+//   │ Cantidad │ DESCRIPCIÓN (con el dibujo abajo, si es un trabajo específico) │ Código │ Cantidad         │
+//   El cuadradito queda marcado con una X si la nota es URGENTE. Cada dato aparece UNA sola vez.
 //   Debajo de cada renglón (lo que se fabrica): dibujo 2D acotado (referencia oficial),
 //     ficha de material junto al dibujo, imagen 3D opcional y las notas que el dibujo no dice.
 //   Pie de página: vendedor, hora de emisión y "Página X de Y".
@@ -20,6 +21,7 @@ import * as almacenamiento from '../datos/almacenamiento.js';
 import { armarHoja } from '../logica/hojaImpresa.js';
 import { calcularRenglon } from '../logica/calculoRenglon.js';
 import { dibujosDeRenglon } from '../vistas2d/hojaSvg.js';
+import { svgDelCroquis } from '../vistas2d/croquisSvg.js';
 import { cargar3d } from '../vistas3d/cargar3d.js';
 
 /** Para meter texto dentro de una regla CSS (content: "…") sin romperla. */
@@ -50,27 +52,32 @@ export async function pantallaImpresion(contenedor, notaId, imprimirYa = false) 
       : h('a', { href: `#nota/${nota.id}`, class: 'boton' }, 'Seguir editando'),
     h('span', { class: 'texto-chico' }, 'Para PDF: en la ventana de impresión elegí "Guardar como PDF". Recomendado: Chrome o Edge.'));
 
-  // ---------- encabezado ----------
-  const encabezado = h('header', { class: 'hoja-encabezado' },
+  // ---------- encabezado (como el talonario) ----------
+  const encabezado = h('header', { class: 'hoja-encabezado hoja-talonario' },
     h('div', { class: 'hoja-origen' },
-      // Logo y nombre de la empresa del grupo que EMITE la nota (no la de quien la está mirando).
-      h('div', { class: 'hoja-empresa' }, logoDeEmpresa(hoja.empresa, 'hoja-logo'), h('span', { class: 'hoja-empresa-nombre' }, hoja.empresa?.nombre || '')),
-      h('span', { class: 'rotulo' }, 'Origen'), h('span', { class: 'origen-grande' }, hoja.origen.toUpperCase())),
+      // Logo de la empresa del grupo que EMITE la nota (no la de quien la está mirando), chico, y la sigla grande.
+      logoDeEmpresa(hoja.empresa, 'hoja-logo'),
+      h('span', { class: 'origen-grande', title: hoja.origen }, hoja.sigla.toUpperCase()),
+      hoja.telefono ? h('span', { class: 'hoja-telefono' }, hoja.telefono) : null),
     h('div', { class: 'hoja-datos' },
-      h('div', {}, h('span', { class: 'rotulo' }, 'NP Nº '), h('strong', { class: 'numero-np' }, hoja.numero)),
-      h('div', {}, h('span', { class: 'rotulo' }, 'Fecha '), h('strong', {}, hoja.fecha)),
-      h('div', {}, h('span', { class: 'rotulo' }, 'Factura Nº '), h('strong', {}, hoja.factura)),
-      hoja.entrega ? h('div', {}, h('span', { class: 'rotulo' }, 'Entrega '), h('strong', {}, hoja.entrega)) : null,
-      hoja.urgente ? h('div', { class: 'hoja-urgente' }, 'URGENTE') : null),
-    h('div', { class: 'hoja-cliente' }, h('span', { class: 'rotulo' }, 'Cliente '), h('strong', {}, hoja.cliente)));
+      h('div', { class: 'hoja-titulo-np' },
+        // El cuadradito del talonario: con una X si es urgente.
+        h('span', { class: 'hoja-casilla', title: hoja.urgente ? 'Urgente' : '' }, hoja.urgente ? 'X' : ''),
+        h('span', {}, h('strong', { class: 'hoja-nota-de-pedido' }, 'NOTA DE PEDIDO'), hoja.urgente ? h('span', { class: 'hoja-urgente' }, 'URGENTE') : null)),
+      h('div', { class: 'hoja-numero' }, h('span', { class: 'rotulo' }, 'Nº '), h('strong', { class: 'numero-np' }, hoja.numeroConCeros)),
+      h('div', { class: 'hoja-fecha' }, h('span', { class: 'rotulo' }, 'Fecha '), hoja.fechaPartes.map((parte) => h('span', { class: 'casilla-fecha' }, parte))),
+      hoja.entrega ? h('div', { class: 'hoja-entrega' }, h('span', { class: 'rotulo' }, 'Entrega '), h('strong', {}, hoja.entrega)) : null),
+    h('div', { class: 'hoja-cliente' },
+      h('span', {}, h('span', { class: 'rotulo' }, 'Cliente: '), h('strong', {}, hoja.cliente)),
+      h('span', {}, h('span', { class: 'rotulo' }, 'Factura Nº: '), h('strong', {}, hoja.factura))));
 
   // ---------- renglones ----------
   const tabla = h('table', { class: 'hoja-tabla' },
     h('thead', {}, h('tr', {},
+      h('th', { class: 'col-piezas', title: 'Piezas (o unidades)' }, 'Cantidad'),
       h('th', { class: 'col-descripcion' }, 'Descripción'),
       h('th', { class: 'col-codigo' }, 'Código'),
-      h('th', { class: 'col-piezas' }, 'Piezas'),
-      h('th', { class: 'col-cantidad', title: 'Cantidad de chapas = piezas × largo ÷ 2,44 m (lo que no tiene largo, en su unidad)' }, 'Cantidad (chapas)'))));
+      h('th', { class: 'col-cantidad', title: 'Lo que se factura: chapas = piezas × largo ÷ 2,44 m (lo que no tiene largo, en su unidad)' }, 'Cantidad'))));
 
   hoja.renglones.forEach((r, i) => {
     const renglon = nota.renglones[i];
@@ -78,29 +85,32 @@ export async function pantallaImpresion(contenedor, notaId, imprimirYa = false) 
     const dibujos = dibujosDeRenglon(renglon, r.dibujo, datos, pendiente);
     const ficha = r.ficha.length ? h('dl', { class: 'hoja-ficha' }, r.ficha.flatMap((dato) => [h('dt', {}, dato.rotulo), h('dd', {}, dato.valor)])) : null;
     const notas = r.notas.length ? h('ul', { class: 'hoja-detalles' }, r.notas.map((n) => h('li', {}, h('strong', {}, `${n.rotulo}: `), n.valor))) : null;
-    const hayFabricacion = Boolean(r.dibujo || ficha || notas);
+    const croquis = r.croquis ? svgDelCroquis(r.croquis, { ancho: 520 }) : '';
+    const hayFabricacion = Boolean(r.dibujo || ficha || notas || croquis);
 
     tabla.append(h('tbody', { class: 'hoja-renglon' },
       h('tr', { class: 'fila-principal' },
-        h('td', {}, h('span', { class: 'numero-en-hoja' }, `${r.numero}.`), ' ', r.descripcion),
-        h('td', { class: 'col-codigo' }, r.codigo),
         h('td', { class: 'col-piezas' }, r.piezas),
+        h('td', {}, r.descripcion),
+        h('td', { class: 'col-codigo' }, r.codigo),
         h('td', { class: 'col-cantidad' }, r.cantidad)),
       // Tapas y boquetas puestas en la canaleta: se facturan con su propio código (pedido de la empresa).
       r.adicionales.map((extra) => h('tr', { class: 'fila-adicional' },
+        h('td', { class: 'col-piezas' }, ''),
         h('td', {}, `   ${extra.descripcion}`),
         h('td', { class: 'col-codigo' }, extra.codigo),
-        h('td', { class: 'col-piezas' }, ''),
         h('td', { class: 'col-cantidad' }, extra.cantidad))),
-      hayFabricacion ? h('tr', { class: 'fila-dibujo' }, h('td', { colspan: 4 },
+      // Debajo, en la columna de la descripción (como en el papel): el dibujo y lo que el dibujo no dice.
+      hayFabricacion ? h('tr', { class: 'fila-dibujo' }, h('td', { class: 'col-piezas' }), h('td', { colspan: 3 },
         h('div', { class: `hoja-dibujos${r.con3d ? '' : ' sin-3d'}${r.dibujo ? '' : ' sin-dibujo'}` },
           r.dibujo ? h('div', { class: 'hoja-2d', html: dibujos.principal }) : null,
           // Ficha de material junto al dibujo; debajo, la imagen 3D si el renglón la lleva.
           (ficha || r.con3d) ? h('div', { class: 'hoja-lateral' }, ficha, r.con3d ? h('div', { class: 'hoja-3d', 'data-renglon': r.id }) : null) : null,
+          croquis ? h('div', { class: 'hoja-croquis', html: croquis }) : null,
           notas))) : null,
       // Vistas extra (corte láser, desde arriba, caras con cortes, tapas) en otra fila:
       // así un renglón largo puede seguir en la hoja siguiente sin dejar la primera vacía.
-      dibujos.extras ? h('tr', { class: 'fila-laser' }, h('td', { colspan: 4 }, h('div', { class: 'hoja-laser', html: dibujos.extras }))) : null));
+      dibujos.extras ? h('tr', { class: 'fila-laser' }, h('td', { class: 'col-piezas' }), h('td', { colspan: 3 }, h('div', { class: 'hoja-laser', html: dibujos.extras }))) : null));
   });
 
   const articulo = h('article', { class: 'hoja-a4' },

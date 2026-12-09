@@ -184,11 +184,11 @@ test('hoja impresa: ningún dato aparece dos veces (canaleta con tapas y boqueta
   assert.equal(contar(fabricacion, /dobl\. aplast\./), 1, 'el tipo de tramo está escrito en el 2D');
   // R3 Lado de la pintura: una vez como texto (ficha); en el dibujo queda la flecha "pintura", sin leyenda.
   assert.equal(contar(fabricacion, /AFUERA/), 1);
-  assert.deepEqual(r.ficha.at(-1), { rotulo: 'Pintura', valor: 'AFUERA' });
+  assert.deepEqual(r.ficha.at(-1), { rotulo: 'Pintura', valor: 'AFUERA (1 cara: la marcada en el dibujo)' });
   assert.equal(contar(textosDibujos, /Pintura AFUERA/i), 0);
   assert.equal(contar(textosDibujos, /^pintura$/), 1);
   // R4 Ficha de material junto al 2D (material completo, calibre con su espesor, color).
-  assert.deepEqual(r.ficha.map((x) => `${x.rotulo}: ${x.valor}`), ['Material: Chapa galvanizada prepintada', 'Calibre: C25 (0,5 mm)', 'Color: negro', 'Pintura: AFUERA']);
+  assert.deepEqual(r.ficha.map((x) => `${x.rotulo}: ${x.valor}`), ['Material: Chapa galvanizada prepintada', 'Calibre: C25 (0,5 mm)', 'Color: negro', 'Pintura: AFUERA (1 cara: la marcada en el dibujo)']);
   // R6 Tapas: en fabricación, una vez cada una (vista desde arriba); sin líneas "Tapa izquierda: soldada".
   assert.equal(contar(fabricacion, /soldada/), 1);
   assert.equal(contar(fabricacion, /engrampada/), 1);
@@ -229,7 +229,8 @@ test('hoja impresa: código pendiente y genérico una sola vez; avisos sin repet
   const larga = { ...renglonCanaletaNotaReal(), largoCm: 300 };
   const conEmpalme = armarRenglonDeHoja(larga, 0, notaCon([]), datos);
   assert.match(conEmpalme.descripcion, /empalme 2,44 \+ 0,56/);
-  assert.deepEqual(conEmpalme.notas, []);
+  // Es estándar (perfil del catálogo, empalme automático): sin dibujo ni ficha; la cara pintada va como nota.
+  assert.deepEqual(conEmpalme.notas, [{ rotulo: 'Pintura', valor: '1 cara, AFUERA' }]);
   // R8 Corte: la cara acotada lo dibuja; la nota solo aparece si lleva pared.
   const conCorte = renglonCanaletaNotaReal();
   conCorte.cortes = [{ tramo: 2, forma: 'redonda', diametroCm: 10, posicionCm: 50 }];
@@ -245,7 +246,7 @@ test('hoja impresa: código pendiente y genérico una sola vez; avisos sin repet
   // Observaciones (del renglón y de un tramo) y desarrollo corregido a mano: se conservan.
   const conObs = { ...renglonCanaletaNotaReal(), observaciones: 'Entregar con la tapa puesta' };
   conObs.perfil.tramos[1].observacion = 'cara vista';
-  assert.deepEqual(armarRenglonDeHoja(conObs, 0, notaCon([]), datos).notas, [{ rotulo: 'Tramo 2', valor: 'cara vista' }, { rotulo: 'Observaciones', valor: 'Entregar con la tapa puesta' }]);
+  assert.deepEqual(armarRenglonDeHoja(conObs, 0, notaCon([]), datos).notas, [{ rotulo: 'Tramo 2', valor: 'cara vista' }, { rotulo: 'Pintura', valor: '1 cara, AFUERA' }, { rotulo: 'Observaciones', valor: 'Entregar con la tapa puesta' }]);
   const boqueta = { ...nuevo('boqueta_suelta'), desarrolloManualCm: 40 };
   assert.ok(armarRenglonDeHoja(boqueta, 0, notaCon([]), datos).notas.some((n) => n.rotulo === 'Aviso' && /corregido a mano: 40 cm/.test(n.valor)));
   // Tapa a medida y boqueta en la tapa: lo que no está en la vista desde arriba queda escrito.
@@ -258,8 +259,12 @@ test('hoja impresa: código pendiente y genérico una sola vez; avisos sin repet
   ]);
   // Pieza sin pintar: la ficha no inventa color ni lado.
   assert.deepEqual(fichaDeMaterial({ ...renglonCanaletaNotaReal(), terminacion: 'N' }, materiales).map((x) => x.rotulo), ['Material', 'Calibre']);
-  assert.equal(llevaDibujo(nuevo('compriband')), false);
-  assert.equal(llevaDibujo(renglonCanaletaNotaReal()), true);
+  assert.equal(llevaDibujo(nuevo('compriband'), catalogo), false);
+  // Desde el 09/12/2026 lo estándar no lleva dibujo: la canaleta tal cual el catálogo, no; con otra medida, sí.
+  assert.equal(llevaDibujo(renglonCanaletaNotaReal(), catalogo), false);
+  const cambiada = renglonCanaletaNotaReal();
+  cambiada.perfil.tramos[2].medidaCm = 30;
+  assert.equal(llevaDibujo(cambiada, catalogo), true);
 });
 
 test('hoja impresa: una nota emitida sigue mostrando la foto, aunque después cambie la tabla de códigos', () => {

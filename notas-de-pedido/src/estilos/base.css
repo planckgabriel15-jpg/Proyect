@@ -599,3 +599,25 @@ details.plegable h3 { display: none; } /* el título ya está en el resumen */
   .lista-notas .tabla-notas th, .lista-notas .tabla-notas td { padding: .3rem .35rem; font-size: .9rem; }
   .lista-notas .acciones { white-space: normal; }
 }
+
+/* Cara pintada: línea gruesa cortada pegada a esa cara (se ve también en blanco y negro). */
+.perfil-cara-pintada { stroke: #c0392b; stroke-width: 4; stroke-dasharray: 7 4; stroke-linecap: butt; }
+@media print { .perfil-cara-pintada { stroke: #000; } }
+.fila-cara-pintada { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; }
+.texto-cara-pintada { font-weight: 600; }
+
+/* ---------- Croquis a mano (trabajos especiales) ---------- */
+.croquis-ventana { position: fixed; inset: 0; z-index: 2000; background: rgba(20, 24, 28, .55); display: flex; align-items: center; justify-content: center; padding: .5rem; }
+.croquis-contenido { background: var(--fondo, #fff); border-radius: var(--radio, 8px); padding: .75rem; width: min(980px, 100%); max-height: 100%; overflow: auto; display: flex; flex-direction: column; gap: .5rem; }
+.croquis-encabezado { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
+.croquis-encabezado h2 { margin: 0; }
+.croquis-herramientas .boton.elegido { background: var(--principal); color: var(--principal-texto); border-color: var(--principal); }
+.croquis-texto-fila { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; }
+.croquis-campo-texto { flex: 1 1 260px; }
+.croquis-marco { border: 2px solid var(--borde, #333); border-radius: 6px; background: #fff; line-height: 0; }
+.croquis-lienzo { width: 100%; height: auto; aspect-ratio: 8 / 5; touch-action: none; cursor: crosshair; display: block; }
+.croquis-vista svg { width: 100%; max-width: 360px; height: auto; background: #fff; }
+@media (max-width: 600px) {
+  .croquis-contenido { padding: .5rem; }
+  .croquis-herramientas .boton { padding: .3rem .45rem; font-size: .85rem; }
+}

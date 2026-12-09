@@ -35,6 +35,9 @@ import { tienePendiente, perfilFinal, activarPendiente } from '../logica/pendien
 import { svgPendienteLateral } from '../vistas2d/pendienteSvg.js';
 import { estado } from './estado.js';
 import { medidasDibujables } from '../logica/fotoCalculo.js';
+import { esTrabajoEspecifico, tieneCroquis } from '../logica/dibujo.js';
+import { abrirCroquis } from './croquis.js';
+import { svgDelCroquis } from '../vistas2d/croquisSvg.js';
 import * as almacenamiento from '../datos/almacenamiento.js';
 import { empresaDeNota, plantillasVisibles, plantillaEsDeEmpresa, listaEmpresas, tipoDeRenglon } from '../logica/empresas.js';
 import { preferenciasVacias, materialPorDefecto, aplicarMaterial, recientesYFrecuentes } from '../logica/preferencias.js';
@@ -220,7 +223,9 @@ export function abrirAsistente(opciones) {
     });
     // Catálogo de la empresa que emite la nota; con el interruptor se ve el de todo el grupo.
     const empresa = empresaDeNota(nota, datos);
-    let verTodo = Boolean(estado.sesion?.verTodoElGrupo);
+    // Por defecto se ve TODO el catálogo del grupo (pedido del área comercial, 09/12/2026); con la casilla
+    // se puede mirar solo lo de la propia empresa.
+    let verTodo = estado.sesion?.verTodoElGrupo ?? true;
     const interruptor = h('label', { class: 'casilla interruptor-grupo' },
       h('input', {
         type: 'checkbox', checked: verTodo,
@@ -374,7 +379,9 @@ export function abrirAsistente(opciones) {
     if (esPlegada) {
       panelMedidas.append(plegable('cortes', borrador.cortes?.length > 0, seccionCortes(contextoPieza, { agregarCorte })));
     }
-    panelMedidas.append(plegable('mas', Boolean(borrador.conPendiente || borrador.observaciones || borrador.desarrolloManualCm), seccionMasOpciones()));
+    // Croquis a mano (trabajos especiales): abierto si la plantilla lo pide o si ya tiene un dibujo.
+    panelMedidas.append(plegable('croquis', tieneCroquis(borrador) || Boolean(plantilla?.conCroquis), seccionCroquis()));
+    panelMedidas.append(plegable('mas', Boolean(borrador.conPendiente || borrador.observaciones || borrador.desarrolloManualCm || borrador.conDibujo !== undefined && borrador.conDibujo !== null), seccionMasOpciones()));
 
     // --- Pestañas para celular ---
     const pestanas = h('div', { class: 'pestanas-celular', role: 'tablist' },
@@ -413,6 +420,7 @@ export function abrirAsistente(opciones) {
       const texto = describirCortes(borrador.cortes).replace(/^c\/ /, '');
       return `Cortes en la chapa: ${texto || 'ninguno'}`;
     }
+    if (id === 'croquis') return tieneCroquis(borrador) ? `Croquis a mano: dibujado (${borrador.croquis.trazos.length} trazos)` : 'Croquis a mano (para trabajos especiales)';
     const partes = [];
     if (borrador.conPendiente) partes.push('con pendiente');
     if (borrador.desarrolloManualCm) partes.push('desarrollo a mano');
@@ -426,9 +434,45 @@ export function abrirAsistente(opciones) {
     }
   }
 
-  /** Lo que casi nunca se toca: pendiente, desarrollo a mano y observaciones. */
+  /** Croquis a mano: vista chica y botones para dibujarlo, editarlo o quitarlo. */
+  function seccionCroquis() {
+    const seccion = h('section', { class: 'panel-croquis', 'data-seccion': 'croquis' });
+    const vista = tieneCroquis(borrador) ? h('div', { class: 'croquis-vista', html: svgDelCroquis(borrador.croquis, { ancho: 360, conMarco: true }) }) : null;
+    const redibujar = () => {
+      contenido.querySelector('[data-seccion="croquis"]')?.replaceWith(seccionCroquis());
+      actualizar();
+    };
+    seccion.append(
+      h('p', { class: 'texto-chico' }, 'Para lo que no se carga con medidas: gabinetes, tapas especiales, replegados, piezas con forma rara. Se imprime debajo de la descripción.'),
+      vista || '',
+      h('div', { class: 'barra-botones' },
+        h('button', {
+          type: 'button', class: 'boton principal',
+          onclick: () => abrirCroquis({ croquis: borrador.croquis, alGuardar: (nuevo) => { borrador.croquis = nuevo; redibujar(); } }),
+        }, tieneCroquis(borrador) ? 'Editar el croquis' : '✎ Dibujar croquis'),
+        tieneCroquis(borrador) ? h('button', {
+          type: 'button', class: 'boton peligro',
+          onclick: () => { if (confirmar('¿Quitar el croquis?')) { borrador.croquis = null; redibujar(); } },
+        }, 'Quitar') : null));
+    return seccion;
+  }
+
+  /** Lo que casi nunca se toca: pendiente, desarrollo a mano, dibujo en la hoja y observaciones. */
   function seccionMasOpciones() {
     const seccion = h('section', { class: 'panel-mas-opciones' });
+    // Dibujo en la nota impresa: automático (solo trabajos específicos), siempre o nunca.
+    const opcionesDibujo = [[null, 'Automático'], [true, 'Sí'], [false, 'No']];
+    const actualDibujo = borrador.conDibujo === true || borrador.conDibujo === false ? borrador.conDibujo : null;
+    seccion.append(h('div', { class: 'campo-parametro' },
+      h('span', {}, `Dibujo en la nota impresa (automático: ${esTrabajoEspecifico(borrador, datos.catalogo) ? 'sí, es un trabajo específico' : 'no, es estándar'})`),
+      h('div', { class: 'botonera', role: 'radiogroup', 'aria-label': 'Dibujo en la nota impresa' }, opcionesDibujo.map(([valor, texto]) => h('button', {
+        type: 'button', role: 'radio', 'aria-checked': String(valor === actualDibujo), class: `boton chico${valor === actualDibujo ? ' elegido' : ''}`,
+        onclick: () => {
+          borrador.conDibujo = valor;
+          contenido.querySelector('.panel-mas-opciones')?.replaceWith(seccionMasOpciones());
+          actualizar();
+        },
+      }, texto)))));
     if (borrador.tipoPieza === 'plegada') {
       // Plegado con pendiente: el perfil cambia de una punta a la otra.
       seccion.append(h('button', {
@@ -692,8 +736,20 @@ export function abrirAsistente(opciones) {
           class: `muestra-color${borrador.colorId === c.id ? ' elegido' : ''}`,
           onclick: () => cambiar(() => { borrador.colorId = c.id; }),
         }, h('span', { class: 'cuadradito', style: `background:${c.hex}` }), c.nombre))), null, 'colorId'));
-      formulario.append(campo('Lado de la pintura', botonera(datos.config.ladosPintura.map((o) => ({ valor: o.valor, texto: o.texto })),
-        borrador.ladoPintura, (valor) => { borrador.ladoPintura = valor; }, 'Lado de la pintura'), 'lado_pintura', 'ladoPintura'));
+      // Una sola cara pintada. Se elige MIRANDO EL DIBUJO: la cara pintada queda marcada con una línea
+      // gruesa cortada y el botón la pasa a la otra cara. Las palabras afuera/adentro quedan de referencia.
+      if (borrador.ladoPintura !== 'afuera' && borrador.ladoPintura !== 'adentro') borrador.ladoPintura = 'afuera';
+      const conDibujo = !borrador.sinDibujo && (borrador.tipoPieza === 'plegada' || borrador.usaPerfil);
+      formulario.append(h('div', { class: 'campo-parametro', 'data-campo': 'ladoPintura' },
+        h('span', {}, 'Cara pintada (una sola) ', ayuda(datos.glosario, 'lado_pintura')),
+        h('div', { class: 'fila-cara-pintada' },
+          h('span', { class: 'texto-cara-pintada' }, conDibujo
+            ? 'La que está marcada en el dibujo con la línea gruesa cortada'
+            : `Pintura ${borrador.ladoPintura}`),
+          h('button', {
+            type: 'button', class: 'boton chico principal', 'aria-label': 'Pintar la otra cara',
+            onclick: () => cambiar(() => { borrador.ladoPintura = borrador.ladoPintura === 'adentro' ? 'afuera' : 'adentro'; }),
+          }, '⇄ Pintar la otra cara'))));
     }
     return formulario;
   }

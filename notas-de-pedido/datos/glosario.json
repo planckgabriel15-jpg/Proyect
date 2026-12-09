@@ -73,8 +73,8 @@
     },
     {
       "id": "lado_pintura",
-      "termino": "Lado de la pintura",
-      "explicacion": "En prepintado: si la cara pintada queda afuera o adentro de la pieza. Evita que se pliegue al revés."
+      "termino": "Cara pintada",
+      "explicacion": "Se prepinta UNA sola cara. En el dibujo, la cara pintada está marcada con una línea gruesa cortada pegada a la chapa. Si no es la que querés, tocá \"Pintar la otra cara\". Mirá el dibujo y no las palabras: en una limahoya o una babeta \"afuera\" y \"adentro\" se confunden."
     },
     {
       "id": "cincalum",

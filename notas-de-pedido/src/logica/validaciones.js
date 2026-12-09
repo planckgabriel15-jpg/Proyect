@@ -113,8 +113,12 @@ export function validarMaterialYCantidad(renglon, materiales, config) {
     if (!materiales.colores.find((c) => c.id === renglon.colorId)) {
       problemas.push({ nivel: 'error', campo: 'colorId', mensaje: 'Elegí el color de la chapa prepintada' });
     }
-    if (config.ladoPinturaObligatorio && !['afuera', 'adentro', 'ambos'].includes(renglon.ladoPintura)) {
-      problemas.push({ nivel: 'error', campo: 'ladoPintura', mensaje: 'Indicá de qué lado va la pintura (afuera, adentro o los dos lados)' });
+    // Se prepinta una sola cara (pedido del área comercial, 09/12/2026). Las notas viejas con
+    // "los dos lados" ya emitidas no cambian (muestran su foto); un borrador así hay que corregirlo.
+    if (renglon.ladoPintura === 'ambos') {
+      problemas.push({ nivel: 'error', campo: 'ladoPintura', mensaje: 'No se prepinta de los dos lados: elegí qué cara va pintada' });
+    } else if (config.ladoPinturaObligatorio && !['afuera', 'adentro'].includes(renglon.ladoPintura)) {
+      problemas.push({ nivel: 'error', campo: 'ladoPintura', mensaje: 'Indicá qué cara va pintada' });
     }
   }
 

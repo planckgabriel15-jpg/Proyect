@@ -104,6 +104,7 @@ export function svgDelPerfil(perfil, opciones) {
     if (ladoPintado === 'ambos') {
       partes.push(...flechaDePintura(geometria, aPantalla, 'izquierda'), ...flechaDePintura(geometria, aPantalla, 'derecha'));
     } else if (ladoPintado) {
+      partes.push(...caraPintadaMarcada(geometria, aPantalla, ladoPintado));
       partes.push(...flechaDePintura(geometria, aPantalla, ladoPintado));
     }
     // Leyenda abajo (texto: se lee en blanco y negro).
@@ -187,6 +188,23 @@ function cotasDeAngulos(geometria, aPantalla) {
 }
 
 /** Flecha que apunta al lado pintado, sobre el tramo más largo. */
+/**
+ * La CARA PINTADA marcada a lo largo de toda la pieza: una línea gruesa cortada, pegada a esa cara.
+ * Así se ve de un vistazo qué cara se pinta, sin depender de las palabras "afuera" o "adentro"
+ * (que en una limahoya o una babeta se prestan a confusión).
+ */
+function caraPintadaMarcada(geometria, aPantalla, ladoPintado) {
+  return geometria.segmentos.map((s) => {
+    const a = aPantalla(s.inicio);
+    const b = aPantalla(s.fin);
+    const d = vectorPantalla(s.direccion);
+    let normal = { x: d.y, y: -d.x };
+    if (ladoPintado === 'derecha') normal = { x: -normal.x, y: -normal.y };
+    const corrida = 5;
+    return `<line class="perfil-cara-pintada" x1="${r1(a.x + normal.x * corrida)}" y1="${r1(a.y + normal.y * corrida)}" x2="${r1(b.x + normal.x * corrida)}" y2="${r1(b.y + normal.y * corrida)}"/>`;
+  });
+}
+
 function flechaDePintura(geometria, aPantalla, ladoPintado) {
   const masLargo = [...geometria.segmentos].sort((s1, s2) => leerNumero(s2.tramo.medidaCm) - leerNumero(s1.tramo.medidaCm))[0];
   const a = aPantalla(masLargo.inicio);

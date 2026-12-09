@@ -146,7 +146,7 @@ const PIEZAS_DEMO = ['soporte', 'tapa', 'bandeja', 'ménsula', 'caja', 'refuerzo
 
 /** G-TEC: 60 % piezas a medida y 40 % servicios (por hora o por pieza), dentro de los límites publicados. */
 function renglonDemoGtec(azar, datos, indice) {
-  const servicios = datos.catalogo.plantillas.filter((p) => p.tipoPieza === 'servicio');
+  const servicios = datos.catalogo.plantillas.filter((p) => p.tipoPieza === 'servicio' && (p.empresas || []).includes('gtec'));
   const esPieza = azar.numero() < 0.6;
   const plantilla = esPieza ? buscarPlantilla(datos.catalogo, 'gt_pieza_a_medida') : azar.elegir(servicios);
   const renglon = crearRenglonDesdePlantilla(plantilla, datos.config);

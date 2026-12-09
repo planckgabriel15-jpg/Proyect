@@ -15,7 +15,7 @@
 
 import { calcularRenglon } from './calculoRenglon.js';
 import { cantidadDeLaNota } from './chapas.js';
-import { buscarPlantilla } from './renglones.js';
+import { esTrabajoEspecifico, llevaDibujo, tieneCroquis } from './dibujo.js';
 
 /** Versión de la foto. 2 = agrega cantidad (chapas), empalme y pendiente. */
 export const VERSION_FOTO = 2;
@@ -90,9 +90,8 @@ export function medidasDibujables(renglon, resultado) {
 
 /** Lo que haría la regla automática para este renglón (sin elección del renglón ni de la nota). */
 export function mostrar3dPorDefecto(renglon, datos) {
-  const apagados = datos.config.vista3d?.gruposApagadosPorDefecto || [];
-  const plantilla = datos.catalogo ? buscarPlantilla(datos.catalogo, renglon.plantillaId) : null;
-  return !(plantilla && apagados.includes(plantilla.grupo));
+  // Solo los trabajos específicos (ver logica/dibujo.js): lo estándar no lleva ni 2D ni 3D.
+  return esTrabajoEspecifico(renglon, datos.catalogo) && !tieneCroquis(renglon);
 }
 
 /**
@@ -100,6 +99,8 @@ export function mostrar3dPorDefecto(renglon, datos) {
  * lo elegido en la nota ('si'/'no') y la regla automática.
  */
 export function mostrar3d(renglon, nota, datos) {
+  // Sin dibujo no hay 3D (un renglón estándar no lleva ninguno de los dos).
+  if (!llevaDibujo(renglon, datos.catalogo) || renglon.sinDibujo) return false;
   if (renglon.mostrar3d === true || renglon.mostrar3d === false) return renglon.mostrar3d;
   if (nota?.mostrar3d === 'si') return true;
   if (nota?.mostrar3d === 'no') return false;

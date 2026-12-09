@@ -18,6 +18,7 @@
 // =============================================================
 
 import { datosDelRenglon, mostrar3d, medidasDibujables } from './fotoCalculo.js';
+import { llevaDibujo as llevaDibujoSegunRegla, tieneCroquis } from './dibujo.js';
 import { leerNumero, formatearCorto, formatearFecha, formatearHora } from './numeros.js';
 import { empresaDeNota, identificadorDeNota, repartoPorPlanta, plantaDeRenglon, buscarPlanta } from './empresas.js';
 import { tienePendiente } from './pendiente.js';
@@ -29,9 +30,13 @@ const f = (valor) => {
   return Number.isFinite(n) ? formatearCorto(n) : '?';
 };
 
-/** ¿El renglón lleva dibujo en la hoja? (artículos, servicios y piezas con plano no) */
-export function llevaDibujo(renglon) {
-  return !renglon.sinDibujo && renglon.generador3d !== 'articulo';
+/**
+ * ¿El renglón lleva dibujo (2D o 3D) en la hoja? Solo los trabajos específicos (logica/dibujo.js);
+ * lo estándar, los artículos y los servicios no. El croquis a mano va aparte (siempre se imprime).
+ */
+export function llevaDibujo(renglon, catalogo = null) {
+  if (renglon.sinDibujo || renglon.generador3d === 'articulo') return false;
+  return llevaDibujoSegunRegla(renglon, catalogo);
 }
 
 /** Ficha de material que va junto al 2D. Vacía si el renglón no lleva chapa. */
@@ -46,7 +51,9 @@ export function fichaDeMaterial(renglon, materiales) {
   ];
   if (prepintada) {
     ficha.push({ rotulo: 'Color', valor: materiales.colores.find((c) => c.id === renglon.colorId)?.nombre || '—' });
-    ficha.push({ rotulo: 'Pintura', valor: renglon.ladoPintura === 'ambos' ? 'DE LOS DOS LADOS' : String(renglon.ladoPintura || '—').toUpperCase() });
+    // Una sola cara pintada. Con dibujo, la cara es la marcada en el dibujo (las palabras afuera/adentro se
+    // prestan a confusión según la forma de la pieza): el texto acompaña, la marca manda.
+    ficha.push({ rotulo: 'Pintura', valor: `${String(renglon.ladoPintura || '—').toUpperCase()} (1 cara: la marcada en el dibujo)` });
   }
   return ficha;
 }
@@ -101,7 +108,7 @@ export function armarRenglonDeHoja(renglon, indice, nota, datos, variasPlantas =
   const { vivo, foto } = datosDelRenglon(renglon, datos);
   const usaPerfil = renglon.tipoPieza === 'plegada' || renglon.usaPerfil;
   const conPendiente = Boolean(tienePendiente(renglon) && vivo.pendiente);
-  const conDibujo = llevaDibujo(renglon);
+  const conDibujo = llevaDibujo(renglon, datos.catalogo);
 
   const notas = [];
   if (conPendiente) notas.push({ rotulo: 'Pendiente', valor: foto.pendienteTexto || vivo.pendiente.texto });
@@ -110,6 +117,11 @@ export function armarRenglonDeHoja(renglon, indice, nota, datos, variasPlantas =
     if (tramo.observacion) notas.push({ rotulo: `Tramo ${n + 1}`, valor: tramo.observacion });
   });
   for (const aviso of (foto.avisos || []).filter((a) => !avisoYaDicho(a, foto))) notas.push({ rotulo: 'Aviso', valor: aviso });
+  // Sin dibujo no hay ficha de material (el material, el calibre y el color ya están en la descripción),
+  // pero la cara pintada la necesita el taller: va como nota.
+  if (!conDibujo && !renglon.sinMaterial && renglon.terminacion === 'P') {
+    notas.push({ rotulo: 'Pintura', valor: `1 cara, ${String(renglon.ladoPintura || 'afuera').toUpperCase()}` });
+  }
   if (renglon.observaciones) notas.push({ rotulo: 'Observaciones', valor: renglon.observaciones });
   if (variasPlantas) {
     const destino = plantaDeRenglon(renglon, nota, datos);
@@ -125,7 +137,8 @@ export function armarRenglonDeHoja(renglon, indice, nota, datos, variasPlantas =
     piezas: formatearCorto(foto.cantidad.piezas, 2),
     cantidad: foto.cantidad.unidad === 'chapas' ? foto.cantidad.texto : `${foto.cantidad.texto} ${foto.cantidad.abreviatura ?? 'u.'}`,
     adicionales: (foto.codigosAdicionales || []).map((extra) => ({ descripcion: `+ ${extra.descripcion} (puesta en la canaleta)`, codigo: extra.codigo, cantidad: `${extra.cantidad} u.` })),
-    ficha: fichaDeMaterial(renglon, datos.materiales),
+    ficha: conDibujo ? fichaDeMaterial(renglon, datos.materiales) : [],
+    croquis: tieneCroquis(renglon) ? renglon.croquis : null,
     notas,
     dibujo: !conDibujo ? null : (conPendiente ? 'pendiente' : (usaPerfil ? 'perfil' : 'especial')),
     con3d: conDibujo && mostrar3d(renglon, nota, datos) && medidasDibujables(renglon, vivo),
@@ -143,11 +156,18 @@ export function armarHoja(nota, datos) {
   const sucursal = (datos.sucursales || []).find((s) => s.id === nota.sucursalId);
   const vendedor = (datos.vendedores || []).find((v) => v.id === nota.vendedorId);
   const [a, m, d] = String(nota.fechaEntrega || '').split('-');
+  const digitos = datos.config?.digitosNumeroNP ?? 7;
   return {
     empresa: empresaDeNota(nota, datos),
     origen: sucursal?.nombre || nota.sucursalId || '—',
+    // Como en el talonario: la sigla de la sucursal en grande (JBJ, D.A., MONSE…) y el teléfono abajo.
+    sigla: sucursal?.abreviatura || sucursal?.nombre || '—',
+    telefono: sucursal?.telefono || '',
     emitida,
     numero: emitida ? String(nota.numero) : 'BORRADOR',
+    // "Nº 0011506": con ceros adelante, como el número impreso del talonario.
+    numeroConCeros: emitida && /^\d+$/.test(String(nota.numero)) ? String(nota.numero).padStart(digitos, '0') : (emitida ? String(nota.numero) : 'BORRADOR'),
+    fechaPartes: [String(momento.getDate()).padStart(2, '0'), String(momento.getMonth() + 1).padStart(2, '0'), String(momento.getFullYear()).slice(-2)],
     identificador: identificadorDeNota(nota, datos),
     fecha: formatearFecha(momento),
     factura: nota.factura || '—',

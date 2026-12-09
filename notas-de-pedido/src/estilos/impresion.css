@@ -114,3 +114,27 @@
 /* Textos largos sin espacios (cliente, factura, descripción): se cortan dentro de la hoja, no la desbordan. */
 .hoja-cliente, .hoja-datos strong, .hoja-tabla td, .hoja-detalles li, .origen-grande { overflow-wrap: anywhere; word-break: break-word; }
 .hoja-datos { min-width: 0; max-width: 90mm; }
+
+/* ---------- Formato del talonario (09/12/2026) ----------
+   Como las notas de papel: sigla de la sucursal en grande a la izquierda; a la derecha el cuadradito,
+   "NOTA DE PEDIDO", el número con ceros y la fecha en casillas; abajo Cliente y Factura en una línea;
+   la tabla Cantidad | Descripción | Código | Cantidad, con el dibujo debajo de la descripción. */
+.hoja-talonario { grid-template-columns: 1fr 1fr; grid-template-areas: "origen datos" "cliente cliente"; border-radius: 3mm; padding: 0; gap: 0; }
+.hoja-talonario .hoja-origen { padding: 4mm 5mm; border-right: 1.5px solid #000; justify-content: center; align-items: flex-start; }
+.hoja-talonario .hoja-logo { height: 9mm; margin-bottom: 1mm; }
+.hoja-talonario .origen-grande { font-size: 34pt; letter-spacing: 1px; }
+.hoja-telefono { font-size: 12pt; font-weight: 600; }
+.hoja-talonario .hoja-datos { padding: 3mm 5mm; text-align: left; max-width: none; gap: 1.5mm; }
+.hoja-titulo-np { display: flex; align-items: center; gap: 3mm; }
+.hoja-casilla { width: 9mm; height: 9mm; border: 1.5px solid #000; border-radius: 1.5mm; display: inline-flex; align-items: center; justify-content: center; font-weight: 900; font-size: 14pt; }
+.hoja-nota-de-pedido { font-size: 15pt; letter-spacing: .5px; }
+.hoja-talonario .hoja-urgente { margin-left: 3mm; font-size: 10pt; }
+.hoja-numero .numero-np { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 17pt; letter-spacing: 1px; }
+.hoja-fecha { display: flex; align-items: center; gap: 1mm; justify-content: flex-end; }
+.casilla-fecha { border: 1.2px solid #000; min-width: 9mm; padding: 0 1.5mm; text-align: center; font-weight: 700; }
+.hoja-talonario .hoja-cliente { display: flex; justify-content: space-between; gap: 6mm; border-top: 1.5px solid #000; padding: 2.5mm 5mm; }
+.hoja-tabla th { text-align: center; }
+.hoja-tabla .col-piezas { width: 18mm; text-align: center; font-weight: 700; }
+.fila-dibujo td.col-piezas, .fila-laser td.col-piezas { border-top: none; }
+.hoja-croquis { grid-column: 1 / -1; }
+.hoja-croquis svg { width: 100%; height: auto; max-height: 95mm; }

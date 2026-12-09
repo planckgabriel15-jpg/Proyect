@@ -67,7 +67,11 @@ test('foto del cálculo: lleva la cantidad de chapas; una foto vieja se completa
 
 test('3D opcional: renglón > nota > regla (sin 3D en productos estándar)', () => {
   const estandar = nuevo('std_cumbrera_d30');
+  // Antes bastaba con no ser del grupo "estándar"; desde el 09/12/2026 solo los trabajos específicos llevan
+  // dibujo (pedido del área comercial, ver docs/CAMBIOS.md, F2): una canaleta con una medida cambiada lo es.
   const canaleta = nuevo('canaleta_americana');
+  assert.equal(mostrar3d(canaleta, { mostrar3d: 'auto' }, datos), false, 'tal cual el catálogo: estándar');
+  canaleta.perfil.tramos[2].medidaCm = 12;
   assert.equal(mostrar3d(estandar, { mostrar3d: 'auto' }, datos), false);
   assert.equal(mostrar3d(canaleta, { mostrar3d: 'auto' }, datos), true);
   assert.equal(mostrar3d(canaleta, { mostrar3d: 'no' }, datos), false);

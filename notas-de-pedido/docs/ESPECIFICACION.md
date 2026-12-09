@@ -409,5 +409,7 @@ si se tocó alguna **regla confirmada de la sección 5**.
 | 13/11/2026 | **Grupo de empresas** (Abasto, HIPER, G-TEC), catálogo unificado, pieza metalmecánica a medida y servicio, plantas | **No.** 5.1 Numeración: sigue correlativa por sucursal; se agrega el prefijo de la empresa al identificador (`AB-C-123`), no al número. 5.2 Desarrollo, 5.3 Banda, 5.4 Código (se busca en la tabla): sin cambios. Los productos relevados sin código salen "código pendiente" (5.4 ya lo preveía) | `docs/CATALOGO_GRUPO.md`; `docs/CAMBIOS.md`, etapa C; `PENDIENTES.md`, sección I |
 | 14/11/2026 | **Rediseño para el comercial:** asistente de 2 pasos (ficha única), datos recordados, repetir nota, errores en su lugar, hoja impresa sin datos repetidos | **No.** La descripción, el código, la banda y la cantidad se calculan igual; cambia dónde y cuántas veces se muestran. La sección 8 (pantallas) describía un asistente de 3 pasos: ahora son 2, con los mismos datos | `docs/DIAGNOSTICO.md`, `docs/REFERENCIAS.md`; `docs/CAMBIOS.md`, etapas D y E; `PENDIENTES.md`, sección J |
 
+| 09/12/2026 | Pedido con notas reales: lo estándar sin dibujo, una sola cara pintada, croquis a mano, hoja como el talonario, logos originales | **No.** Se anotó que las notas reales parecen usar bandas de 5 en 5 cm (`PENDIENTES.md`, punto 130): no se cambió la regla 5.3 sin confirmación | `docs/CAMBIOS.md`, F1 a F7; `PENDIENTES.md`, sección K |
+
 Los 16 casos de prueba obligatorios de la sección 11 siguen pasando sin modificaciones (`tests/casos-obligatorios.test.js`).
 

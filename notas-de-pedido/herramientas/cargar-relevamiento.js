@@ -43,6 +43,11 @@ const BASE = {
   sombrero_chino: { ...ABASTO_TALLER, notaOrigen: '[A CONFIRMAR] No figura con ese nombre en los sitios relevados.' },
   cano_enlozado: { empresas: ['abasto'], fabricaEn: 'tercero', abastecimiento: 'stock', notaOrigen: '[A CONFIRMAR] Marca Abasto en la web; se supone comprado a un tercero.' },
   balde: { empresas: ['abasto'], fabricaEn: 'taller_abasto', abastecimiento: 'stock' },
+  // Agregados desde notas de pedido reales (09/12/2026).
+  trabajo_especial: { empresas: [], fabricaEn: null, abastecimiento: 'a_pedido' },
+  mano_de_obra: { empresas: [], fabricaEn: null, abastecimiento: 'a_pedido' },
+  gabinete_gas: { empresas: ['abasto'], fabricaEn: null, abastecimiento: 'a_pedido', notaOrigen: '[A CONFIRMAR] Dónde se arma y su código (en la nota real no se lee completo).' },
+  grampa_plana: { empresas: ['abasto'], fabricaEn: null, abastecimiento: 'stock', notaOrigen: '[A CONFIRMAR] Marca y otras medidas; GP510 tal cual la nota real.' },
   palangana: { empresas: ['abasto'], fabricaEn: 'taller_abasto', abastecimiento: 'stock' },
   regadera: { empresas: ['abasto'], fabricaEn: 'taller_abasto', abastecimiento: 'stock' },
 };

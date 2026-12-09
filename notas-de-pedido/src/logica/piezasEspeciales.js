@@ -15,8 +15,9 @@ import { leerNumero, redondear, formatearCorto } from './numeros.js';
  *   perimetroSegunForma   → según el parámetro "forma": redonda (π·Ø), cuadrada (4·a) o rectangular (2·(a+b)), + solape
  *   mediaCana             → π·Ø/2 + dobladillo + pestaña trasera
  *   unidad                → se cotiza por unidad (sin desarrollo)
+ *   manual                → el desarrollo lo escribe el vendedor (trabajo especial con croquis)
  */
-export const TIPOS_DE_CALCULO = ['perimetroRedondo', 'perimetroRectangular', 'perimetroSegunForma', 'mediaCana', 'unidad'];
+export const TIPOS_DE_CALCULO = ['perimetroRedondo', 'perimetroRectangular', 'perimetroSegunForma', 'mediaCana', 'unidad', 'manual'];
 
 /**
  * @param {string} tipoCalculo
@@ -63,6 +64,12 @@ export function calcularDesarrolloEspecial(tipoCalculo, parametros, config) {
     }
     case 'unidad':
       return { desarrolloCm: null, porUnidad: true, formula: 'se cotiza por unidad' };
+    case 'manual': {
+      // Trabajo especial: el desarrollo lo calcula el vendedor (como hoy en el talonario: "D47").
+      const desarrolloCm = p('desarrolloCm');
+      if (!(desarrolloCm > 0)) return sinDato('desarrollo escrito por el vendedor');
+      return { desarrolloCm: redondear(desarrolloCm, 1), porUnidad: false, formula: 'escrito por el vendedor (trabajo especial)' };
+    }
     default:
       throw new Error(`Tipo de cálculo desconocido: ${tipoCalculo}`);
   }

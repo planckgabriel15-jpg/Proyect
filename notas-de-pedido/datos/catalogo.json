@@ -3276,6 +3276,226 @@
       "abastecimiento": "a_pedido"
     },
     {
+      "id": "trabajo_especial",
+      "nombre": "Trabajo especial (plegado a medida con croquis)",
+      "grupo": "especial",
+      "tipoPieza": "especial",
+      "elemento": "trabajo_especial",
+      "textoDescripcion": "{descripcion}",
+      "usaLargo": true,
+      "largoPorDefectoCm": 244,
+      "calculoDesarrollo": "manual",
+      "generador3d": "articulo",
+      "sinDibujo": true,
+      "conCroquis": true,
+      "parametros": [
+        {
+          "id": "descripcion",
+          "etiqueta": "Qué es",
+          "tipo": "texto",
+          "valorPorDefecto": "plegado especial",
+          "ayuda": "Como lo escribirías en el talonario: plegado especial, tapa cielo, replegado, plegados en inox…"
+        },
+        {
+          "id": "desarrolloCm",
+          "etiqueta": "Desarrollo",
+          "unidad": "cm",
+          "tipo": "numero",
+          "valorPorDefecto": "",
+          "minimo": 0,
+          "ayuda": "La suma de las medidas (D). Con eso sale la banda y el código, como siempre."
+        }
+      ],
+      "empresas": [],
+      "fabricaEn": null,
+      "abastecimiento": "a_pedido",
+      "palabrasClave": [
+        "especial",
+        "a medida",
+        "croquis",
+        "dibujo",
+        "replegado",
+        "replegar",
+        "tapa cielo",
+        "plegado",
+        "trabajo"
+      ],
+      "ayuda": "Para lo que no está en el catálogo: escribí qué es y el desarrollo, y dibujá el croquis con sus medidas. El código sale de la tabla con la banda del desarrollo.",
+      "referencia": "Notas de pedido reales de las sucursales (fotos enviadas por el área comercial, 09/12/2026)",
+      "aMedida": true
+    },
+    {
+      "id": "mano_de_obra",
+      "nombre": "Mano de obra",
+      "grupo": "especial",
+      "tipoPieza": "servicio",
+      "elemento": "mano_de_obra",
+      "textoDescripcion": "mano de obra: {alcance}",
+      "usaLargo": false,
+      "calculoDesarrollo": "unidad",
+      "generador3d": "articulo",
+      "sinMaterial": true,
+      "sinDibujo": true,
+      "cantidadDecimal": true,
+      "codigo": "MO",
+      "_codigo": "MO: tal cual figura en una nota de pedido real (mano de obra x trabajo, cantidad 0,5).",
+      "parametros": [
+        {
+          "id": "alcance",
+          "etiqueta": "Qué trabajo",
+          "tipo": "texto",
+          "valorPorDefecto": "",
+          "ayuda": "Por ejemplo: remachar y sellar."
+        },
+        {
+          "id": "unidad",
+          "etiqueta": "Se cobra por",
+          "tipo": "opciones",
+          "valorPorDefecto": "global",
+          "opciones": [
+            {
+              "valor": "global",
+              "etiqueta": "trabajo"
+            },
+            {
+              "valor": "hora",
+              "etiqueta": "hora"
+            }
+          ]
+        }
+      ],
+      "empresas": [],
+      "fabricaEn": null,
+      "abastecimiento": "a_pedido",
+      "palabrasClave": [
+        "mano de obra",
+        "trabajo",
+        "remachar",
+        "sellar",
+        "armado",
+        "MO"
+      ],
+      "ayuda": "Mano de obra que se cobra aparte (por trabajo o por hora). Código MO.",
+      "referencia": "Notas de pedido reales de las sucursales (fotos enviadas por el área comercial, 09/12/2026)",
+      "aMedida": true
+    },
+    {
+      "id": "gabinete_gas",
+      "nombre": "Gabinete de gas a medida",
+      "grupo": "especial",
+      "tipoPieza": "especial",
+      "elemento": "gabinete_gas",
+      "textoDescripcion": "gabinete de gas {altoCm}x{anchoCm}x{fondoCm} espalda {espalda}",
+      "usaLargo": false,
+      "calculoDesarrollo": "unidad",
+      "generador3d": "articulo",
+      "sinDibujo": true,
+      "conCroquis": true,
+      "codigoPendiente": true,
+      "_codigo": "En la nota real figura un código que no se lee completo (G6150F…): [A CONFIRMAR].",
+      "parametros": [
+        {
+          "id": "altoCm",
+          "etiqueta": "Alto",
+          "unidad": "cm",
+          "tipo": "numero",
+          "valorPorDefecto": 150,
+          "minimo": 1
+        },
+        {
+          "id": "anchoCm",
+          "etiqueta": "Ancho",
+          "unidad": "cm",
+          "tipo": "numero",
+          "valorPorDefecto": 60,
+          "minimo": 1
+        },
+        {
+          "id": "fondoCm",
+          "etiqueta": "Fondo",
+          "unidad": "cm",
+          "tipo": "numero",
+          "valorPorDefecto": 60,
+          "minimo": 1
+        },
+        {
+          "id": "espalda",
+          "etiqueta": "Espalda",
+          "tipo": "opciones",
+          "valorPorDefecto": "abierta",
+          "opciones": [
+            {
+              "valor": "abierta",
+              "etiqueta": "abierta"
+            },
+            {
+              "valor": "cerrada",
+              "etiqueta": "cerrada"
+            }
+          ]
+        }
+      ],
+      "empresas": [
+        "abasto"
+      ],
+      "fabricaEn": null,
+      "abastecimiento": "a_pedido",
+      "palabrasClave": [
+        "gabinete",
+        "gas",
+        "nicho",
+        "medidor",
+        "caja"
+      ],
+      "ayuda": "Gabinete a medida (por ejemplo 1,50 x 60 x 60, espalda abierta). Agregá un croquis si tiene algo especial (rejilla, puerta).",
+      "referencia": "Notas de pedido reales de las sucursales (fotos enviadas por el área comercial, 09/12/2026)",
+      "notaOrigen": "[A CONFIRMAR] Dónde se arma y su código (en la nota real no se lee completo).",
+      "aMedida": true
+    },
+    {
+      "id": "grampa_plana",
+      "nombre": "Grampa plana",
+      "grupo": "articulos",
+      "tipoPieza": "especial",
+      "elemento": "grampa_plana",
+      "textoDescripcion": "grampa plana {variante}",
+      "usaLargo": false,
+      "calculoDesarrollo": "unidad",
+      "generador3d": "articulo",
+      "sinMaterial": true,
+      "sinDibujo": true,
+      "parametros": [
+        {
+          "id": "variante",
+          "etiqueta": "Medida",
+          "tipo": "opciones",
+          "valorPorDefecto": "5x10",
+          "opciones": [
+            {
+              "valor": "5x10",
+              "etiqueta": "5x10",
+              "codigo": "GP510"
+            }
+          ]
+        }
+      ],
+      "empresas": [
+        "abasto"
+      ],
+      "fabricaEn": null,
+      "abastecimiento": "stock",
+      "palabrasClave": [
+        "grampa",
+        "plana",
+        "fijación",
+        "sujeción",
+        "abrazadera"
+      ],
+      "ayuda": "Medida y código tal cual figuran en una nota real (grampa plana 5x10, GP510). Otras medidas: [A CONFIRMAR].",
+      "referencia": "Notas de pedido reales de las sucursales (fotos enviadas por el área comercial, 09/12/2026)",
+      "notaOrigen": "[A CONFIRMAR] Marca y otras medidas; GP510 tal cual la nota real."
+    },
+    {
       "id": "h_curvas_abiertas",
       "nombre": "Curvas abiertas",
       "grupo": "gas_ventilacion",
