@@ -184,10 +184,10 @@
   "laser": {
     "_leeme": "Plegados con corte láser (pedido del área comercial, 09/12/2026): se genera una ORDEN DE PRODUCCIÓN PARA LÁSER; el láser tarda unos días y después manda la pieza al local de retiro (si quedó terminada) o a producción (si le falta algún trabajo).",
     "demoraDiasHabiles": 5,
-    "_demoraDiasHabiles": "Demora del láser: 5 días (dicho por el área comercial). [SUPUESTO] que son días hábiles.",
+    "_demoraDiasHabiles": "Demora del láser: 5 días hábiles (confirmado por el área comercial, 09/12/2026).",
     "plantaId": "planta_gtec",
     "maquinaId": "gtec_laser",
-    "_plantaId": "[A CONFIRMAR] Quién hace el corte láser. Se supone G-TEC (tiene corte láser y plegado CNC).",
+    "_plantaId": "El corte láser lo hace G-TEC (confirmado por el área comercial, 09/12/2026).",
     "diasDeProduccionDespues": 2,
     "_diasDeProduccionDespues": "[SUPUESTO] Días hábiles que agrega producción cuando la pieza vuelve del láser para un trabajo extra (tapas, boquetas, cortes, uniones).",
     "minutosPreparacion": 15,

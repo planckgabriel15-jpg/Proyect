@@ -12,7 +12,8 @@
 //   - a dónde va la pieza después del láser (local de retiro o producción);
 //   - la fecha mínima de entrega de la nota (emisión + 5 días hábiles, + producción si vuelve);
 //   - la ORDEN DE PRODUCCIÓN PARA LÁSER (qué cortar, cuántas, para cuándo y a dónde mandarlo).
-// Los números (5 días, quién hace el láser…) están en datos/config.json → laser.
+// Confirmado por el área comercial: 5 días HÁBILES y el láser lo hace G-TEC.
+// Los números están en datos/config.json → laser.
 // =============================================================
 
 import { leerNumero } from './numeros.js';
