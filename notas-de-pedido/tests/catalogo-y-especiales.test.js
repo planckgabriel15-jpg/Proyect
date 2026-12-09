@@ -147,7 +147,9 @@ test('canaleta con tapas y boquetas: descripción, detalle y validación', () =>
   assert.equal(r.descripcion, '2,44 mts canaleta pp negro D60 CH 25 c/ 2 tapas soldadas y 1 boqueta');
   assert.equal(r.codigo.codigo, 'CG05P61');
   assert.deepEqual(r.errores, []);
+  // Primera línea (pedido del usuario, 12/2026): izquierda y derecha se dicen mirando la canaleta de frente.
   assert.deepEqual(detalleDeAccesorios(canaleta.accesorios), [
+    'Izquierda y derecha: mirando la canaleta de frente (ver FRENTE en el dibujo)',
     'Tapa izquierda: soldada', 'Tapa derecha: soldada',
     'Boqueta 1: boqueta rectangular 10x5, boca 10 cm, centro a 60 cm de la punta izquierda',
   ]);

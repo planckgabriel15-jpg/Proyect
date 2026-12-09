@@ -336,6 +336,11 @@ kbd.atajo { display: inline-block; margin-left: .45rem; padding: 0 .35rem; borde
 .planta-svg .pieza, .especial-svg .pieza { fill: #e9edf1; stroke: #000; stroke-width: 2.5; }
 .planta-svg .pieza-boqueta { fill: #fff; stroke: #000; stroke-width: 2.5; }
 .planta-svg .pieza-ancha { stroke: #000; stroke-width: 8; }
+/* Frente de la canaleta (define la punta izquierda y la derecha). */
+.texto-frente { font-size: 14px; font-weight: 800; letter-spacing: .08em; fill: #000; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.flecha-frente { stroke: #000; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.planta-svg .borde-frente { stroke: #000; stroke-width: 6; }
+.fila-frente { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .3rem 0 .6rem; }
 .lista-mensajes li { list-style: none; border-left: 4px solid currentColor; padding-left: .4rem; margin-bottom: .15rem; }
 .lista-mensajes { padding-left: 0; }
 
@@ -349,6 +354,9 @@ kbd.atajo { display: inline-block; margin-left: .45rem; padding: 0 .35rem; borde
   box-shadow: 0 1px 2px rgba(0,0,0,.2);
 }
 .etiqueta-cota[hidden] { display: none; }
+.etiqueta-cota.cartel-3d { pointer-events: none; background: #fff; border-color: #333; color: #111; font-weight: 700; }
+.etiqueta-cota.cartel-frente { background: #111; color: #fff; letter-spacing: .08em; }
+.etiqueta-cota.cartel-corte { border-style: dashed; border-color: #8a1c1c; color: #8a1c1c; font-weight: 600; }
 .etiqueta-cota:hover, .etiqueta-cota:focus-visible { background: #fff6e8; border-color: var(--resaltado); outline: none; }
 .etiqueta-cota.resaltada { background: var(--resaltado); border-color: #8a4b00; color: #000; }
 .etiqueta-cota.cota-angulo { font-style: italic; font-weight: 600; border-style: dashed; }

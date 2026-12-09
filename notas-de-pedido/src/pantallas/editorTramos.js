@@ -332,7 +332,7 @@ export function crearEditorTramos(opciones) {
     aletaFinal: () => cambioEstructural(agregarAleta(perfil, 'fin', 3, 90, 'izquierda'), perfil.tramos.length),
     dobladilloInicio: () => cambioEstructural(agregarDobladillo(perfil, 'inicio', true, 1, 'izquierda'), 0),
     dobladilloFinal: () => cambioEstructural(agregarDobladillo(perfil, 'fin', true, 1, 'izquierda'), perfil.tramos.length),
-    espejar: () => cambioEstructural(espejarPerfil(perfil)),
+    espejar: () => { opciones.alEspejar?.(); cambioEstructural(espejarPerfil(perfil)); },
     dibujarAMano: () => opciones.alDibujarAMano(),
   };
 

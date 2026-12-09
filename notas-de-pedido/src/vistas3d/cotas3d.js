@@ -28,6 +28,7 @@ import { tramosDeChapa, posicionesDeUniones } from '../logica/empalme.js';
 import { num, medidaReferencia } from './piezasEspeciales3d.js';
 import { fondoEn } from './modelo.js';
 import { tienePendiente, perfilFinal, calcularPendiente } from '../logica/pendiente.js';
+import { renglonParaEl3d } from '../logica/frente.js';
 
 const COLOR_COTAS = 0x0b3d91;
 
@@ -88,8 +89,9 @@ const cm = (valor) => (Number.isFinite(valor) ? formatearCorto(valor) : '?');
  *   ficha: Array<object>,             // datos que no se dibujan (van en una lista en la esquina)
  * }}
  */
-export function construirCotas(renglon, datos, modelo) {
+export function construirCotas(renglonOriginal, datos, modelo) {
   const { config } = datos;
+  const renglon = renglonParaEl3d(renglonOriginal); // igual que el modelo (ver frente.js)
   const grupo = new THREE.Group();
   grupo.userData.esCotas = true;
   const etiquetas = [];

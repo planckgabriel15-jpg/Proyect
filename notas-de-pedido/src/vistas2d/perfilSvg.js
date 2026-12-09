@@ -36,6 +36,7 @@ const r1 = (n) => Math.round(n * 10) / 10; // redondeo para que el SVG no tenga 
  *   sinLeyendaPintura  true = no escribe "Pintura AFUERA" al pie (la flecha sí)
  *   miniatura      true = sin cotas ni textos (para la galería)
  *   interactivo    true = cada tramo tiene data-tramo para hacer clic
+ *   frente         'izquierda' | 'derecha' | null: de qué lado del dibujo está el frente de la canaleta
  * @returns {string} el SVG
  */
 export function svgDelPerfil(perfil, opciones) {
@@ -107,6 +108,7 @@ export function svgDelPerfil(perfil, opciones) {
       partes.push(...caraPintadaMarcada(geometria, aPantalla, ladoPintado));
       partes.push(...flechaDePintura(geometria, aPantalla, ladoPintado));
     }
+    if (opciones.frente) partes.push(...marcaDeFrente(opciones.frente, ancho, alto, puntosPantalla));
     // Leyenda abajo (texto: se lee en blanco y negro).
     const leyenda = [`Medidas EXTERIORES en cm`, `punto = inicio del tramo 1`];
     // En la hoja impresa el lado de la pintura va en la ficha de material (una sola vez): acá queda la flecha.
@@ -116,6 +118,25 @@ export function svgDelPerfil(perfil, opciones) {
 
   partes.push('</svg>');
   return partes.join('\n');
+}
+
+/**
+ * "FRENTE" con una flecha del lado del frente de la canaleta (a la altura del medio del dibujo).
+ * Con el frente se sabe cuál es la punta izquierda y cuál la derecha (mirando la canaleta de frente).
+ */
+function marcaDeFrente(lado, ancho, alto, puntosPantalla) {
+  const ys = puntosPantalla.map((p) => p.y);
+  const y = r1((Math.min(...ys) + Math.max(...ys)) / 2);
+  const izquierda = lado === 'izquierda';
+  const x = izquierda ? 6 : ancho - 6;
+  const cola = izquierda ? x + 34 : x - 34;
+  return [
+    `<g class="marca-frente" data-frente="${izquierda ? 'izquierda' : 'derecha'}">`,
+    `<text class="texto-frente" x="${x}" y="${y}" text-anchor="${izquierda ? 'start' : 'end'}">FRENTE</text>`,
+    `<line class="flecha-frente" x1="${cola}" y1="${y + 14}" x2="${x}" y2="${y + 14}"/>`,
+    `<polyline class="flecha-frente" fill="none" points="${izquierda ? `${x + 7},${y + 8} ${x},${y + 14} ${x + 7},${y + 20}` : `${x - 7},${y + 8} ${x},${y + 14} ${x - 7},${y + 20}`}"/>`,
+    '</g>',
+  ];
 }
 
 /** Vector unitario de una dirección en grados (en pantalla, con la Y invertida). */

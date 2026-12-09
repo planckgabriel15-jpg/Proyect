@@ -28,7 +28,7 @@ export function pasaPorLaser(renglon) {
 
 /**
  * ¿Le falta algún trabajo después del láser? (lo que el láser no hace: tapas o boquetas soldadas,
- * agujeros, uniones de un empalme). [SUPUESTO] el láser corta y pliega; ver PENDIENTES.md.
+ * agujeros, uniones de un empalme). CONFIRMADO (09/12/2026): el láser corta y también pliega.
  * @returns {string[]} los trabajos que faltan (vacío = sale terminado del láser)
  */
 export function trabajosDespuesDelLaser(renglon) {

@@ -16,6 +16,7 @@ import { svgPendienteLateral } from './pendienteSvg.js';
 import { svgPlantaCanaleta } from './plantaCanaletaSvg.js';
 import { svgCaras, svgTapasConDetalle } from './carasSvg.js';
 import { perfilFinal } from '../logica/pendiente.js';
+import { llevaFrente, frenteDe } from '../logica/frente.js';
 
 /**
  * @param {object} renglon
@@ -32,6 +33,7 @@ export function dibujosDeRenglon(renglon, tipoDibujo, datos, pendiente = null) {
     config, ancho: 560, alto: tipoDibujo === 'pendiente' ? 250 : 340,
     ladoPintura: renglon.terminacion === 'P' ? renglon.ladoPintura : null,
     sinLeyendaPintura: true,
+    frente: llevaFrente(renglon) ? frenteDe(renglon) : null,
   };
   let principal;
   if (tipoDibujo === 'pendiente') {
@@ -42,7 +44,7 @@ export function dibujosDeRenglon(renglon, tipoDibujo, datos, pendiente = null) {
   }
   const lateral = tipoDibujo === 'pendiente' && pendiente ? svgPendienteLateral(renglon, pendiente, { config, ancho: 640, alto: 210 }) : '';
   const laseres = usaPerfil ? renglon.perfil.tramos.map((t, n) => (t.corteLaser ? svgCorteLaser(t, n + 1, renglon.largoCm, config, 560, 190) : '')).join('') : '';
-  const planta = svgPlantaCanaleta(renglon, 640, 170 + 22 * (renglon.accesorios?.boquetas?.length || 0));
+  const planta = svgPlantaCanaleta(renglon, 640);
   // Si ya está la vista desde arriba (con el largo y el tamaño de cada boqueta), las caras no lo repiten.
   const caras = svgCaras(renglon, config, 640, { sinLargo: Boolean(planta), soloNombreDeBoquetas: Boolean(planta) });
   return { principal, extras: lateral + laseres + planta + caras + svgTapasConDetalle(renglon, config) };

@@ -23,7 +23,7 @@ import { crearRenglonDesdePlantilla, buscarPlantilla, filtrarPlantillas, agrupar
 import { copiarPerfil } from '../logica/perfil.js';
 import { parametrosVisibles } from '../logica/piezasEspeciales.js';
 import { crearBoqueta } from '../logica/accesoriosCanaleta.js';
-import { seccionAccesorios, seccionCortes, seccionEmpalme, agregarCorteA } from './panelesPieza.js';
+import { seccionAccesorios, seccionCortes, seccionEmpalme, agregarCorteA, filaDeFrente } from './panelesPieza.js';
 import { svgCaras, svgTapasConDetalle } from '../vistas2d/carasSvg.js';
 import { ajustarTramoDeChapa, tramosDeChapa } from '../logica/empalme.js';
 import { svgPlantaCanaleta } from '../vistas2d/plantaCanaletaSvg.js';
@@ -45,6 +45,7 @@ import { preferenciasVacias, materialPorDefecto, aplicarMaterial, recientesYFrec
 import { UNIDADES_DE_SERVICIO } from '../logica/chapas.js';
 import { describirAccesorios } from '../logica/accesoriosCanaleta.js';
 import { describirCortes } from '../logica/cortes.js';
+import { llevaFrente, frenteDe, otroLado } from '../logica/frente.js';
 
 const NOMBRES_PASOS = ['¿Qué pieza?', 'Medidas, material y cantidad'];
 
@@ -100,10 +101,17 @@ export function abrirAsistente(opciones) {
   const contenedor3d = h('div', { class: 'contenedor-3d' }, h('p', { class: 'texto-chico' }, 'Cargando 3D…'));
   const botonCotas = h('button', { type: 'button', class: 'boton chico', 'aria-pressed': 'true', onclick: () => alternarCotas() }, 'Cotas', etiquetaAtajo('Alt+C'));
   const botonEditor3d = h('button', { type: 'button', class: 'boton chico principal', onclick: () => abrirEdicion3d() }, 'Editar en 3D', etiquetaAtajo('Alt+G'));
+  // Plegado muy largo: vista cortada (las puntas y lo importante) o el largo completo.
+  const botonCortado = h('button', {
+    type: 'button', class: 'boton chico', 'aria-pressed': 'true', hidden: true, 'data-accion': 'vista-cortada',
+    title: 'Pieza muy larga: se corta el largo que no tiene nada y se ven las puntas, las tapas y las boquetas',
+    onclick: () => alternarCortado(),
+  }, 'Vista cortada', etiquetaAtajo('Alt+V'));
   const botones3d = h('div', { class: 'barra-botones vistas-3d' },
-    ...[['inicial', 'Vista inicial', 'Alt+0'], ['frente', 'Frente', 'Alt+7'], ['lateral', 'Lateral', 'Alt+8'], ['iso', 'Isométrica', 'Alt+9']].map(([vista, texto, teclas]) =>
+    ...[['inicial', 'Vista inicial', 'Alt+0'], ['frente', 'Perfil', 'Alt+7'], ['lateral', 'De frente (largo)', 'Alt+8'], ['iso', 'Isométrica', 'Alt+9']].map(([vista, texto, teclas]) =>
       h('button', { type: 'button', class: 'boton chico', onclick: () => visor?.vista(vista) }, texto, etiquetaAtajo(teclas))),
     botonCotas,
+    botonCortado,
     botonEditor3d);
 
   const raiz = h('div', { class: 'asistente', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Agregar pieza' },
@@ -125,8 +133,9 @@ export function abrirAsistente(opciones) {
     { teclas: 'Alt+Q', descripcion: 'Agregar boqueta a la canaleta', accion: () => agregarBoqueta() },
     { teclas: 'Alt+R', descripcion: 'Agregar un corte en la chapa', accion: () => agregarCorte() },
     { teclas: 'Alt+0', descripcion: 'Vista 3D inicial', accion: () => visor?.vista('inicial') },
-    { teclas: 'Alt+7', descripcion: 'Vista 3D de frente', accion: () => visor?.vista('frente') },
-    { teclas: 'Alt+8', descripcion: 'Vista 3D lateral', accion: () => visor?.vista('lateral') },
+    { teclas: 'Alt+7', descripcion: 'Vista 3D del perfil (de punta)', accion: () => visor?.vista('frente') },
+    { teclas: 'Alt+8', descripcion: 'Vista 3D de frente (se ve el largo; la punta izquierda a la izquierda)', accion: () => visor?.vista('lateral') },
+    { teclas: 'Alt+V', descripcion: 'Vista cortada o largo completo (plegados muy largos)', accion: () => alternarCortado() },
     { teclas: 'Alt+9', descripcion: 'Vista 3D isométrica', accion: () => visor?.vista('iso') },
     { teclas: 'Alt+C', descripcion: 'Mostrar u ocultar las cotas del 3D', accion: () => alternarCotas() },
     { teclas: 'Alt+G', descripcion: 'Editar en 3D (pantalla completa)', accion: () => abrirEdicion3d() },
@@ -349,6 +358,12 @@ export function abrirAsistente(opciones) {
         datos,
         alCambiar: (perfil) => { borrador.perfil = perfil; actualizar(); },
         alResaltar: (indice) => resaltar(indice),
+        // Espejar una canaleta = verla desde la otra punta: el frente pasa al otro lado del dibujo.
+        alEspejar: () => {
+          if (!llevaFrente(borrador)) return;
+          borrador.frente = otroLado(frenteDe(borrador));
+          for (const fila of contenido.querySelectorAll('.fila-frente')) fila.replaceWith(filaDeFrente(contextoPieza));
+        },
         alDibujarAMano: () => abrirDibujoAMano(panelMedidas),
         conPendiente: esPlegada && borrador.conPendiente,
         // Una pieza del catálogo: alcanza con medidas y ángulos. La pieza libre arranca con la tabla completa.
@@ -877,6 +892,7 @@ export function abrirAsistente(opciones) {
       const opcionesSvg = {
         config: datos.config, resaltado, interactivo: true,
         ladoPintura: borrador.terminacion === 'P' ? borrador.ladoPintura : null,
+        frente: llevaFrente(borrador) ? frenteDe(borrador) : null,
       };
       zonaSvg.classList.toggle('dos-perfiles', conPendiente);
       if (conPendiente) {
@@ -905,6 +921,8 @@ export function abrirAsistente(opciones) {
     try {
       visor.mostrar(borrador, datos, { reencuadrar });
       visor.resaltarTramo(resaltado);
+      botonCortado.hidden = !visor.hayVistaCortada();
+      botonCortado.setAttribute('aria-pressed', String(visor.largoCortado()));
     } catch (error) {
       console.warn('No se pudo dibujar el 3D:', error);
     }
@@ -918,6 +936,12 @@ export function abrirAsistente(opciones) {
   }
 
   // ---------- cotas y editor 3D ----------
+
+  function alternarCortado() {
+    if (!visor) return;
+    visor.cortarLargo(!visor.largoCortado());
+    botonCortado.setAttribute('aria-pressed', String(visor.largoCortado()));
+  }
 
   function alternarCotas() {
     if (!visor) return;

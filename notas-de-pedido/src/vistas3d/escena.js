@@ -19,6 +19,9 @@ import { construirModelo } from './modelo.js';
 import { construirCotas } from './cotas3d.js';
 import { COLOR_RESALTADO } from './materiales3d.js';
 import { encuadrar, encuadrarOrtografica, DIRECCIONES_VISTA } from './encuadre.js';
+import { planearVistaCortada, ladoDelPerfil } from '../logica/vistaCortada.js';
+import { renglonParaEl3d } from '../logica/frente.js';
+import { aplicarVistaCortada, correrPunto, marcasDeCortes } from './vistaCortada3d.js';
 
 /**
  * @param {HTMLElement} contenedor
@@ -74,6 +77,9 @@ export function crearVisor3d(contenedor, opciones = {}) {
   let modoEdicion = false;
   let edicionAbierta = null;  // la etiqueta que se está editando
   let redibujarAlCerrar = false;
+  // Vista cortada (plegados muy largos): se ven las puntas y lo importante, ver logica/vistaCortada.js.
+  let cortarLargo = true;
+  let plan = null;
 
   // ---- tamaño: se ajusta solo cuando cambia el contenedor ----
   function ajustarTamano() {
@@ -158,6 +164,7 @@ export function crearVisor3d(contenedor, opciones = {}) {
    */
   function vistaInicial() {
     if (ultimo?.renglon.tipoPieza !== 'plegada') return 'iso';
+    if (plan) return 'iso'; // cortada: se ven las dos puntas y lo del medio
     const caja = new THREE.Box3().setFromObject(modelo.children.find((o) => o.userData.esPiezaPrincipal) || modelo);
     const tamano = caja.getSize(new THREE.Vector3());
     return tamano.z > 3 * Math.max(tamano.x, tamano.y) ? 'punta' : 'iso';
@@ -248,7 +255,40 @@ export function crearVisor3d(contenedor, opciones = {}) {
 
   function armarCotas() {
     quitarCotas();
-    if (!cotasVisibles || !modelo || !ultimo) return;
+    if (!modelo || !ultimo) return;
+    if (cotasVisibles) armarCotasDeVerdad();
+    agregarCarteles();
+    aplicarResaltado();
+  }
+
+  /**
+   * Carteles del modelo ("FRENTE", "izq.", "der.", "≈ 1,48 m" del corte): en el modelo son dibujos
+   * (para las fotos), pero en el visor se muestran como etiquetas que se leen siempre del mismo tamaño,
+   * aunque la pieza sea muy larga. Se ven con o sin cotas.
+   */
+  function agregarCarteles() {
+    const carteles = [];
+    modelo.traverse((o) => {
+      if (!o.isSprite || !(o.userData.cartel || o.userData.esCartelDeCorte)) return;
+      o.visible = false;
+      carteles.push({
+        ancla: o, posicion: new THREE.Vector3(), texto: o.userData.texto || '', editar: null, prioridad: 6,
+        clase: o.userData.esCartelDeCorte ? 'cartel-3d cartel-corte' : `cartel-3d${o.userData.cartel === 'frente' ? ' cartel-frente' : ''}`,
+        titulo: o.userData.esCartelDeCorte ? 'Vista cortada: este largo no se dibuja (la chapa sigue igual)' : 'Izquierda y derecha: mirando la canaleta de frente',
+      });
+    });
+    // Van primero: si se pisan con una cota, se ve el cartel.
+    etiquetas.unshift(...carteles.map((datos) => {
+      const elemento = document.createElement('span');
+      elemento.className = `etiqueta-cota ${datos.clase}`;
+      elemento.textContent = datos.texto;
+      elemento.title = datos.titulo;
+      capa.append(elemento);
+      return { datos, elemento, ancho: 0, alto: 0 };
+    }));
+  }
+
+  function armarCotasDeVerdad() {
     try {
       cotas = construirCotas(ultimo.renglon, ultimo.datos, modelo);
     } catch (error) {
@@ -257,6 +297,11 @@ export function crearVisor3d(contenedor, opciones = {}) {
     }
     escena.add(cotas.grupo);
     cotas.grupo.updateMatrixWorld(true);
+    if (plan) {
+      aplicarVistaCortada(cotas.grupo, plan);
+      for (const e of cotas.etiquetas) e.posicion = correrPunto(e.posicion, e.ancla, plan);
+      cotas.largoCm = plan.largoMostradoCm;
+    }
     // Primero las más importantes: son las que se ven si dos se pisan.
     etiquetas = [...cotas.etiquetas].sort((a, b) => b.prioridad - a.prioridad).map((datos) => {
       const elemento = document.createElement('button');
@@ -279,7 +324,6 @@ export function crearVisor3d(contenedor, opciones = {}) {
       ficha.append(elemento);
     }
     ficha.hidden = cotas.ficha.length === 0;
-    aplicarResaltado();
   }
 
   /** Pone cada etiqueta sobre su punto 3D y esconde las que se pisan. */
@@ -395,6 +439,16 @@ export function crearVisor3d(contenedor, opciones = {}) {
       modelo = construirModelo(renglon, datos, { regla: !cotasVisibles });
       escena.add(modelo);
       modelo.updateMatrixWorld(true);
+      const estabaCortada = Boolean(plan);
+      plan = cortarLargo ? planearVistaCortada(renglonParaEl3d(renglon), datos.config) : null;
+      // Si pasa de entera a cortada (o al revés) cambia mucho lo que se ve: se vuelve a encuadrar.
+      if (estabaCortada !== Boolean(plan)) reencuadrar = true;
+      if (plan) {
+        aplicarVistaCortada(modelo, plan);
+        const pieza = modelo.children.find((o) => o.userData.esPiezaPrincipal);
+        modelo.add(marcasDeCortes(plan, pieza?.userData.geometria2d, pieza?.userData.geometria2dFinal, ladoDelPerfil(renglonParaEl3d(renglon), datos.config)));
+        modelo.updateMatrixWorld(true);
+      }
       // Si el vendedor está escribiendo en una cota, las etiquetas se rehacen cuando termina.
       if (edicionAbierta) redibujarAlCerrar = true;
       else armarCotas();
@@ -422,6 +476,15 @@ export function crearVisor3d(contenedor, opciones = {}) {
       if (ultimo) this.mostrar(ultimo.renglon, ultimo.datos);
     },
     cotasVisibles: () => cotasVisibles,
+    /** Vista cortada de los plegados muy largos (prendida por defecto). */
+    cortarLargo(activo) {
+      cortarLargo = activo;
+      if (ultimo) this.mostrar(ultimo.renglon, ultimo.datos, { reencuadrar: true });
+    },
+    largoCortado: () => cortarLargo,
+    /** ¿La pieza que se ve ahora está cortada? (para mostrar el botón) */
+    hayVistaCortada: () => Boolean(ultimo && planearVistaCortada(renglonParaEl3d(ultimo.renglon), ultimo.datos.config)),
+    estaCortada: () => Boolean(plan),
     /** En el editor 3D se ven también los "+" para agregar tramos y las tapas que no están puestas. */
     modoEdicion(activado) {
       modoEdicion = activado;

@@ -8,6 +8,9 @@
 import * as THREE from 'three';
 import { construirModelo } from './modelo.js';
 import { encuadrar, DIRECCIONES_VISTA } from './encuadre.js';
+import { planearVistaCortada, ladoDelPerfil } from '../logica/vistaCortada.js';
+import { renglonParaEl3d } from '../logica/frente.js';
+import { aplicarVistaCortada, marcasDeCortes } from './vistaCortada3d.js';
 
 let renderer = null;
 let escena = null;
@@ -35,6 +38,24 @@ export function capturarRenglon(renglon, datos, ancho = 320, alto = 220) {
 
   const modelo = construirModelo(renglon, datos);
   escena.add(modelo);
+  // Plegado muy largo: vista cortada (se ven las puntas, las tapas y las boquetas).
+  const paraVer = renglonParaEl3d(renglon);
+  const plan = planearVistaCortada(paraVer, datos.config);
+  if (plan) {
+    aplicarVistaCortada(modelo, plan);
+    const pieza = modelo.children.find((o) => o.userData.esPiezaPrincipal);
+    modelo.add(marcasDeCortes(plan, pieza?.userData.geometria2d, pieza?.userData.geometria2dFinal, ladoDelPerfil(paraVer, datos.config)));
+  }
+  // En la foto (chica) los carteles (FRENTE, izq., der., corte) se agrandan según el tamaño de la pieza.
+  const tamano = new THREE.Box3().setFromObject(modelo).getSize(new THREE.Vector3());
+  const altoCartel = Math.max(tamano.x, tamano.y, tamano.z) * 0.06;
+  const conFrente = modelo.children.some((o) => o.userData.esCartelFrente);
+  modelo.traverse((o) => {
+    if (!o.isSprite) return;
+    // Lo que se sacó en cada corte ya lo marca la línea de corte; con el frente, el largo va en la descripción.
+    if (o.userData.esCartelDeCorte || (conFrente && o.parent?.userData.esRegla)) o.visible = false;
+    else if (o.userData.cartel && o.scale.y < altoCartel) o.scale.set(altoCartel * 4, altoCartel, 1);
+  });
 
   encuadrar(camara, modelo, DIRECCIONES_VISTA.iso, 1.05);
 

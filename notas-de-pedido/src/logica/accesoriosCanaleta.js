@@ -306,6 +306,8 @@ export function describirAccesorios(accesorios) {
 export function detalleDeAccesorios(accesorios, renglon = null, config = null) {
   if (!accesorios) return [];
   const lineas = [];
+  const hayTapas = tipoDeTapa(accesorios, 'izquierda') !== 'ninguna' || tipoDeTapa(accesorios, 'derecha') !== 'ninguna';
+  if (hayTapas || (accesorios.boquetas || []).length) lineas.push('Izquierda y derecha: mirando la canaleta de frente (ver FRENTE en el dibujo)');
   for (const lado of ['izquierda', 'derecha']) {
     const tipo = tipoDeTapa(accesorios, lado);
     if (tipo === 'ninguna') continue;

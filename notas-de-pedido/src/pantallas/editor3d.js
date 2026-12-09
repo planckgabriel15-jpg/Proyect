@@ -82,13 +82,21 @@ export function abrirEditor3d(opciones) {
   const resumen = h('div', { class: 'editor-3d-resumen', 'aria-live': 'polite' });
   const botonCotas = h('button', { type: 'button', class: 'boton chico', 'aria-pressed': String(visor.cotasVisibles()), onclick: () => alternarCotas() }, 'Cotas', etiquetaAtajo('Alt+C'));
 
+  // Plegado muy largo: vista cortada (las puntas y lo importante) o el largo completo.
+  const botonCortado = h('button', {
+    type: 'button', class: 'boton chico', 'data-accion': 'vista-cortada', 'aria-pressed': String(visor.largoCortado()),
+    hidden: !visor.hayVistaCortada(),
+    title: 'Pieza muy larga: se corta el largo que no tiene nada y se ven las puntas, las tapas y las boquetas',
+    onclick: () => { visor.cortarLargo(!visor.largoCortado()); botonCortado.setAttribute('aria-pressed', String(visor.largoCortado())); },
+  }, 'Vista cortada');
   const herramienta = (texto, accion, teclas, clase = 'boton chico') => h('button', { type: 'button', class: clase, onclick: accion }, texto, teclas ? etiquetaAtajo(teclas) : null);
   const grupoVistas = h('div', { class: 'grupo-herramientas', role: 'group', 'aria-label': 'Vistas' },
     herramienta('Inicial', () => visor.vista('inicial'), 'Alt+0'),
-    herramienta('Frente', () => visor.vista('frente'), 'Alt+7'),
-    herramienta('Lateral', () => visor.vista('lateral'), 'Alt+8'),
+    herramienta('Perfil', () => visor.vista('frente'), 'Alt+7'),
+    herramienta('De frente (largo)', () => visor.vista('lateral'), 'Alt+8'),
     herramienta('Isométrica', () => visor.vista('iso'), 'Alt+9'),
-    botonCotas);
+    botonCotas,
+    botonCortado);
   const botonPendiente = h('button', {
     type: 'button', class: 'boton chico', 'aria-pressed': String(Boolean(borrador().conPendiente)),
     title: 'La pieza cambia de perfil de una punta a la otra', onclick: () => acciones.alternarPendiente(),
@@ -393,6 +401,7 @@ export function abrirEditor3d(opciones) {
     refrescar({ forzar = false } = {}) {
       dibujarResumen();
       grupoCanaleta.hidden = !borrador().accesorios;
+      botonCortado.hidden = !visor.hayVistaCortada();
       botonPendiente.setAttribute('aria-pressed', String(Boolean(borrador().conPendiente)));
       if (forzar || !contenidoPropiedades.contains(document.activeElement)) dibujarPanel();
     },

@@ -25,6 +25,7 @@ import {
 import { FORMAS_CORTE, LADOS_PARED, crearCorte } from '../logica/cortes.js';
 import { tramosDeChapa, ajustarTramoDeChapa, necesitaEmpalme, cantidadMinimaDeTramos } from '../logica/empalme.js';
 import { svgTapa } from '../vistas2d/carasSvg.js';
+import { frenteDe, otroLado, TEXTO_IZQUIERDA_DERECHA } from '../logica/frente.js';
 
 const texto = (v) => (v === null || v === undefined ? '' : String(v).replace('.', ','));
 const numeroOTexto = (valor) => {
@@ -168,16 +169,32 @@ export function camposDeTapa(ctx, lado) {
   return zona;
 }
 
+/**
+ * Frente de la canaleta: de qué lado del dibujo está. Con eso se sabe cuál es la tapa izquierda
+ * y cuál la derecha (mirando la canaleta de frente). El dibujo 2D y el 3D lo marcan.
+ */
+export function filaDeFrente(ctx) {
+  const renglon = ctx.renglon();
+  const lado = frenteDe(renglon);
+  return h('div', { class: 'fila-frente', 'data-frente': lado },
+    h('span', {}, h('strong', {}, 'Frente: '), `a la ${lado} del dibujo del perfil. ${TEXTO_IZQUIERDA_DERECHA}.`),
+    h('button', {
+      type: 'button', class: 'boton chico', 'data-accion': 'cambiar-frente',
+      title: 'El frente es el lado de la canaleta que se ve (el de afuera). Cambiarlo cambia cuál punta es la izquierda.',
+      onclick: () => { renglon.frente = otroLado(lado); ctx.alCambiar(true); },
+    }, '⇄ El frente es el otro lado'));
+}
+
 /** Panel completo de tapas y boquetas de la canaleta. */
 export function seccionAccesorios(ctx, { agregarBoqueta }) {
   const renglon = ctx.renglon();
   const zona = h('section', { class: 'panel-accesorios', 'data-seccion': 'accesorios' }, h('h3', {}, 'Tapas y boquetas de la canaleta'));
-  zona.append(camposDeTapa(ctx, 'izquierda'), camposDeTapa(ctx, 'derecha'));
+  zona.append(filaDeFrente(ctx), camposDeTapa(ctx, 'izquierda'), camposDeTapa(ctx, 'derecha'));
   renglon.accesorios.boquetas.forEach((_, i) => {
     zona.append(h('div', { class: 'fila-campos fila-boqueta' }, h('strong', { class: 'numero-boqueta' }, `Boqueta ${i + 1}`), camposDeBoqueta(ctx, i)));
   });
   zona.append(h('button', { type: 'button', class: 'boton', onclick: () => agregarBoqueta() }, 'Agregar boqueta', etiquetaAtajo('Alt+Q')),
-    h('p', { class: 'texto-chico' }, 'Boqueta, tronera o colector, en el fondo o en una tapa. Donde va la boqueta la chapa queda cortada. La posición se mide desde la punta izquierda hasta el centro.'));
+    h('p', { class: 'texto-chico' }, 'Boqueta, tronera o colector, en el fondo o en una tapa. Donde va la boqueta la chapa queda cortada. La posición se mide desde la punta izquierda (mirando de frente) hasta el centro.'));
   enterPasaAlSiguiente(zona);
   return zona;
 }

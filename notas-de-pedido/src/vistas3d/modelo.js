@@ -15,6 +15,7 @@ import { buscarFondo as buscarFondoEnSegmentos, calcularGeometria, ladoExteriorD
 import { huecosEnCaras, huellaDeCorte, centroDelCorte } from '../logica/cortes.js';
 import { normalizarBoqueta, huellaDeBoqueta, tipoDeTapa, medidasDeTapa, ubicarTapa, centroDeBoquetaEnTapa } from '../logica/accesoriosCanaleta.js';
 import { tramosDeChapa, posicionesDeUniones } from '../logica/empalme.js';
+import { llevaFrente, renglonParaEl3d } from '../logica/frente.js';
 
 /**
  * @param {object} renglon
@@ -22,8 +23,10 @@ import { tramosDeChapa, posicionesDeUniones } from '../logica/empalme.js';
  * @param {{regla?: boolean}} opciones  regla: false cuando el visor ya muestra las cotas (traen el largo)
  * @returns {THREE.Group}
  */
-export function construirModelo(renglon, datos, opciones = {}) {
+export function construirModelo(renglonOriginal, datos, opciones = {}) {
   const { config, materiales } = datos;
+  // Canaleta con el frente a la derecha del dibujo: se arma espejada (misma pieza, vista desde la otra punta).
+  const renglon = renglonParaEl3d(renglonOriginal);
   const grupo = new THREE.Group();
   const mats = materialesDelRenglon(renglon, materiales);
   const largoCm = leerNumero(renglon.largoCm) > 0 ? leerNumero(renglon.largoCm) : 100;
@@ -56,6 +59,9 @@ export function construirModelo(renglon, datos, opciones = {}) {
     const tramos = tramosDeChapa(renglon, config);
     if (tramos.length > 1) grupo.add(dibujarUniones(pieza, tramos, largoCm, config));
   }
+
+  // Frente de la canaleta e izquierda / derecha (para saber de qué punta va cada tapa).
+  if (llevaFrente(renglon) && renglon.perfil?.tramos?.length) grupo.add(cartelesDelFrente(pieza, largoCm));
 
   // Regla del largo.
   if (renglon.usaLargo !== false && opciones.regla !== false) {
@@ -158,6 +164,34 @@ function dibujarUniones(pieza, tramos, largoCm, config) {
     }
   }
   grupo.userData.esEmpalme = true;
+  return grupo;
+}
+
+/**
+ * Carteles "FRENTE" (del lado del frente, que en el 3D es siempre -X) e "izq." / "der." en las puntas.
+ * La izquierda es la de la mano izquierda mirando la canaleta de frente.
+ */
+function cartelesDelFrente(pieza, largoCm) {
+  const grupo = new THREE.Group();
+  grupo.userData.esCartelFrente = true;
+  const caja = new THREE.Box3().setFromObject(pieza);
+  const tamano = caja.getSize(new THREE.Vector3());
+  const lado = Math.max(tamano.x, tamano.y, 5);
+  const alto = Math.max(lado * 0.3, 2.5);
+  const frente = crearEtiqueta('FRENTE', alto);
+  // Sobre la cara del frente, a la mitad del largo.
+  frente.position.set(caja.min.x, caja.min.y + tamano.y * 0.5, largoCm / 2);
+  frente.userData.cartel = 'frente';
+  frente.userData.texto = 'FRENTE';
+  grupo.add(frente);
+  // Un poco afuera de cada punta (en la punta misma va el cartel de la tapa).
+  for (const [texto, z] of [['izq.', -lado * 0.6], ['der.', largoCm + lado * 0.6]]) {
+    const cartel = crearEtiqueta(texto === 'izq.' ? 'punta izq.' : 'punta der.', alto * 0.8);
+    cartel.position.set(caja.min.x - lado * 0.5, caja.max.y + lado * 0.35, z);
+    cartel.userData.cartel = texto;
+    cartel.userData.texto = texto === 'izq.' ? 'punta izq.' : 'punta der.';
+    grupo.add(cartel);
+  }
   return grupo;
 }
 

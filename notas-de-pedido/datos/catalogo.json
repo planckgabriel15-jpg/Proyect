@@ -429,7 +429,9 @@
       ],
       "fabricaEn": "taller_abasto",
       "abastecimiento": "a_pedido",
-      "notaOrigen": "[A CONFIRMAR] Son programas de la plegadora: se supone el taller de Abasto."
+      "notaOrigen": "[A CONFIRMAR] Son programas de la plegadora: se supone el taller de Abasto.",
+      "frente": "izquierda",
+      "_frente": "[A CONFIRMAR] frente: se dejó a la izquierda del dibujo (como mostraba el 3D hasta ahora); no se pudo confirmar de qué lado queda la moldura."
     },
     {
       "id": "std_esquinero_americana",
@@ -726,7 +728,9 @@
         "abasto"
       ],
       "fabricaEn": "taller_abasto",
-      "abastecimiento": "a_pedido"
+      "abastecimiento": "a_pedido",
+      "frente": "derecha",
+      "_frente": "[SUPUESTO] frente: el lado bajo (7 cm), a la derecha del dibujo; el lado alto (20 cm) va contra la pared o el techo."
     },
     {
       "id": "canaleta_americana",
@@ -798,7 +802,9 @@
         "abasto"
       ],
       "fabricaEn": "taller_abasto",
-      "abastecimiento": "a_pedido"
+      "abastecimiento": "a_pedido",
+      "frente": "izquierda",
+      "_frente": "[SUPUESTO] frente: el lado inclinado, a la izquierda del dibujo; el lado alto con la pestaña de 5 cm va bajo la chapa del techo."
     },
     {
       "id": "babeta_l_15",

@@ -125,7 +125,7 @@ test('boqueta en la tapa: necesita la tapa y tiene que entrar en ella', () => {
   assert.ok(validarAccesorios(canaleta.accesorios, 244, config, canaleta).some((p) => /no entra en la tapa derecha/.test(p.mensaje)));
   // En la tapa no corta el fondo.
   assert.deepEqual(huecosEnCaras(canaleta, config), []);
-  assert.match(detalleDeAccesorios({ ...canaleta.accesorios, boquetas: [{ ...canaleta.accesorios.boquetas[0], alturaCm: 6, desplazamientoCm: -4 }] }, canaleta, config)[1],
+  assert.match(detalleDeAccesorios({ ...canaleta.accesorios, boquetas: [{ ...canaleta.accesorios.boquetas[0], alturaCm: 6, desplazamientoCm: -4 }] }, canaleta, config)[2],
     /en la tapa derecha: centro a 6 cm del fondo, corrida -4 cm del medio$/);
 });
 
@@ -160,7 +160,7 @@ test('tapa a medida: factura con el código de su propio perfil y se describe', 
   const r = calcularRenglon(canaleta, datos);
   assert.deepEqual(r.codigosAdicionales.map((c) => [c.codigo, c.cantidad]), [['TS60Z', 1], ['TS52Z', 1]]);
   assert.match(r.descripcion, /c\/ tapa izq\. soldada y tapa der\. soldada a medida$/);
-  assert.equal(detalleDeAccesorios(canaleta.accesorios, canaleta, config)[1], 'Tapa derecha: soldada, a medida (1 + 12 + 32 + 7 = 52 cm), pestaña 2 cm');
+  assert.equal(detalleDeAccesorios(canaleta.accesorios, canaleta, config)[2], 'Tapa derecha: soldada, a medida (1 + 12 + 32 + 7 = 52 cm), pestaña 2 cm');
   assert.equal(describirAccesorios({ tapaIzquierda: 'soldada', tapaDerecha: 'soldada', boquetas: [] }), 'c/ 2 tapas soldadas');
 });
 
