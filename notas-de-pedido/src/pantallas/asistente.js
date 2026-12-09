@@ -45,7 +45,7 @@ import { preferenciasVacias, materialPorDefecto, aplicarMaterial, recientesYFrec
 import { UNIDADES_DE_SERVICIO } from '../logica/chapas.js';
 import { describirAccesorios } from '../logica/accesoriosCanaleta.js';
 import { describirCortes } from '../logica/cortes.js';
-import { frenteElegido, otroLado } from '../logica/frente.js';
+import { frenteElegido, otroLado, validarFrente } from '../logica/frente.js';
 
 const NOMBRES_PASOS = ['¿Qué pieza?', 'Medidas, material y cantidad'];
 
@@ -182,6 +182,13 @@ export function abrirAsistente(opciones) {
     if (paso === 1) return; // en el paso 1 se avanza tocando una tarjeta
     // Ficha: se agrega a la nota. Si falta algo se agrega igual (queda marcado en la nota y no deja emitir):
     // lo que falta ya está señalado al lado de cada campo, sin cartel que frene.
+    // Excepción (área comercial, 09/12/2026): una canaleta con tapas o boquetas NO se agrega sin elegir el
+    // frente, porque el operario se ubica con él para saber cuál es la izquierda y cuál la derecha.
+    if (validarFrente(borrador).length) {
+      mostrarAviso('Antes de agregar la pieza elegí de qué lado del dibujo está el FRENTE de la canaleta (lleva tapas o boquetas).', 'error', 6);
+      irAlCampo('frente');
+      return;
+    }
     resultado = calcularRenglon(borrador, datos);
     const guardado = JSON.parse(JSON.stringify(borrador));
     terminar();
