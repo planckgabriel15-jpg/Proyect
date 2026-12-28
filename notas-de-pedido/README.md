@@ -17,7 +17,7 @@ El vendedor:
 4. obtiene solo el **desarrollo**, la **banda** y el **código** (de la tabla de facturación o, si el producto no está, un código genérico como CL1010N);
 5. elige material, calibre, color y cantidad de piezas (la nota muestra además la **cantidad de chapas** = piezas × largo ÷ 2,44 y el **tiempo estándar** de fabricación);
 6. emite e imprime (o guarda en PDF) una nota prolija para producción, **con cada dato una sola vez** (el 3D es opcional por nota y por renglón); si falta algo, se marca al lado del campo;
-7. para trabajos especiales (tapa cielo, gabinete, replegado…) escribe el desarrollo y **dibuja un croquis a mano** con sus medidas, que se imprime en la nota; lo estándar va sin dibujo, como en el talonario;
+7. para trabajos especiales (tapa cielo, gabinete, replegado…) toca **Dibujar un trabajo especial**: un tablero con formas para empezar (caja, bandeja, tapa, caño, embudo, codo…), líneas, medidas y textos, que se imprime en la nota; los plegados se dibujan y corrigen **arrastrando los puntos del perfil** (**Dibujar un plegado**); lo estándar va sin dibujo, como en el talonario;
 8. puede **repetir** una nota anterior (mismo cliente y mismas piezas) y ve en Inicio el **estado de producción** de sus notas.
 
 Además de piezas plegadas y especiales, una nota puede llevar **artículos de reventa**, **piezas metalmecánicas a
@@ -51,7 +51,7 @@ Y en **Producción** (sección 8), el jefe de producción de cada planta (taller
 | Tabla de tramos | Ctrl+Z / Ctrl+Y | Deshacer / rehacer |
 | Tabla de tramos | Alt+1 / Alt+2 | Aleta al inicio / aleta al final |
 | Tabla de tramos | Alt+3 / Alt+4 | Dobladillo al inicio / dobladillo al final |
-| Tabla de tramos | Alt+J / Alt+M | Espejar / dibujar a mano |
+| Tabla de tramos | Alt+J / Alt+M | Espejar / dibujar el perfil de cero |
 | Canaleta | Alt+Q | Agregar boqueta |
 | Plegados | Alt+R | Agregar un corte en la chapa |
 | Vista 3D | Alt+0 / Alt+7 / Alt+8 / Alt+9 | Vista inicial / frente / lateral / isométrica |
@@ -137,6 +137,8 @@ src/pantallas/
   inicio.js                    ingreso (comercial, jefe de producción u operario) e inicio (lista de notas de la sucursal)
   nota.js                      nota de pedido: encabezado, renglones, autoguardado, emisión
   asistente.js                 "Agregar pieza" en 3 pasos (galería → medidas y dibujo → material)
+  pizarraPerfil.js             el plegado editado sobre el dibujo 2D (reglas en logica/pizarra.js)
+  croquis.js                   tablero para dibujar trabajos especiales (reglas en logica/tablero.js)
   editorTramos.js              tabla de tramos (Enter, deshacer/rehacer, atajos, corte láser, columnas de la punta final)
   editor3d.js                  editor 3D a pantalla completa: herramientas, propiedades de la parte elegida, resumen
   panelesPieza.js              paneles de tapas (también a medida), boquetas, cortes y empalme (paso 2 y editor 3D)
@@ -156,7 +158,7 @@ src/vistas2d/
   plantaCanaletaSvg.js         vista desde arriba de la canaleta con tapas y boquetas acotadas
   pendienteSvg.js              vista de costado de un plegado con pendiente (alturas exageradas)
   carasSvg.js                  cara con sus cortes acotados y tapa a medida dentro del perfil de la canaleta
-  dibujoAMano.js               cuadrícula con imán para dibujar el perfil
+  croquisSvg.js                dibujo de los trabajos especiales (tarjeta, ficha, hoja impresa)
 src/vistas3d/
   cargar3d.js                  carga el 3D solo si hay internet (si no, el programa sigue igual)
   escena.js                    visor 3D (girar, zoom, vistas, resaltar, cotas que se editan en el lugar, foto)

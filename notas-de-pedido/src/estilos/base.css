@@ -140,6 +140,7 @@ textarea { width: 100%; }
   display: grid; grid-template-columns: auto 160px 1fr auto; gap: .75rem; align-items: center;
   border: 2px solid var(--borde-suave); border-radius: var(--radio); padding: .5rem; background: var(--fondo);
 }
+.sin-miniatura { grid-template-columns: auto 1fr auto; }
 .tarjeta-renglon.con-error { border-color: var(--peligro); }
 .numero-renglon { font-size: 1.4rem; font-weight: 800; width: 2rem; text-align: center; }
 .miniatura-renglon { width: 160px; height: 110px; display: flex; align-items: center; justify-content: center; background: var(--fondo-suave); border-radius: 6px; overflow: hidden; }
@@ -259,14 +260,6 @@ textarea { width: 100%; }
 .laser-pliegue { stroke: #000; stroke-width: 2; stroke-dasharray: 8 4; }
 .laser-titulo { font-size: 13px; font-weight: 700; fill: #000; }
 .laser-nota { font-size: 12px; fill: #333; }
-
-/* dibujo a mano */
-.dibujo-a-mano { width: 100%; height: auto; background: #fff; border: 2px solid var(--borde); border-radius: 6px; touch-action: none; cursor: crosshair; }
-.dibujo-a-mano .grilla { stroke: #e3e7eb; stroke-width: 1; }
-.dibujo-a-mano .grilla-fuerte { stroke: #b9c1c9; stroke-width: 1; }
-.dibujo-a-mano .perfil-linea { stroke: #000; stroke-width: 3; }
-.dibujo-a-mano .punto-dibujo { fill: var(--principal); }
-.dibujo-a-mano .linea-previa { stroke: var(--resaltado); stroke-width: 2; stroke-dasharray: 6 4; }
 
 /* configuración */
 .pestanas { display: flex; flex-wrap: wrap; gap: .25rem; margin: .5rem 0 1rem; border-bottom: 2px solid var(--borde-suave); }
@@ -615,20 +608,150 @@ details.plegable h3 { display: none; } /* el título ya está en el resumen */
 .fila-cara-pintada { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; }
 .texto-cara-pintada { font-weight: 600; }
 
-/* ---------- Croquis a mano (trabajos especiales) ---------- */
-.croquis-ventana { position: fixed; inset: 0; z-index: 2000; background: rgba(20, 24, 28, .55); display: flex; align-items: center; justify-content: center; padding: .5rem; }
-.croquis-contenido { background: var(--fondo, #fff); border-radius: var(--radio, 8px); padding: .75rem; width: min(980px, 100%); max-height: 100%; overflow: auto; display: flex; flex-direction: column; gap: .5rem; }
-.croquis-encabezado { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
+/* ---------- Pizarra del plegado: el dibujo 2D se edita con el mouse o el dedo ---------- */
+.paso2-grilla.dibujo-primero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "dos medidas" "tres medidas"; }
+.pizarra svg { user-select: none; -webkit-user-select: none; }
+.paso2-grilla .zona-svg.pizarra svg { max-height: 44vh; }
+.pizarra { touch-action: none; } /* el dedo dibuja; la pantalla se desliza desde afuera del dibujo */
+.boton, .croquis-herramienta, .croquis-forma { touch-action: manipulation; }
+.pizarra.trazando svg { cursor: crosshair; border-color: var(--principal); outline: 2px solid var(--principal); }
+.grilla { stroke: #e6eaee; stroke-width: 1; }
+.grilla-fuerte { stroke: #cdd4db; stroke-width: 1; }
+.pizarra .perfil-tramo { stroke-width: 4; }
+.pizarra .perfil-tramo.resaltado { stroke-width: 6; }
+.pizarra .perfil-toque:hover { stroke: rgba(255, 140, 0, .22); }
+.pizarra .perfil-cota { font-size: 17px; cursor: text; }
+.pizarra .perfil-angulo { font-size: 15px; cursor: text; }
+.pizarra .perfil-cota:hover, .pizarra .perfil-angulo:hover { fill: var(--principal); text-decoration: underline; }
+.manija { fill: #fff; stroke: var(--principal); stroke-width: 2.5; cursor: grab; touch-action: none; }
+.manija:hover { fill: var(--principal); }
+.manija.agarrada { fill: var(--resaltado); stroke: #8a4b00; cursor: grabbing; }
+.manija-mas { cursor: copy; touch-action: none; }
+.manija-mas circle { fill: var(--principal); }
+.manija-mas path { stroke: #fff; stroke-width: 2.5; stroke-linecap: round; }
+.manija-mas:hover circle { fill: var(--resaltado); }
+.linea-previa { stroke: var(--resaltado); stroke-width: 4; stroke-dasharray: 8 6; stroke-linecap: round; }
+.texto-previo { font-size: 17px; font-weight: 700; paint-order: stroke; stroke: #fff; stroke-width: 5px; }
+.pizarra-invitacion { font-size: 24px; font-weight: 700; fill: #111; paint-order: stroke; stroke: #fff; stroke-width: 6px; pointer-events: none; }
+.pizarra-invitacion.chica { font-size: 15px; font-weight: 500; fill: #333; }
+.pizarra-barra { margin: 0 0 .5rem; align-items: center; justify-content: flex-start; }
+.pizarra-barra .boton.principal, .croquis-elegido .boton.principal { margin: 0; }
+.pizarra-iman { margin-left: auto; font-size: .9rem; }
+.pizarra-iman select { min-height: 36px; padding: .2rem .4rem; }
+.pizarra-tramo { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem .7rem; padding: .55rem 0 .2rem; min-height: 3.4rem; }
+.pizarra-tramo p { margin: 0; }
+.pizarra-titulo { min-width: 6.6rem; }
+.pizarra-tramo input { width: 5rem; min-height: 42px; }
+.pizarra-tramo select { min-height: 42px; }
+.pizarra-angulos { display: inline-flex; gap: .25rem; }
+.boton.elegido { background: var(--principal); color: var(--principal-texto); border-color: var(--principal); }
+
+/* ---------- Entradas para dibujar (arriba de la galería) ---------- */
+.entradas-dibujo { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: .75rem; margin: .75rem 0 .25rem; }
+.entrada-dibujo { display: flex; align-items: center; gap: 1rem; padding: .8rem 1rem; text-align: left; font: inherit; color: var(--principal-texto); background: var(--principal); border: 0; border-radius: var(--radio); cursor: pointer; }
+.entrada-dibujo:hover { background: var(--principal-oscuro); }
+.entrada-dibujo:focus-visible { outline: 3px solid var(--resaltado); outline-offset: 2px; }
+.entrada-dibujo strong { display: block; font-size: 1.2rem; }
+.entrada-texto { font-size: .95rem; }
+.entrada-figura { flex: none; width: 104px; background: #fff; border-radius: 6px; line-height: 0; }
+.entrada-figura .trazo { fill: none; stroke: #111; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.entrada-figura .fino { stroke-width: 3; }
+.entrada-figura .cota { fill: none; stroke: var(--resaltado); stroke-width: 2; }
+.entrada-figura circle { fill: #fff; stroke: var(--resaltado); stroke-width: 3; }
+
+/* ---------- Tablero de dibujo (trabajos especiales) ---------- */
+.paso2-grilla.con-tablero { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-areas: "tablero medidas"; align-items: start; }
+.panel-tablero { grid-area: tablero; }
+.croquis-tapa { display: block; width: 100%; padding: 0; font: inherit; color: inherit; background: #fff; border: 2px dashed var(--principal); border-radius: 6px; cursor: pointer; overflow: hidden; }
+.croquis-tapa.dibujado { border: 1px solid var(--borde-suave); }
+.croquis-tapa:hover { border-color: var(--resaltado); }
+.croquis-tapa:focus-visible { outline: 3px solid var(--resaltado); }
+.croquis-vacio { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem; min-height: 180px; padding: 1rem;
+  background: linear-gradient(#e6eaee 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, #e6eaee 1px, transparent 1px) 0 0 / 24px 24px; }
+.panel-tablero .croquis-vacio { min-height: 340px; }
+.croquis-vacio strong { font-size: 1.3rem; }
+.croquis-vacio strong, .croquis-vacio span { background: #fff; padding: 0 .4rem; }
+.croquis-vista { display: block; }
+.croquis-vista svg { display: block; width: 100%; height: auto; max-height: 46vh; background: #fff; }
+.miniatura-renglon.se-toca { cursor: pointer; }
+.miniatura-renglon.se-toca:hover { outline: 2px solid var(--principal); }
+
+.croquis-ventana { position: fixed; inset: 0; z-index: 2000; background: var(--fondo-suave); }
+.croquis-contenido { height: 100%; display: flex; flex-direction: column; }
+.croquis-encabezado, .croquis-pie { flex: none; background: var(--fondo); padding: .5rem 1rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .4rem 1rem; }
+.croquis-encabezado { border-bottom: 2px solid var(--borde-suave); }
+.croquis-pie { border-top: 2px solid var(--borde); }
 .croquis-encabezado h2 { margin: 0; }
-.croquis-herramientas .boton.elegido { background: var(--principal); color: var(--principal-texto); border-color: var(--principal); }
-.croquis-texto-fila { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; }
-.croquis-campo-texto { flex: 1 1 260px; }
-.croquis-marco { border: 2px solid var(--borde, #333); border-radius: 6px; background: #fff; line-height: 0; }
-.croquis-lienzo { width: 100%; height: auto; aspect-ratio: 8 / 5; touch-action: none; cursor: crosshair; display: block; }
-.croquis-vista svg { width: 100%; max-width: 360px; height: auto; background: #fff; }
-@media (max-width: 600px) {
-  .croquis-contenido { padding: .5rem; }
-  .croquis-herramientas .boton { padding: .3rem .45rem; font-size: .85rem; }
+.croquis-encabezado .barra-botones, .croquis-pie .barra-botones { margin: 0; align-items: center; }
+.croquis-escala select { min-height: 36px; padding: .2rem .4rem; }
+.croquis-cuerpo { flex: 1; min-height: 0; display: grid; grid-template-columns: 208px minmax(0, 1fr) 216px; gap: .75rem; padding: .75rem 1rem; }
+.croquis-herramientas { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; align-content: start; overflow-y: auto; }
+.croquis-herramienta, .croquis-forma { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; min-height: 60px; padding: .3rem; font: inherit; font-size: .88rem; color: var(--texto); background: var(--fondo); border: 2px solid var(--borde-suave); border-radius: 6px; cursor: pointer; }
+.croquis-herramienta span, .croquis-forma span { line-height: 0; }
+.croquis-herramienta:hover, .croquis-forma:hover { border-color: var(--principal); }
+.croquis-herramienta:focus-visible, .croquis-forma:focus-visible { outline: 3px solid var(--resaltado); outline-offset: -1px; }
+.croquis-herramienta.elegida { background: var(--principal); border-color: var(--principal); color: var(--principal-texto); }
+.croquis-centro { min-width: 0; min-height: 0; display: flex; align-items: flex-start; justify-content: center; container-type: size; }
+.croquis-marco { position: relative; width: min(100cqw, 160cqh); border: 2px solid var(--borde); border-radius: 6px; background: #fff; line-height: 0; overflow: hidden; }
+.croquis-lienzo { width: 100%; height: auto; aspect-ratio: 8 / 5; touch-action: none; cursor: crosshair; display: block; user-select: none; -webkit-user-select: none; }
+.croquis-lienzo[data-herramienta="elegir"] { cursor: default; }
+.croquis-lienzo[data-herramienta="texto"] { cursor: text; }
+.croquis-formas { overflow-y: auto; }
+.croquis-formas h3 { margin: 0 0 .4rem; }
+.croquis-lista-formas { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; }
+.croquis-forma { min-height: 84px; line-height: 1.15; }
+.forma-mini { width: 60px; height: 46px; }
+.forma-mini .croquis-trazo { fill: none; stroke: #111; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.forma-mini .croquis-plegado { fill: none; stroke: #111; stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; }
+.forma-mini .croquis-oculta { stroke: #777; stroke-width: 6; stroke-dasharray: 14 10; }
+.croquis-seleccion { fill: rgba(255, 140, 0, .05); stroke: var(--resaltado); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.croquis-agarre { fill: #fff; stroke: var(--resaltado); stroke-width: 3; }
+.croquis-medida-viva { font: 700 20px system-ui, sans-serif; fill: #8a4b00; paint-order: stroke; stroke: #fff; stroke-width: 6px; }
+.croquis-invitacion { font: 600 22px system-ui, sans-serif; fill: #444; paint-order: stroke; stroke: #fff; stroke-width: 8px; pointer-events: none; }
+.croquis-escribir { position: absolute; transform: translate(-50%, -50%); width: 6.5rem; min-height: 40px; padding: .2rem .5rem; font: 700 1.05rem system-ui, sans-serif; text-align: center; line-height: 1.2; border: 3px solid var(--resaltado); border-radius: 6px; background: #fff; z-index: 2; }
+.croquis-escribir.de-texto { transform: translate(0, -70%); width: min(16rem, 60%); text-align: left; }
+.croquis-ayuda { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; flex: 1 1 320px; min-height: 40px; }
+.croquis-pista { margin: 0; font-size: .92rem; }
+.croquis-faltan { background: var(--aviso-fondo); border-color: var(--aviso); }
+
+@media (max-width: 860px) {
+  .paso2-grilla.dibujo-primero, .paso2-grilla.con-tablero { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; }
+  .panel-tablero { grid-area: auto; }
+  .panel-tablero .croquis-vacio { min-height: 200px; }
+  .pizarra .perfil-cota { font-size: 24px; }
+  .pizarra .perfil-angulo { font-size: 20px; }
+  .pizarra .manija { r: 10px; }
+  .pizarra .texto-previo { font-size: 24px; }
+  .pizarra-invitacion { font-size: 32px; }
+  .pizarra-invitacion.chica { font-size: 19px; }
+  .pizarra .perfil-leyenda { display: none; }
+  .croquis-cuerpo { display: flex; flex-direction: column; padding: .4rem .5rem; gap: .4rem; }
+  .croquis-herramientas, .croquis-lista-formas { display: flex; overflow-x: auto; gap: .3rem; }
+  .croquis-herramientas { flex: none; }
+  .croquis-herramienta, .croquis-forma { flex: none; min-width: 66px; min-height: 54px; font-size: .8rem; }
+  .croquis-forma { min-height: 74px; max-width: 86px; }
+  .croquis-formas { flex: none; overflow: visible; }
+  .croquis-formas h3 { font-size: .9rem; }
+  .croquis-centro { flex: 1; min-height: 180px; }
+  .croquis-encabezado, .croquis-pie { padding: .35rem .5rem; }
+  .croquis-encabezado h2 { font-size: 1rem; }
+  .croquis-encabezado .atajo, .croquis-pie .atajo { display: none; }
+}
+/* Celular: que el dibujo entre en la primera pantalla. */
+@media (max-width: 480px) {
+  .asistente .atajo { display: none; }
+  .asistente-pie .barra-botones { flex-wrap: nowrap; }
+  .asistente-pie .barra-botones .boton { padding: .3rem .5rem; }
+  .asistente-pie .lista-faltantes { margin: .1rem 0; }
+  .asistente-pie .lista-faltantes li:nth-child(n+2) { display: none; }
+  .paso2-encabezado { gap: .35rem; margin-bottom: .3rem; }
+  .paso2-encabezado .fila-campos { flex-wrap: nowrap; gap: .6rem; width: 100%; }
+  .paso2-encabezado .fila-campos label { flex: 1; font-size: .85rem; }
+  .paso2-encabezado .fila-campos input, .paso2-encabezado .fila-campos select { display: block; width: 100%; }
+  .paso2-encabezado .recordatorio-exteriores { font-size: .85rem; padding: .15rem .5rem; }
+  .panel-2d > h3 { display: none; }
+  .pizarra-iman { margin-left: 0; }
+  .croquis-encabezado .croquis-escala { font-size: .85rem; }
 }
 
 /* Plegado con corte láser: orden de producción para láser. */

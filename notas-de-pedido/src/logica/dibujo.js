@@ -52,6 +52,27 @@ export function tieneCroquis(renglon) {
 }
 
 /**
+ * ¿Es un trabajo que hay que DIBUJAR en el tablero? (no está en ningún catálogo: se fabrica por el dibujo)
+ * Trabajos especiales, gabinetes, piezas metalmecánicas y servicios de taller sobre una pieza del cliente.
+ * En estos la ficha muestra el tablero de entrada; en el resto el dibujo libre queda a un toque.
+ */
+export function pideDibujo(plantilla) {
+  if (!plantilla) return false;
+  return Boolean(plantilla.conCroquis) || plantilla.tipoPieza === 'metalmecanica'
+    || (plantilla.tipoPieza === 'servicio' && plantilla.grupo === 'servicios');
+}
+
+/**
+ * Con qué se dibuja una pieza: 'perfil' (el plegado se arma sobre el 2D y tiene 3D), 'medidas'
+ * (el dibujo sale solo de los datos) o 'tablero' (dibujo libre). TODAS aceptan además el tablero.
+ */
+export function comoSeDibuja(plantilla) {
+  if (plantilla.tipoPieza === 'plegada' || plantilla.usaPerfil) return 'perfil';
+  if (!plantilla.sinDibujo && plantilla.generador3d && plantilla.generador3d !== 'articulo') return 'medidas';
+  return 'tablero';
+}
+
+/**
  * ¿Es un trabajo específico (lleva dibujo)? Ver las reglas arriba.
  * @param {object} renglon
  * @param {object} [catalogo]  datos/catalogo.json (para comparar con la plantilla)

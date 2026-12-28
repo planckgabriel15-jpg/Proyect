@@ -87,7 +87,7 @@ export async function pantallaImpresion(contenedor, notaId, imprimirYa = false) 
     const dibujos = dibujosDeRenglon(renglon, r.dibujo, datos, pendiente);
     const ficha = r.ficha.length ? h('dl', { class: 'hoja-ficha' }, r.ficha.flatMap((dato) => [h('dt', {}, dato.rotulo), h('dd', {}, dato.valor)])) : null;
     const notas = r.notas.length ? h('ul', { class: 'hoja-detalles' }, r.notas.map((n) => h('li', {}, h('strong', {}, `${n.rotulo}: `), n.valor))) : null;
-    const croquis = r.croquis ? svgDelCroquis(r.croquis, { ancho: 520 }) : '';
+    const croquis = r.croquis ? svgDelCroquis(r.croquis, { ancho: 520, recortar: true }) : '';
     const hayFabricacion = Boolean(r.dibujo || ficha || notas || croquis);
 
     tabla.append(h('tbody', { class: 'hoja-renglon' },

@@ -15,7 +15,8 @@ import { crearEditorTramos } from './editorTramos.js';
 import { svgDelPerfil } from '../vistas2d/perfilSvg.js';
 import { svgCorteLaser } from '../vistas2d/corteLaserSvg.js';
 import { svgDeEspecial, svgMiniaturaEspecial } from '../vistas2d/especialSvg.js';
-import { crearDibujoAMano } from '../vistas2d/dibujoAMano.js';
+import { crearPizarra } from './pizarraPerfil.js';
+import { desarrolloDibujado, medidasSinCompletar } from '../logica/tablero.js';
 import { cargar3d } from '../vistas3d/cargar3d.js';
 import { calcularRenglon } from '../logica/calculoRenglon.js';
 import { leerNumero, formatearNumero, formatearCorto, numeroOTexto, textoDeCantidad } from '../logica/numeros.js';
@@ -35,7 +36,7 @@ import { tienePendiente, perfilFinal, activarPendiente } from '../logica/pendien
 import { svgPendienteLateral } from '../vistas2d/pendienteSvg.js';
 import { estado } from './estado.js';
 import { medidasDibujables } from '../logica/fotoCalculo.js';
-import { esTrabajoEspecifico, tieneCroquis } from '../logica/dibujo.js';
+import { esTrabajoEspecifico, tieneCroquis, pideDibujo } from '../logica/dibujo.js';
 import { abrirCroquis } from './croquis.js';
 import { pasaPorLaser, destinoDespuesDelLaser } from '../logica/laser.js';
 import { svgDelCroquis } from '../vistas2d/croquisSvg.js';
@@ -74,6 +75,7 @@ export function abrirAsistente(opciones) {
   let resultado = null;
   let resaltado = null;
   let editor = null;
+  let pizarra = null;           // el dibujo 2D editable de los plegados (pizarraPerfil.js)
   let visor = null;
   let quitarAtajosEditor = null;
   let pestanaCelular = 'medidas';
@@ -205,6 +207,7 @@ export function abrirAsistente(opciones) {
     editor3d?.cerrar();
     quitarAtajos();
     quitarAtajosEditor?.();
+    pizarra?.cerrar();
     visor?.destruir();
     raiz.remove();
     document.body.classList.remove('con-asistente');
@@ -220,6 +223,8 @@ export function abrirAsistente(opciones) {
     botonSiguiente.replaceChildren(editando ? 'Guardar cambios' : 'Agregar a la nota', etiquetaAtajo('Ctrl+Enter'));
     contenido.replaceChildren();
     editor = null;
+    pizarra?.cerrar();
+    pizarra = null;
     quitarAtajosEditor?.();
     quitarAtajosEditor = null;
     campoLargo = null;
@@ -256,6 +261,7 @@ export function abrirAsistente(opciones) {
       zonaGrupos.replaceChildren();
       const visibles = plantillasVisibles(datos.catalogo, empresa?.id, verTodo);
       if (!texto.trim()) {
+        zonaGrupos.append(entradasParaDibujar());
         // Lo de todos los días, arriba: reconocer es más rápido que buscar.
         const { recientes, frecuentes } = recientesYFrecuentes(preferencias, visibles);
         for (const [titulo, lista] of [['Lo último que usaste', recientes], ['Lo que más usás', frecuentes]]) {
@@ -286,15 +292,39 @@ export function abrirAsistente(opciones) {
     buscador.focus();
   }
 
+  /**
+   * Lo que no está en el catálogo se dibuja: dos entradas grandes, arriba de todo.
+   * El plegado arma perfil, desarrollo y código solos; el trabajo especial abre el tablero.
+   */
+  function entradasParaDibujar() {
+    const buscar = (id) => buscarPlantilla(datos.catalogo, id);
+    const entradas = [
+      { plantilla: buscar('pieza_libre'), titulo: 'Dibujar un plegado', texto: 'Trazá el perfil con el mouse o el dedo. El desarrollo, la banda y el código salen solos.',
+        dibujo: '<path class="trazo" d="M14 18v42h50V36l22-16"/><circle cx="14" cy="60" r="5"/><circle cx="64" cy="60" r="5"/><circle cx="64" cy="36" r="5"/>' },
+      { plantilla: buscar('trabajo_especial'), titulo: 'Dibujar un trabajo especial', texto: 'Cajas, tapas, embudos, codos o lo que sea: poné una forma, estirala y cargale las medidas.',
+        dibujo: '<path class="trazo fino" d="M12 32h48v34H12zM12 32l22-18h48L60 32M60 66l22-18V14"/><path class="cota" d="M12 75h48M12 71v8M60 71v8"/>' },
+    ].filter((e) => e.plantilla);
+    return h('div', { class: 'entradas-dibujo' }, entradas.map((e) => h('button', {
+      type: 'button', class: 'entrada-dibujo', 'data-entrada': e.plantilla.id, onclick: () => elegirPlantilla(e.plantilla, true),
+    }, h('span', { class: 'entrada-figura', html: `<svg viewBox="0 0 96 84" aria-hidden="true">${e.dibujo}</svg>` }),
+    h('span', {}, h('strong', {}, e.titulo), h('span', { class: 'entrada-texto' }, e.texto)))));
+  }
+
+  /** @param {boolean} [dibujar]  abre el tablero apenas aparece la ficha */
+  function elegirPlantilla(plantilla, dibujar = false) {
+    borrador = crearRenglonDesdePlantilla(plantilla, datos.config);
+    // Arranca con el material de la pieza anterior de esta nota o el último que usó el vendedor (se ve y se cambia en la ficha).
+    materialRecordado = materialPorDefecto(nota, preferencias, datos.materiales);
+    aplicarMaterial(borrador, materialRecordado);
+    paso = 2;
+    // Un plegado que arranca vacío se empieza por el dibujo (en el celular, su pestaña).
+    pestanaCelular = usaPizarra() && !borrador.perfil?.tramos?.length ? '2d' : 'medidas';
+    dibujarPaso();
+    if (dibujar && pideDibujo(plantilla)) abrirTablero();
+  }
+
   function tarjetaDePlantilla(plantilla, empresa) {
-    const elegir = () => {
-      borrador = crearRenglonDesdePlantilla(plantilla, datos.config);
-      // Arranca con el material de la pieza anterior de esta nota o el último que usó el vendedor (se ve y se cambia en la ficha).
-      materialRecordado = materialPorDefecto(nota, preferencias, datos.materiales);
-      aplicarMaterial(borrador, materialRecordado);
-      paso = 2;
-      dibujarPaso();
-    };
+    const elegir = () => elegirPlantilla(plantilla);
     // De otra empresa del grupo: se avisa de quién es (la nota se reparte sola a su planta).
     const ajena = empresa && !plantillaEsDeEmpresa(plantilla, empresa.id)
       ? h('span', { class: 'etiqueta-empresa' }, (plantilla.empresas || []).map((id) => listaEmpresas(datos).find((e) => e.id === id)?.nombreCorto || id).join(' · '))
@@ -327,9 +357,22 @@ export function abrirAsistente(opciones) {
     const conDibujo = !borrador.sinDibujo;
 
     const panelMedidas = h('section', { class: 'panel panel-medidas', 'data-panel': 'medidas' });
-    const panel2d = h('section', { class: 'panel panel-2d', 'data-panel': '2d' }, h('h3', {}, 'Dibujo 2D acotado'));
+    // Trabajo que se fabrica por el dibujo: el tablero va a la vista, al lado de los datos.
+    const conTablero = !conDibujo && pideDibujo(plantilla);
+    const panel2d = h('section', { class: 'panel panel-2d', 'data-panel': '2d' }, h('h3', {}, usaPerfil ? 'Dibujo: arrastrá los puntos, tocá las medidas' : 'Dibujo 2D acotado'));
     const zonaSvg = h('div', { class: 'zona-svg' });
     const zonaLaser = h('div', { class: 'zona-laser' });
+    if (usaPerfil) {
+      pizarra = crearPizarra({
+        config: datos.config,
+        editor: () => editor,
+        opcionesSvg: () => opcionesDelPerfil(),
+        alElegir: (indice) => { resaltar(indice); editor?.elegirFila(indice); },
+        pasoCm: preferencias.imanCm,
+        alCambiarPaso: (cm) => recordar({ imanCm: cm }),
+      });
+      panel2d.append(pizarra.elemento);
+    }
     panel2d.append(zonaSvg, zonaLaser);
     // El 3D es una ayuda visual: va plegado y se carga recién al abrirlo. Se recuerda cómo lo dejó el vendedor.
     const abierto3d = conDibujo && (preferencias.ver3d ?? window.innerWidth >= 1100);
@@ -371,7 +414,11 @@ export function abrirAsistente(opciones) {
           borrador.frente = otroLado(borrador.frente);
           for (const fila of contenido.querySelectorAll('.fila-frente')) fila.replaceWith(filaDeFrente(contextoPieza));
         },
-        alDibujarAMano: () => abrirDibujoAMano(panelMedidas),
+        alDibujarAMano: () => {
+          if (!usaPizarra()) { mostrarAviso('Con pendiente las medidas se cargan en la tabla. Sacá la pendiente para dibujar el perfil.', 'info'); return; }
+          irAPestana('2d');
+          pizarra.dibujarDeCero();
+        },
         conPendiente: esPlegada && borrador.conPendiente,
         // Una pieza del catálogo: alcanza con medidas y ángulos. La pieza libre arranca con la tabla completa.
         vistaSimple: !preferencias.tablaCompleta && !borrador.conPendiente,
@@ -405,30 +452,49 @@ export function abrirAsistente(opciones) {
       panelMedidas.append(plegable('cortes', borrador.cortes?.length > 0, seccionCortes(contextoPieza, { agregarCorte })));
     }
     // Croquis a mano (trabajos especiales): abierto si la plantilla lo pide o si ya tiene un dibujo.
-    panelMedidas.append(plegable('croquis', tieneCroquis(borrador) || Boolean(plantilla?.conCroquis), seccionCroquis()));
+    const panelTablero = conTablero ? h('section', { class: 'panel panel-tablero' }, seccionCroquis()) : null;
+    if (!conTablero) panelMedidas.append(plegable('croquis', tieneCroquis(borrador), seccionCroquis()));
     panelMedidas.append(plegable('mas', Boolean(borrador.conPendiente || borrador.observaciones || borrador.desarrolloManualCm || borrador.conDibujo !== undefined && borrador.conDibujo !== null), seccionMasOpciones()));
 
     // --- Pestañas para celular ---
     const pestanas = h('div', { class: 'pestanas-celular', role: 'tablist' },
-      ...[['medidas', 'Datos'], ['2d', '2D'], ['3d', '3D']].map(([id, texto]) =>
-        h('button', {
-          type: 'button', role: 'tab', class: `pestana${pestanaCelular === id ? ' activa' : ''}`,
-          onclick: (e) => {
-            pestanaCelular = id;
-            grilla.dataset.pestana = id;
-            pestanas.querySelectorAll('.pestana').forEach((b) => b.classList.toggle('activa', b === e.currentTarget));
-            if (id === '3d') panel3d.open = true;
-          },
-        }, texto)));
+      ...[['2d', '2D'], ['medidas', 'Datos'], ['3d', '3D']].map(([id, texto]) =>
+        h('button', { type: 'button', role: 'tab', 'data-ir': id, class: `pestana${pestanaCelular === id ? ' activa' : ''}`, onclick: () => irAPestana(id) },
+          id === '2d' && usaPerfil ? 'Dibujo' : texto)));
 
     // Sin dibujo (artículo, servicio, pieza con plano): solo el formulario, sin paneles 2D ni 3D.
-    const grilla = h('div', { class: `paso2-grilla${conDibujo ? '' : ' sin-dibujo'}`, 'data-pestana': conDibujo ? pestanaCelular : 'medidas' }, panelMedidas, panel2d, panel3d);
+    const grilla = h('div', { class: `paso2-grilla${conDibujo ? '' : (conTablero ? ' con-tablero' : ' sin-dibujo')}${usaPerfil ? ' dibujo-primero' : ''}`, 'data-pestana': conDibujo ? pestanaCelular : (conTablero ? 'todo' : 'medidas') }, panelTablero, panelMedidas, conDibujo ? panel2d : null, conDibujo ? panel3d : null);
     pestanas.hidden = !conDibujo;
     contenido.append(encabezado, pestanas, grilla);
     enterPasaAlSiguiente(panelMedidas);
     dibujar2d();
     // El cursor arranca en lo primero que hay que cargar.
+    // Con el dedo y una hoja en blanco no: se abriría el teclado encima del dibujo.
+    if (pestanaCelular === '2d' && window.matchMedia('(pointer: coarse)').matches) return;
     (campoLargo || contenido.querySelector('.formulario-parametros input, .formulario-parametros select, .campo-cantidad'))?.focus();
+  }
+
+  /** En el celular la ficha va en pestañas: Dibujo, Datos y 3D. */
+  function irAPestana(id) {
+    pestanaCelular = id;
+    const grilla = contenido.querySelector('.paso2-grilla');
+    if (!grilla) return;
+    grilla.dataset.pestana = id;
+    contenido.querySelectorAll('.pestanas-celular .pestana').forEach((b) => b.classList.toggle('activa', b.dataset.ir === id));
+    if (id === '3d') grilla.querySelector('.panel-3d')?.setAttribute('open', '');
+  }
+
+  /** ¿El perfil se edita sobre el dibujo? (con pendiente se ven los dos perfiles y se carga en la tabla) */
+  function usaPizarra() {
+    return Boolean(borrador) && (borrador.tipoPieza === 'plegada' || Boolean(borrador.usaPerfil)) && !tienePendiente(borrador);
+  }
+
+  function opcionesDelPerfil() {
+    return {
+      config: datos.config, resaltado, interactivo: true,
+      ladoPintura: borrador.terminacion === 'P' ? borrador.ladoPintura : null,
+      frente: frenteElegido(borrador),
+    };
   }
 
   /** Sección plegada con un resumen de lo que tiene adentro (se actualiza sola). */
@@ -445,7 +511,7 @@ export function abrirAsistente(opciones) {
       const texto = describirCortes(borrador.cortes).replace(/^c\/ /, '');
       return `Cortes en la chapa: ${texto || 'ninguno'}`;
     }
-    if (id === 'croquis') return tieneCroquis(borrador) ? `Croquis a mano: dibujado (${borrador.croquis.trazos.length} trazos)` : 'Croquis a mano (para trabajos especiales)';
+    if (id === 'croquis') return tieneCroquis(borrador) ? 'Dibujo libre: cargado' : 'Agregar un dibujo libre (detalles que no se cargan con medidas)';
     const partes = [];
     if (borrador.conPendiente) partes.push('con pendiente');
     if (borrador.desarrolloManualCm) partes.push('desarrollo a mano');
@@ -459,27 +525,42 @@ export function abrirAsistente(opciones) {
     }
   }
 
-  /** Croquis a mano: vista chica y botones para dibujarlo, editarlo o quitarlo. */
+  /** Abre el tablero de dibujo con lo que ya tenga la pieza. */
+  function abrirTablero() {
+    abrirCroquis({
+      croquis: borrador.croquis,
+      titulo: borrador.parametros?.descripcion || buscarPlantilla(datos.catalogo, borrador.plantillaId)?.nombre || 'trabajo especial',
+      alGuardar: (nuevo) => { borrador.croquis = nuevo; refrescarCroquis(); },
+    });
+  }
+
+  function refrescarCroquis() {
+    contenido.querySelector('[data-seccion="croquis"]')?.replaceWith(seccionCroquis());
+    actualizar();
+  }
+
+  /** El dibujo libre: se toca para dibujarlo o corregirlo. */
   function seccionCroquis() {
-    const seccion = h('section', { class: 'panel-croquis', 'data-seccion': 'croquis' });
-    const vista = tieneCroquis(borrador) ? h('div', { class: 'croquis-vista', html: svgDelCroquis(borrador.croquis, { ancho: 360, conMarco: true }) }) : null;
-    const redibujar = () => {
-      contenido.querySelector('[data-seccion="croquis"]')?.replaceWith(seccionCroquis());
-      actualizar();
-    };
-    seccion.append(
-      h('p', { class: 'texto-chico' }, 'Para lo que no se carga con medidas: gabinetes, tapas especiales, replegados, piezas con forma rara. Se imprime debajo de la descripción.'),
-      vista || '',
-      h('div', { class: 'barra-botones' },
-        h('button', {
-          type: 'button', class: 'boton principal',
-          onclick: () => abrirCroquis({ croquis: borrador.croquis, alGuardar: (nuevo) => { borrador.croquis = nuevo; redibujar(); } }),
-        }, tieneCroquis(borrador) ? 'Editar el croquis' : '✎ Dibujar croquis'),
-        tieneCroquis(borrador) ? h('button', {
-          type: 'button', class: 'boton peligro',
-          onclick: () => { if (confirmar('¿Quitar el croquis?')) { borrador.croquis = null; redibujar(); } },
-        }, 'Quitar') : null));
-    return seccion;
+    const plantilla = buscarPlantilla(datos.catalogo, borrador.plantillaId);
+    const dibujado = tieneCroquis(borrador);
+    const faltan = medidasSinCompletar(borrador.croquis);
+    // La suma del plegado dibujado sirve de desarrollo: se ofrece, no se carga sola.
+    const suma = (plantilla?.parametros || []).some((d) => d.id === 'desarrolloCm') ? desarrolloDibujado(borrador.croquis) : null;
+    const ofrecer = suma && leerNumero(borrador.parametros.desarrolloCm) !== suma;
+    return h('section', { class: 'panel-croquis', 'data-seccion': 'croquis' },
+      h('h3', {}, 'Dibujo del trabajo'),
+      h('button', { type: 'button', class: `croquis-tapa${dibujado ? ' dibujado' : ''}`, 'data-accion': 'abrir-tablero', onclick: () => abrirTablero(), 'aria-label': dibujado ? 'Corregir el dibujo' : 'Dibujar el trabajo' },
+        dibujado
+          ? h('span', { class: 'croquis-vista', html: svgDelCroquis(borrador.croquis, { ancho: 560, recortar: true }) })
+          : h('span', { class: 'croquis-vacio' }, h('strong', {}, 'Tocá acá para dibujar'), h('span', {}, 'Con formas ya armadas, líneas, medidas y textos. Se imprime en la nota.'))),
+      faltan ? h('p', { class: 'aviso-caja' }, faltan === 1 ? 'Queda 1 medida sin completar en el dibujo.' : `Quedan ${faltan} medidas sin completar en el dibujo.`) : null,
+      ofrecer ? h('p', { class: 'aviso-caja oferta-desarrollo' }, `El plegado que dibujaste suma ${formatearCorto(suma, 1)} cm. `, h('button', {
+        type: 'button', class: 'boton chico principal', 'data-accion': 'usar-desarrollo',
+        onclick: () => { borrador.parametros.desarrolloCm = suma; refrescarCamposPaso2(); refrescarCroquis(); },
+      }, 'Usarlo como desarrollo')) : null,
+      dibujado ? h('div', { class: 'barra-botones' },
+        h('button', { type: 'button', class: 'boton chico', onclick: () => abrirTablero() }, 'Corregir el dibujo'),
+        h('button', { type: 'button', class: 'boton chico peligro', onclick: () => { if (confirmar('¿Quitar el dibujo?')) { borrador.croquis = null; refrescarCroquis(); } } }, 'Quitar')) : null);
   }
 
   /** Lo que casi nunca se toca: pendiente, desarrollo a mano, dibujo en la hoja y observaciones. */
@@ -692,21 +773,6 @@ export function abrirAsistente(opciones) {
     return formulario;
   }
 
-  function abrirDibujoAMano(panelMedidas) {
-    const panel = crearDibujoAMano({
-      config: datos.config,
-      alTerminar: (perfil) => {
-        panel.remove();
-        editor.elemento.hidden = false;
-        editor.reemplazarPerfil(perfil);
-        mostrarAviso('Listo: el dibujo se pasó a la tabla. Revisá las medidas.', 'ok');
-      },
-      alCancelar: () => { panel.remove(); editor.elemento.hidden = false; },
-    });
-    editor.elemento.hidden = true;
-    panelMedidas.append(panel);
-  }
-
   // ===== Material (antes era el paso 3; ahora es un bloque de la ficha) =====
   function bloqueMaterial() {
     const formulario = h('div', { class: 'formulario-material', 'data-seccion': 'material' });
@@ -894,13 +960,15 @@ export function abrirAsistente(opciones) {
   function dibujar2d() {
     if (!borrador) return;
     const conPendiente = tienePendiente(borrador);
-    for (const zonaSvg of contenido.querySelectorAll('.zona-svg')) {
+    if (pizarra) {
+      pizarra.elemento.hidden = conPendiente;
+      if (!conPendiente) pizarra.dibujar();
+    }
+    for (const zonaSvg of contenido.querySelectorAll('.zona-svg:not(.pizarra)')) {
+      zonaSvg.hidden = Boolean(pizarra) && !conPendiente;
+      if (zonaSvg.hidden) { zonaSvg.replaceChildren(); continue; }
       const usaPerfil = borrador.tipoPieza === 'plegada' || borrador.usaPerfil;
-      const opcionesSvg = {
-        config: datos.config, resaltado, interactivo: true,
-        ladoPintura: borrador.terminacion === 'P' ? borrador.ladoPintura : null,
-        frente: frenteElegido(borrador),
-      };
+      const opcionesSvg = opcionesDelPerfil();
       zonaSvg.classList.toggle('dos-perfiles', conPendiente);
       if (conPendiente) {
         // Los dos perfiles, uno al lado del otro: punta izquierda (inicio) y derecha (final).

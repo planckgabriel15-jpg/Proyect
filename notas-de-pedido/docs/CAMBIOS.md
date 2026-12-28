@@ -475,3 +475,31 @@ El área comercial mandó fotos de notas de pedido reales (JBJ, D.A., MONSE, CIR
 | H5 | "Que no se pueda agregar la pieza sin elegir el frente en caso de que tenga accesorio" | En el asistente, **"Agregar a la nota" (botón, Ctrl+Enter o Alt+→) no agrega** una canaleta con tapas o boquetas sin frente: aparece el aviso "Antes de agregar la pieza elegí de qué lado del dibujo está el FRENTE…", se abre la sección y el foco queda en los botones del frente. Es la **única excepción** a la regla del programa de agregar la pieza aunque falte algo. Sin tapas ni boquetas se agrega como siempre. Si llega a la nota una canaleta sin frente por otro camino (un borrador guardado antes), sigue marcada "Falta" y la nota no se emite | En el navegador: con una tapa y sin frente, Ctrl+Enter y el botón no agregan; eligiendo el frente se agrega; una canaleta sin accesorios se agrega directo |
 
 Pruebas: 196 pasan (189 de antes, 5 adaptadas —el detalle de la canaleta empieza con la línea de izquierda y derecha, y las canaletas con tapas o boquetas eligen el frente— y 7 nuevas).
+
+---
+
+## Pedido del área comercial: programa interactivo y todo lo especial dibujable (28/12/2026)
+
+> "Quiero que hagas el programa lo más interactivo posible para los comerciales. Tené en cuenta que todos los
+> trabajos especiales se deben poder dibujar con el programa."
+
+| # | Qué se hizo | Cómo se verificó |
+|---|---|---|
+| I1 | **El plegado se edita sobre el dibujo 2D** (`logica/pizarra.js`, `pantallas/pizarraPerfil.js`). Arrastrar un punto cambia **un solo tramo**, el resto acompaña sin cambiar de medida; el imán va de a 1 cm, 5 mm o 1 mm y los ángulos de a 15°. Tocar una medida o un ángulo permite escribirlo (Enter pasa al siguiente). "+" agrega un tramo en cada punta; "Dibujar de cero" traza el perfil entero. Reemplaza la ventana "Dibujar a mano" (`dibujoAMano.js`, borrado). Todo pasa por la tabla de tramos: mismo desarrollo, banda, código y deshacer | 8 pruebas; en el navegador con mouse (1366 px) y con el dedo (390 px) |
+| I2 | **Tablero para trabajos especiales** (`logica/tablero.js`, `pantallas/croquis.js`): 10 formas para empezar, 11 herramientas (elegir, lápiz, línea, plegado, rectángulo, círculo, curva, línea oculta, medida, flecha, texto), mover, estirar, girar, espejar, duplicar, deshacer. Las formas vienen con las medidas en **"?"**: el programa no inventa ninguna y avisa cuántas faltan. Si se dibuja un plegado, **ofrece** su suma como desarrollo con un botón; nunca lo carga solo | 7 pruebas; caja, embudo, tapa y plegado dibujados, guardados, corregidos e impresos |
+| I3 | **Entradas a la vista:** dos tarjetas arriba de la galería ("Dibujar un plegado" y "Dibujar un trabajo especial"); en lo especial el dibujo queda al lado de los datos; en la nota, botón "Dibujar / Corregir dibujo" y la miniatura se toca. Lo **estándar sigue sin dibujo** (F2) | Prueba que recorre **todo el catálogo**: cualquier pieza acepta un dibujo y sale en la hoja; las piezas y servicios a medida tienen su forma de dibujarse a la vista |
+| I4 | **Celular:** la ficha entra con el dibujo en la primera pantalla y el dedo dibuja sin deslizar la página | 390 px sin desplazamiento de costado ni errores |
+| I5 | Defectos encontrados al revisar: tarjeta de un renglón sin miniatura desarmada; rótulo del dobladillo encima del tramo; cartel "punta der." cortado en la foto 3D; croquis con mucho blanco alrededor en la hoja | Capturas antes y después |
+
+**No cambia** ninguna regla de desarrollo, banda, código ni cantidad. Los croquis guardados antes se ven igual.
+
+**Respaldo del diseño** (consultado el 28/12/2026):
+
+- *Manipulación directa*: actuar sobre el objeto que se ve, con acciones físicas, de a poco y que se pueden deshacer,
+  con el efecto a la vista. Nielsen Norman Group, "Direct Manipulation": https://www.nngroup.com/articles/direct-manipulation/ → I1 e I2.
+- *Permitir deshacer con facilidad*: Ben Shneiderman, "The Eight Golden Rules of Interface Design" ("Permit easy
+  reversal of actions"): https://www.cs.umd.edu/users/ben/goldenrules.html → un arrastre es un solo paso de deshacer.
+- *Arrastrar no puede ser la única forma*: W3C, WCAG 2.2, criterio 2.5.7: https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html
+  → en los plegados todo se puede hacer también desde la tabla o tocando una medida y escribiéndola.
+
+Pruebas: 212 pasan (196 de antes y 16 nuevas, `tests/dibujar-sobre-el-programa.test.js`).

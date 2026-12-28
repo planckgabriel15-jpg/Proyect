@@ -65,7 +65,8 @@ Objetivo: cargar la nota real de la empresa en el programa, con tapas y boqueta 
 
 ## Extra (si sobra tiempo)
 
-- **Dibujar a mano** (**Alt+M**) en una **Pieza especial libre** (arranca con la tabla completa): marcá 3 o 4 puntos y tocá **Usar este dibujo**.
+- **Dibujar un plegado** (**Agregar pieza**, primera tarjeta azul): trazá 3 o 4 tramos sobre la cuadrícula y tocá **Listo, terminé de dibujar**. Después arrastrá un punto, y tocá una medida para escribirla: la tabla, el desarrollo y el código cambian solos.
+- **Dibujar un trabajo especial** (segunda tarjeta azul): tocá **Caja**, completá las medidas en "?" con **Enter**, y **Guardar el dibujo**. Con la herramienta **Plegado**, al guardar te ofrece usar la suma como desarrollo.
 - **Agregar rápido** sobre una babeta (con **Ver todas las columnas y herramientas**): aleta al final (**Alt+2**), dobladillo al inicio (**Alt+3**), espejar (**Alt+J**).
 - **Celular:** abrilo en el celular. En la ficha de la pieza vas a ver las pestañas **Datos / 2D / 3D** (el 3D se carga recién al abrirlo).
 - **Jefe de producción** (clave `jefe2026`): al entrar elegí la **planta** (taller de Abasto, HIPER, G-TEC o todas). En **Datos de demostración** cargá las 600 notas de ejemplo y mirá el tablero de cada planta.

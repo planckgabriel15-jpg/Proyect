@@ -18,7 +18,7 @@ import {
 import { crearCorteLaser } from '../logica/corteLaser.js';
 import { medidaFinal, anguloFinal } from '../logica/pendiente.js';
 
-const NOMBRES_TIPO = [
+export const NOMBRES_TIPO = [
   { valor: 'normal', texto: 'normal' },
   { valor: 'dobladillo', texto: 'dobladillo' },
   { valor: 'dobladillo_aplastado', texto: 'dobl. aplastado' },
@@ -59,7 +59,7 @@ export function crearEditorTramos(opciones) {
   // Vista simple: solo si no esconde nada cargado (corte láser, observación o un tipo de tramo especial se ven en la tabla
   // completa; el tipo de tramo además está escrito en el 2D).
   const tieneExtras = () => perfil.tramos.some((t) => t.corteLaser || t.observacion);
-  let vistaSimple = Boolean(opciones.vistaSimple) && perfil.tramos.length > 0 && !tieneExtras();
+  let vistaSimple = Boolean(opciones.vistaSimple) && !tieneExtras();
   const raiz = h('div', { class: 'editor-tramos' });
   const botonVista = h('button', {
     type: 'button', class: 'boton chico boton-vista-tabla',
@@ -148,7 +148,7 @@ export function crearEditorTramos(opciones) {
       if (tramo.corteLaser) cuerpoTabla.append(filaDeCorteLaser(tramo, indice));
     });
     if (perfil.tramos.length === 0) {
-      cuerpoTabla.append(h('tr', {}, h('td', { colspan: 9, class: 'vacio' }, 'Sin tramos: tocá "Agregar tramo" o "Dibujar a mano".')));
+      cuerpoTabla.append(h('tr', {}, h('td', { colspan: 9, class: 'vacio' }, 'Sin tramos: dibujá el perfil o tocá "Agregar tramo".')));
     }
     tabla.classList.toggle('con-pendiente', conPendiente);
     selectorDireccion.value = typeof perfil.direccionInicial === 'string' && perfil.direccionInicial in DIRECCIONES
@@ -414,6 +414,8 @@ export function crearEditorTramos(opciones) {
       const fila = cuerpoTabla.querySelector(`.fila-tramo[data-tramo="${indice}"]`);
       fila?.scrollIntoView({ block: 'nearest' });
     },
+    /** Elige una fila sin mover la pantalla (se está trabajando sobre el dibujo). */
+    elegirFila: (indice) => seleccionar(indice),
     /** Reemplaza todo el perfil (por ejemplo, después de dibujar a mano). */
     reemplazarPerfil(nuevo) {
       cambioEstructural(copiarPerfil(nuevo), 0);
@@ -429,6 +431,18 @@ export function crearEditorTramos(opciones) {
       cambioEstructural(nuevo, elegido);
       opciones.alResaltar(elegido);
     },
+    /**
+     * Mientras se arrastra sobre el dibujo: la tabla y los cálculos acompañan, pero sin llenar el
+     * historial de pasos intermedios. Al soltar se llama a guardarPaso() y queda UN solo "Deshacer".
+     */
+    previsualizar(nuevo, elegido = seleccionado) {
+      perfil = copiarPerfil(nuevo);
+      seleccionado = perfil.tramos.length ? Math.min(Math.max(elegido ?? 0, 0), perfil.tramos.length - 1) : null;
+      dibujarTabla();
+      opciones.alCambiar(copiarPerfil(perfil));
+    },
+    guardarPaso: () => guardarEnHistorial(),
+    historial: () => ({ puedeDeshacer: posicionHistorial > 0, puedeRehacer: posicionHistorial < historial.length - 1 }),
     perfilActual: () => copiarPerfil(perfil),
     /** Muestra u oculta las columnas de la punta final (plegado con pendiente). */
     establecerPendiente(activada) {

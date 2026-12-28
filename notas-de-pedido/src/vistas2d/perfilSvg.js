@@ -27,6 +27,44 @@ export function escaparTexto(texto) {
 const r1 = (n) => Math.round(n * 10) / 10; // redondeo para que el SVG no tenga 15 decimales
 
 /**
+ * Cómo se acomoda el perfil en el dibujo: la escala y el lugar.
+ * Sirve para dibujarlo y para saber qué punto (en cm) tocó el vendedor.
+ * @returns {{escala: number, x0: number, y0: number}}  píxel = x0 + x·escala ; y0 − y·escala
+ */
+export function encuadrePerfil(perfil, { config, ancho = 640, alto = 420, miniatura = false, limites = null }) {
+  const caja = limites || calcularLimites(calcularGeometria(perfil, config).puntos);
+  const margen = miniatura ? 10 : 56;
+  const anchoUtil = ancho - 2 * margen;
+  const altoUtil = alto - 2 * margen - (miniatura ? 0 : 18); // 18 px abajo para la leyenda
+  const escala = Math.min(
+    anchoUtil / Math.max(caja.ancho, 0.001),
+    altoUtil / Math.max(caja.alto, 0.001),
+    miniatura ? 40 : 30, // tope: una pieza chica no se dibuja gigante
+  );
+  return {
+    escala,
+    x0: margen + (anchoUtil - caja.ancho * escala) / 2 - caja.minX * escala,
+    // En SVG la Y crece hacia ABAJO; en nuestra geometría crece hacia ARRIBA: por eso se invierte.
+    y0: margen + (altoUtil - caja.alto * escala) / 2 + caja.maxY * escala,
+  };
+}
+
+/** Cuadrícula en centímetros (sigue más allá del dibujo, para llenar la hoja si es más ancha). Si 1 cm queda muy chico, solo se dibuja la de 5 cm. */
+export function grillaEnCm(vista, ancho, alto) {
+  const linea = (clase, x1, y1, x2, y2) => `<line class="${clase}" x1="${r1(x1)}" y1="${r1(y1)}" x2="${r1(x2)}" y2="${r1(y2)}"/>`;
+  const partes = [];
+  const paso = vista.escala >= 7 ? 1 : (vista.escala >= 1.6 ? 5 : 25);
+  const mas = 400;
+  for (let c = Math.ceil((-mas - vista.x0) / vista.escala / paso) * paso; vista.x0 + c * vista.escala <= ancho + mas; c += paso) {
+    partes.push(linea(c % (paso * 5) === 0 ? 'grilla-fuerte' : 'grilla', vista.x0 + c * vista.escala, -mas, vista.x0 + c * vista.escala, alto + mas));
+  }
+  for (let c = Math.ceil((vista.y0 - alto - mas) / vista.escala / paso) * paso; vista.y0 - c * vista.escala >= -mas; c += paso) {
+    partes.push(linea(c % (paso * 5) === 0 ? 'grilla-fuerte' : 'grilla', -mas, vista.y0 - c * vista.escala, ancho + mas, vista.y0 - c * vista.escala));
+  }
+  return `<g class="grilla-cm">${partes.join('')}</g>`;
+}
+
+/**
  * @param {{direccionInicial, tramos}} perfil
  * @param {object} opciones
  *   config         datos/config.json (obligatorio)
@@ -36,6 +74,9 @@ const r1 = (n) => Math.round(n * 10) / 10; // redondeo para que el SVG no tenga 
  *   sinLeyendaPintura  true = no escribe "Pintura AFUERA" al pie (la flecha sí)
  *   miniatura      true = sin cotas ni textos (para la galería)
  *   interactivo    true = cada tramo tiene data-tramo para hacer clic
+ *   vista          encuadre fijo (el de encuadrePerfil): mientras se arrastra, la escala no salta
+ *   grilla         true = cuadrícula en cm atrás del dibujo (1 cm; más marcada cada 5)
+ *   separacionCota a cuánto del tramo va su medida (más lejos si la letra es más grande)
  *   frente         'izquierda' | 'derecha' | null: de qué lado del dibujo está el frente de la canaleta
  * @returns {string} el SVG
  */
@@ -52,28 +93,12 @@ export function svgDelPerfil(perfil, opciones) {
   }
 
   const geometria = calcularGeometria(perfil, config);
-  const limites = calcularLimites(geometria.puntos);
-
-  // ---- Escala: el perfil entra en el dibujo dejando margen para las cotas ----
-  const margen = miniatura ? 10 : 56;
-  const anchoUtil = ancho - 2 * margen;
-  const altoUtil = alto - 2 * margen - (miniatura ? 0 : 18); // 18 px abajo para la leyenda
-  const escala = Math.min(
-    anchoUtil / Math.max(limites.ancho, 0.001),
-    altoUtil / Math.max(limites.alto, 0.001),
-    miniatura ? 40 : 30, // tope: una pieza chica no se dibuja gigante
-  );
-  // Centramos el dibujo.
-  const desplazamientoX = margen + (anchoUtil - limites.ancho * escala) / 2;
-  const desplazamientoY = margen + (altoUtil - limites.alto * escala) / 2;
-  // En SVG la Y crece hacia ABAJO; en nuestra geometría crece hacia ARRIBA: por eso se invierte.
-  const aPantalla = (p) => ({
-    x: r1(desplazamientoX + (p.x - limites.minX) * escala),
-    y: r1(desplazamientoY + (limites.maxY - p.y) * escala),
-  });
+  const vista = opciones.vista || encuadrePerfil(perfil, { config, ancho, alto, miniatura });
+  const aPantalla = (p) => ({ x: r1(vista.x0 + p.x * vista.escala), y: r1(vista.y0 - p.y * vista.escala) });
 
   const partes = [];
   partes.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${ancho} ${alto}" class="perfil-svg${miniatura ? ' perfil-mini' : ''}" role="img" aria-label="Dibujo del perfil">`);
+  if (opciones.grilla) partes.push(grillaEnCm(vista, ancho, alto));
 
   // ---- Línea completa (incluye la luz de los dobladillos) ----
   const puntosPantalla = geometria.puntos.map(aPantalla);
@@ -155,14 +180,24 @@ function cotasDeTramos(geometria, aPantalla, opciones) {
     const direccion = vectorPantalla(segmento.direccion);
     // Normal a la izquierda del recorrido (en pantalla).
     const normal = { x: direccion.y, y: -direccion.x };
-    const separacion = 16;
-    const x = r1(medio.x + normal.x * separacion);
+    const separacion = opciones.separacionCota || 16;
     const y = r1(medio.y + normal.y * separacion + 5);
 
     const texto = textoCotaTramo(segmento.tramo);
+    // Un rótulo largo ("1 dobl. aplast.") al costado de un tramo vertical arranca al lado, no encima.
+    const alCostado = texto.length > 6 && Math.abs(normal.x) > 0.7;
+    // Si de ese lado no entra en la hoja, va del otro lado del tramo.
+    const largoTexto = texto.length * (separacion > 20 ? 13 : 9);
+    let lado = 1;
+    if (alCostado) {
+      const punta = medio.x + normal.x * separacion + Math.sign(normal.x) * largoTexto;
+      if (punta < 2 || punta > (opciones.ancho || 640) - 2) lado = -1;
+    }
+    const ancla = !alCostado ? 'middle' : normal.x * lado > 0 ? 'start' : 'end';
+    const x = r1(medio.x + normal.x * separacion * lado);
 
     const clase = opciones.resaltado === segmento.indice ? 'perfil-cota resaltado' : 'perfil-cota';
-    partes.push(`<text class="${clase}" data-tramo="${segmento.indice}" x="${x}" y="${y}" text-anchor="middle">${escaparTexto(texto)}</text>`);
+    partes.push(`<text class="${clase}" data-tramo="${segmento.indice}" data-cota="${segmento.indice}" x="${x}" y="${y}" text-anchor="${ancla}">${escaparTexto(texto)}</text>`);
 
     // Marca del corte láser: una línea ondulada paralela al tramo, del lado de afuera de la cota.
     if (segmento.tramo.corteLaser) {
@@ -203,7 +238,7 @@ function cotasDeAngulos(geometria, aPantalla) {
     by /= largo;
     const x = r1(vertice.x + bx * 24);
     const y = r1(vertice.y + by * 24 + 4);
-    partes.push(`<text class="perfil-angulo" x="${x}" y="${y}" text-anchor="middle">${formatearCorto(pliegue.anguloInterior, 1)}°</text>`);
+    partes.push(`<text class="perfil-angulo" data-angulo="${pliegue.indice}" x="${x}" y="${y}" text-anchor="middle">${formatearCorto(pliegue.anguloInterior, 1)}°</text>`);
   }
   return partes;
 }

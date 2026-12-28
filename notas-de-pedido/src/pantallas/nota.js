@@ -27,12 +27,13 @@ import { registrarUso, clientesConocidos } from '../logica/preferencias.js';
 import { siguienteNumeroNP } from '../logica/numeracion.js';
 import { fechaEntregaDe } from '../logica/produccion.js';
 import { formatearCorto, leerNumero } from '../logica/numeros.js';
-import { duplicarRenglon, datosParaRepetir } from '../logica/renglones.js';
+import { duplicarRenglon, datosParaRepetir, buscarPlantilla } from '../logica/renglones.js';
 import { registrarAtajos, etiquetaAtajo } from './atajos.js';
 import { svgDelPerfil } from '../vistas2d/perfilSvg.js';
 import { svgDeEspecial } from '../vistas2d/especialSvg.js';
+import { abrirCroquis } from './croquis.js';
 import { svgDelCroquis } from '../vistas2d/croquisSvg.js';
-import { llevaDibujo, tieneCroquis } from '../logica/dibujo.js';
+import { llevaDibujo, tieneCroquis, pideDibujo } from '../logica/dibujo.js';
 import { pasaPorLaser, destinoDespuesDelLaser, fechaListoDelLaser } from '../logica/laser.js';
 import { cargar3d } from '../vistas3d/cargar3d.js';
 
@@ -266,12 +267,19 @@ export async function pantallaNota(contenedor, notaId) {
       // Lo estándar va sin dibujo (como en el talonario); el croquis a mano, si hay, se ve en la tarjeta.
       let miniatura = null;
       if (tieneCroquis(renglon)) {
-        miniatura = h('div', { class: 'miniatura-renglon', html: svgDelCroquis(renglon.croquis, { ancho: 200 }) });
+        miniatura = h('div', { class: 'miniatura-renglon', html: svgDelCroquis(renglon.croquis, { ancho: 200, recortar: true }) });
       } else if (llevaDibujo(renglon, datos.catalogo) && !renglon.sinDibujo && renglon.generador3d !== 'articulo') {
         miniatura = h('div', { class: 'miniatura-renglon', 'data-renglon': renglon.id, 'data-con3d': con3d ? 'si' : 'no',
           html: renglon.tipoPieza === 'plegada' || renglon.usaPerfil
             ? svgDelPerfil(renglon.perfil, { config: datos.config, ancho: 200, alto: 140, miniatura: true, ladoPintura: renglon.terminacion === 'P' ? renglon.ladoPintura : null })
             : svgDeEspecial(renglon, 640, 420) });
+      }
+      // Tocar el dibujo abre lo que se dibujó: el tablero o la pieza.
+      if (miniatura) {
+        const abrirDibujo = () => (tieneCroquis(renglon) ? dibujarRenglon(renglon, r.descripcion) : editarRenglon(renglon));
+        miniatura.classList.add('se-toca');
+        miniatura.title = 'Tocá para corregir el dibujo';
+        miniatura.addEventListener('click', abrirDibujo);
       }
       // Cantidad editable en la tarjeta: cambiarla no obliga a abrir la pieza.
       const campoCantidad = h('input', {
@@ -281,7 +289,7 @@ export async function pantallaNota(contenedor, notaId) {
         onchange: (e) => { renglon.cantidad = numeroOTexto(e.target.value); marcarCambio(); dibujarRenglones(); },
       });
       const codigo = r.codigo.encontrado ? `${r.codigo.codigo}${r.codigo.generico ? ' (genérico)' : ''}` : (renglon.codigoPendiente ? 'PENDIENTE' : 'no encontrado');
-      listaRenglones.append(h('article', { class: `tarjeta-renglon${r.errores.length ? ' con-error' : ''}`, 'data-renglon': renglon.id },
+      listaRenglones.append(h('article', { class: `tarjeta-renglon${r.errores.length ? ' con-error' : ''}${miniatura ? '' : ' sin-miniatura'}`, 'data-renglon': renglon.id },
         h('div', { class: 'numero-renglon' }, String(i + 1)),
         miniatura,
         h('div', { class: 'datos-renglon' },
@@ -302,6 +310,8 @@ export async function pantallaNota(contenedor, notaId) {
           pasaPorLaser(renglon) ? h('div', { class: 'linea-laser' }, h('strong', {}, 'Láser: '), `orden de producción para láser (${datos.config.laser?.demoraDiasHabiles ?? 5} días hábiles, listo el ${fechaCortaDia(fechaListoDelLaser(nota, datos))}) · después va a ${destinoDespuesDelLaser(renglon, nota, datos).nombre}`) : null),
         h('div', { class: 'acciones-renglon' },
           h('button', { type: 'button', class: 'boton', onclick: () => editarRenglon(renglon) }, 'Editar'),
+          tieneCroquis(renglon) || pideDibujo(buscarPlantilla(datos.catalogo, renglon.plantillaId))
+            ? h('button', { type: 'button', class: `boton${tieneCroquis(renglon) ? '' : ' principal'}`, 'data-accion': 'dibujar-renglon', onclick: () => dibujarRenglon(renglon, r.descripcion) }, tieneCroquis(renglon) ? 'Corregir dibujo' : 'Dibujar') : null,
           h('button', { type: 'button', class: 'boton', onclick: () => duplicar(renglon) }, 'Duplicar'),
           renglon.sinDibujo ? null : h('button', {
             type: 'button', class: `boton chico${con3d ? ' elegido' : ''}`,
@@ -379,6 +389,14 @@ export async function pantallaNota(contenedor, notaId) {
   }
 
   function editarRenglon(renglon) { abrir(renglon); }
+
+  /** El tablero directo desde la nota, sin pasar por la ficha. */
+  function dibujarRenglon(renglon, titulo) {
+    abrirCroquis({
+      croquis: renglon.croquis, titulo,
+      alGuardar: (nuevo) => { renglon.croquis = nuevo; marcarCambio(); guardar(); dibujarRenglones(); },
+    });
+  }
 
   function duplicar(renglon) {
     const copia = duplicarRenglon(renglon);

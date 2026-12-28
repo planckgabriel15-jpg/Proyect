@@ -28,6 +28,25 @@ function preparar() {
   camara = new THREE.PerspectiveCamera(30, 1, 0.1, 50000);
 }
 
+/** Los carteles miran siempre a la cámara, así que sobresalen de la caja de la pieza: se aleja hasta que entren enteros. */
+function alejarHastaVerCarteles(modelo, centro) {
+  for (let vuelta = 0; vuelta < 3; vuelta++) {
+    camara.updateMatrixWorld();
+    modelo.updateMatrixWorld(true);
+    let maximo = 0;
+    modelo.traverse((o) => {
+      if (!o.isSprite || !o.visible || !o.userData.cartel) return;
+      const p = o.getWorldPosition(new THREE.Vector3()).applyMatrix4(camara.matrixWorldInverse);
+      for (const signo of [-1, 1]) {
+        const punta = new THREE.Vector3(p.x + signo * o.scale.x / 2, p.y + signo * o.scale.y / 2, p.z).applyMatrix4(camara.projectionMatrix);
+        maximo = Math.max(maximo, Math.abs(punta.x), Math.abs(punta.y));
+      }
+    });
+    if (maximo <= 0.98) return;
+    camara.position.sub(centro).multiplyScalar(maximo / 0.96).add(centro);
+  }
+}
+
 /**
  * @returns {string} imagen PNG como texto "data:image/png;base64,…"
  */
@@ -57,7 +76,8 @@ export function capturarRenglon(renglon, datos, ancho = 320, alto = 220) {
     else if (o.userData.cartel && o.scale.y < altoCartel) o.scale.set(altoCartel * 4, altoCartel, 1);
   });
 
-  encuadrar(camara, modelo, DIRECCIONES_VISTA.iso, 1.05);
+  const centro = encuadrar(camara, modelo, DIRECCIONES_VISTA.iso, 1.05);
+  alejarHastaVerCarteles(modelo, centro);
 
   renderer.render(escena, camara);
   const imagen = renderer.domElement.toDataURL('image/png');

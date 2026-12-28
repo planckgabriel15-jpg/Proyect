@@ -3270,7 +3270,7 @@
         "a medida",
         "dibujar"
       ],
-      "ayuda": "Arranca vacía: agregá tramos o dibujá a mano en el 2D.",
+      "ayuda": "Arranca vacía: dibujá el perfil sobre la cuadrícula o cargá los tramos en la tabla.",
       "empresas": [],
       "fabricaEn": null,
       "abastecimiento": "a_pedido"

@@ -4,7 +4,8 @@
 // - el último material, calibre, terminación, color y lado de pintura que usó;
 // - las piezas que usó último ("recientes") y las que más usa ("frecuentes");
 // - la última boqueta que cargó (forma y medidas);
-// - si le gusta ver la tabla de tramos completa y el 3D abierto.
+// - si le gusta ver la tabla de tramos completa y el 3D abierto;
+// - el imán con el que dibuja los plegados (1 cm, 5 mm o 1 mm).
 // Y los clientes de notas anteriores, para sugerirlos al escribir.
 //
 // Es lógica pura: recibe y devuelve objetos. Guardar y leer es de almacenamiento.js.
@@ -14,7 +15,7 @@
 export const MAXIMO_RECIENTES = 12;
 
 export function preferenciasVacias() {
-  return { material: null, recientes: [], usos: {}, boqueta: null, tablaCompleta: false, ver3d: null };
+  return { material: null, recientes: [], usos: {}, boqueta: null, tablaCompleta: false, ver3d: null, imanCm: null };
 }
 
 const CAMPOS_MATERIAL = ['materialId', 'calibreId', 'terminacion', 'colorId', 'ladoPintura'];

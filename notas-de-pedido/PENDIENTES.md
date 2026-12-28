@@ -216,6 +216,9 @@ Detalle, fuentes y mediciones en `docs/CAMBIOS.md` (etapas D y E) y `docs/DIAGNO
 | 140 | **[SUPUESTO] Vista cortada del 3D** (pedido del 09/12/2026): se corta un plegado cuando mide más de 8 veces el lado mayor de su perfil; se ve 1,5 veces el perfil (mínimo 15 cm) alrededor de cada punta, boqueta, corte y unión del empalme. Se apaga con el botón "Vista cortada" (Alt+V) | `logica/vistaCortada.js` → `VISTA_CORTADA_POR_DEFECTO` (o `config.json` → `vistaCortada`) |
 | 137 | **Códigos PROVISORIOS** hasta que llegue la lista de la empresa: la tabla por material, espesor, terminación y banda (`CG05P40`…) es de ejemplo, y los productos sin código tienen uno `TMP-12345` fijo y distinto. La nota y la hoja lo avisan en una línea. **Pasar la lista real** | `datos/codigos.json`, `catalogo.json`, `config.json` → `codigosProvisorios` |
 | 136 | Los **logos** de HIPER y G-TEC se tomaron de sus sitios web: si hay archivos en mejor calidad, reemplazar los de `recursos/` | `recursos/logo-hiper.png`, `recursos/logo-gtec.png` |
+| 141 | **[SUPUESTO] Tablero de trabajos especiales:** cada cuadradito vale 5 cm al empezar (se cambia arriba del dibujo y vale para ese dibujo). Las medidas trazadas se miden a esa escala y se pueden escribir encima | `src/logica/tablero.js` → `ESCALA_POR_DEFECTO_CM` |
+| 142 | **[A CONFIRMAR] Formas para empezar** (caja, bandeja, tapa, caño, embudo, de cuadrado a redondo, L, U, Z, codo): son figuras geométricas generales, no productos, y vienen con las medidas en "?". Decir **qué otras formas piden seguido** para sumarlas | `src/logica/tablero.js` → `FORMAS` |
+| 143 | **[SUPUESTO] Medidas en "?" sin completar:** el tablero las cuenta y las señala, pero deja guardar (el trabajo puede salir "según muestra"). Definir si hay que impedirlo | `src/pantallas/croquis.js` |
 
 ## G. Para cuando se pase a Google (Apps Script)
 
