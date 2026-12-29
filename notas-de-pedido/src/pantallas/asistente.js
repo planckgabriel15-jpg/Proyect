@@ -16,7 +16,7 @@ import { svgDelPerfil } from '../vistas2d/perfilSvg.js';
 import { svgCorteLaser } from '../vistas2d/corteLaserSvg.js';
 import { svgDeEspecial, svgMiniaturaEspecial } from '../vistas2d/especialSvg.js';
 import { crearPizarra } from './pizarraPerfil.js';
-import { desarrolloDibujado, medidasSinCompletar } from '../logica/tablero.js';
+import { desarrolloDibujado, validarCroquis } from '../logica/tablero.js';
 import { cargar3d } from '../vistas3d/cargar3d.js';
 import { calcularRenglon } from '../logica/calculoRenglon.js';
 import { leerNumero, formatearNumero, formatearCorto, numeroOTexto, textoDeCantidad } from '../logica/numeros.js';
@@ -184,11 +184,18 @@ export function abrirAsistente(opciones) {
     if (paso === 1) return; // en el paso 1 se avanza tocando una tarjeta
     // Ficha: se agrega a la nota. Si falta algo se agrega igual (queda marcado en la nota y no deja emitir):
     // lo que falta ya está señalado al lado de cada campo, sin cartel que frene.
-    // Excepción (área comercial, 09/12/2026): una canaleta con tapas o boquetas NO se agrega sin elegir el
+    // Dos excepciones. Una (área comercial, 09/12/2026): una canaleta con tapas o boquetas NO se agrega sin elegir el
     // frente, porque el operario se ubica con él para saber cuál es la izquierda y cuál la derecha.
     if (validarFrente(borrador).length) {
       mostrarAviso('Antes de agregar la pieza elegí de qué lado del dibujo está el FRENTE de la canaleta (lleva tapas o boquetas).', 'error', 6);
       irAlCampo('frente');
+      return;
+    }
+    // La otra (área comercial, 29/12/2026): un dibujo con medidas sin completar. Se abre en la primera que falta.
+    const [faltaEnDibujo] = validarCroquis(borrador.croquis);
+    if (faltaEnDibujo) {
+      mostrarAviso(`${faltaEnDibujo.mensaje}: completalas para agregar la pieza.`, 'error', 6);
+      abrirTablero({ completar: true });
       return;
     }
     resultado = calcularRenglon(borrador, datos);
@@ -526,8 +533,9 @@ export function abrirAsistente(opciones) {
   }
 
   /** Abre el tablero de dibujo con lo que ya tenga la pieza. */
-  function abrirTablero() {
+  function abrirTablero({ completar = false } = {}) {
     abrirCroquis({
+      completar,
       croquis: borrador.croquis,
       titulo: borrador.parametros?.descripcion || buscarPlantilla(datos.catalogo, borrador.plantillaId)?.nombre || 'trabajo especial',
       alGuardar: (nuevo) => { borrador.croquis = nuevo; refrescarCroquis(); },
@@ -543,17 +551,15 @@ export function abrirAsistente(opciones) {
   function seccionCroquis() {
     const plantilla = buscarPlantilla(datos.catalogo, borrador.plantillaId);
     const dibujado = tieneCroquis(borrador);
-    const faltan = medidasSinCompletar(borrador.croquis);
     // La suma del plegado dibujado sirve de desarrollo: se ofrece, no se carga sola.
     const suma = (plantilla?.parametros || []).some((d) => d.id === 'desarrolloCm') ? desarrolloDibujado(borrador.croquis) : null;
     const ofrecer = suma && leerNumero(borrador.parametros.desarrolloCm) !== suma;
-    return h('section', { class: 'panel-croquis', 'data-seccion': 'croquis' },
+    return h('section', { class: 'panel-croquis', 'data-seccion': 'croquis', 'data-campo': 'croquis' },
       h('h3', {}, 'Dibujo del trabajo'),
       h('button', { type: 'button', class: `croquis-tapa${dibujado ? ' dibujado' : ''}`, 'data-accion': 'abrir-tablero', onclick: () => abrirTablero(), 'aria-label': dibujado ? 'Corregir el dibujo' : 'Dibujar el trabajo' },
         dibujado
           ? h('span', { class: 'croquis-vista', html: svgDelCroquis(borrador.croquis, { ancho: 560, recortar: true }) })
           : h('span', { class: 'croquis-vacio' }, h('strong', {}, 'Tocá acá para dibujar'), h('span', {}, 'Con formas ya armadas, líneas, medidas y textos. Se imprime en la nota.'))),
-      faltan ? h('p', { class: 'aviso-caja' }, faltan === 1 ? 'Queda 1 medida sin completar en el dibujo.' : `Quedan ${faltan} medidas sin completar en el dibujo.`) : null,
       ofrecer ? h('p', { class: 'aviso-caja oferta-desarrollo' }, `El plegado que dibujaste suma ${formatearCorto(suma, 1)} cm. `, h('button', {
         type: 'button', class: 'boton chico principal', 'data-accion': 'usar-desarrollo',
         onclick: () => { borrador.parametros.desarrolloCm = suma; refrescarCamposPaso2(); refrescarCroquis(); },
@@ -900,7 +906,7 @@ export function abrirAsistente(opciones) {
       errores.length > 4 ? h('li', {}, `… y ${errores.length - 4} más`) : null) : null;
     panelResultados.replaceChildren(linea, faltan || '', detalle);
     botonSiguiente.classList.toggle('con-faltantes', errores.length > 0);
-    botonSiguiente.title = errores.length ? 'Se puede agregar igual, pero la nota no se va a poder emitir hasta corregirlo' : '';
+    botonSiguiente.title = validarCroquis(borrador.croquis).length ? 'Completá las medidas del dibujo para agregar la pieza' : errores.length ? 'Se puede agregar igual, pero la nota no se va a poder emitir hasta corregirlo' : '';
   }
 
   /** Marca cada campo con su error, al lado (y lo desmarca cuando se corrige). */

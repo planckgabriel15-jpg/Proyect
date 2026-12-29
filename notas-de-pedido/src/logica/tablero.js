@@ -38,9 +38,21 @@ export function textoDeCota(trazo, croquis) {
   return trazo.auto ? formatearCorto(medirEnCm(trazo.puntos[0], trazo.puntos[1], escalaDe(croquis)), 1) : String(trazo.texto ?? '');
 }
 
-/** Cuántas medidas quedaron en "?" (formas para empezar sin completar). */
+/** ¿Es una medida sin completar? (en "?" o en blanco) */
+function esCotaSinMedida(t) {
+  return t.tipo === 'cota' && !t.auto && ['', SIN_MEDIDA].includes(String(t.texto ?? '').trim());
+}
+
+/** Cuántas medidas quedaron sin completar. */
 export function medidasSinCompletar(croquis) {
-  return (croquis?.trazos || []).filter((t) => t.tipo === 'cota' && !t.auto && String(t.texto ?? '').trim() === SIN_MEDIDA).length;
+  return (croquis?.trazos || []).filter(esCotaSinMedida).length;
+}
+
+/** Decisión del área comercial (29/12/2026): con medidas sin completar la pieza no se agrega ni la nota se emite. */
+export function validarCroquis(croquis) {
+  const faltan = medidasSinCompletar(croquis);
+  if (!faltan) return [];
+  return [{ nivel: 'error', campo: 'croquis', mensaje: faltan === 1 ? 'Falta 1 medida en el dibujo' : `Faltan ${faltan} medidas en el dibujo` }];
 }
 
 /**
@@ -355,10 +367,9 @@ export function ponerForma(trazos, idForma, centro) {
 
 /** La próxima medida en "?" (primero las de lo elegido), para cargarlas de corrido con Enter. */
 export function proximaSinMedida(trazos, desde = -1) {
-  const falta = (t) => t.tipo === 'cota' && !t.auto && String(t.texto ?? '').trim() === SIN_MEDIDA;
   for (let k = 1; k <= trazos.length; k++) {
     const i = (desde + k) % trazos.length;
-    if (falta(trazos[i])) return i;
+    if (esCotaSinMedida(trazos[i])) return i;
   }
   return -1;
 }

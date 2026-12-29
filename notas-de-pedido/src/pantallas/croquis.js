@@ -55,9 +55,10 @@ function miniaturaDeForma(forma) {
 
 /**
  * Abre el tablero encima de todo.
- * @param {{croquis?: object, titulo?: string, alGuardar: (croquis|null) => void}} opciones
+ * @param {{croquis?: object, titulo?: string, alGuardar: (croquis|null) => void, exigirMedidas?: boolean, completar?: boolean}} opciones
+ *   exigirMedidas = no guarda con medidas sin completar (la pieza ya está en la nota); completar = arranca en la primera que falta
  */
-export function abrirCroquis({ croquis, titulo = 'Trabajo especial', alGuardar }) {
+export function abrirCroquis({ croquis, titulo = 'Trabajo especial', alGuardar, exigirMedidas = false, completar = false }) {
   const inicial = limpiarCroquis(croquis);
   let dibujo = { ...copiar(inicial), escalaCm: escalaDe(inicial) };
   let herramienta = dibujo.trazos.length ? 'elegir' : 'linea';
@@ -428,7 +429,9 @@ export function abrirCroquis({ croquis, titulo = 'Trabajo especial', alGuardar }
     cerrarEscritura(true);
     if (enCurso?.tipo === 'plegado') terminarPlegado();
     const faltan = medidasSinCompletar(dibujo);
-    if (faltan && !confirmar(`${faltan === 1 ? 'Queda 1 medida' : `Quedan ${faltan} medidas`} en "?". ¿Guardar igual?`)) {
+    const quedan = faltan === 1 ? 'Queda 1 medida' : `Quedan ${faltan} medidas`;
+    if (faltan && exigirMedidas) mostrarAviso(`${quedan} sin completar: hacen falta para guardar el dibujo.`, 'error', 6);
+    if (faltan && (exigirMedidas || !confirmar(`${quedan} sin completar. Podés guardar el dibujo, pero no agregar la pieza a la nota hasta completarlas. ¿Guardar igual?`))) {
       dibujar();
       escribir(proximaSinMedida(dibujo.trazos));
       return;
@@ -500,5 +503,6 @@ export function abrirCroquis({ croquis, titulo = 'Trabajo especial', alGuardar }
   function cerrar() { quitarAtajos(); escritura = null; raiz.remove(); }
 
   usar(herramienta);
+  if (completar && medidasSinCompletar(dibujo)) escribir(proximaSinMedida(dibujo.trazos));
   return { cerrar };
 }

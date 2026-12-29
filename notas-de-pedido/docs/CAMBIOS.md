@@ -503,3 +503,10 @@ Pruebas: 196 pasan (189 de antes, 5 adaptadas —el detalle de la canaleta empie
   → en los plegados todo se puede hacer también desde la tabla o tocando una medida y escribiéndola.
 
 Pruebas: 212 pasan (196 de antes y 16 nuevas, `tests/dibujar-sobre-el-programa.test.js`).
+
+### Respuesta del 29/12/2026: "Exigir las medidas"
+
+| # | Qué se hizo | Cómo se verificó |
+|---|---|---|
+| I6 | Un dibujo con medidas en "?" o en blanco **no se puede agregar a la nota** (`validarCroquis`): "Agregar a la nota" abre el tablero en la primera que falta. Desde la nota, "Corregir dibujo" no guarda hasta completarlas. En la ficha se puede guardar a medias para no perder el dibujo. Un borrador guardado antes queda marcado "Falta" y no se emite. Sin dibujo no se exige nada. Es la segunda excepción a "la pieza se agrega aunque falte algo" (la otra es el frente, H5) | 1 prueba nueva (213 en total) y en el navegador, 1366 px y 390 px |
+| I7 | Los avisos flotantes quedaban debajo del tablero, y en el celular tapaban "Guardar": ahora van arriba y dejan tocar lo de abajo | Navegador, 390 px |

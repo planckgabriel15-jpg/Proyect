@@ -393,7 +393,7 @@ export async function pantallaNota(contenedor, notaId) {
   /** El tablero directo desde la nota, sin pasar por la ficha. */
   function dibujarRenglon(renglon, titulo) {
     abrirCroquis({
-      croquis: renglon.croquis, titulo,
+      croquis: renglon.croquis, titulo, exigirMedidas: true,
       alGuardar: (nuevo) => { renglon.croquis = nuevo; marcarCambio(); guardar(); dibujarRenglones(); },
     });
   }

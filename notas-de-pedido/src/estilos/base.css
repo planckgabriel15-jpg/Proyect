@@ -150,7 +150,11 @@ textarea { width: 100%; }
 .estado-guardado { display: block; margin-top: .25rem; }
 
 /* ---------- avisos flotantes ---------- */
-#avisos-flotantes { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); z-index: 1000; display: flex; flex-direction: column; gap: .4rem; width: min(560px, calc(100% - 2rem)); }
+#avisos-flotantes { position: fixed; bottom: 1rem; left: 50%; transform: translateX(-50%); z-index: 2100; display: flex; flex-direction: column; gap: .4rem; width: min(560px, calc(100% - 2rem)); }
+/* Un aviso no frena el trabajo: deja tocar lo que hay debajo. Con el tablero abierto va arriba, lejos de "Guardar". */
+#avisos-flotantes { pointer-events: none; }
+#avisos-flotantes button, #avisos-flotantes a { pointer-events: auto; }
+body:has(.croquis-ventana) #avisos-flotantes { bottom: auto; top: .5rem; }
 .aviso-flotante { padding: .7rem 1rem; border-radius: var(--radio); background: #222; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,.3); }
 .aviso-ok { background: var(--ok); }
 .aviso-error { background: var(--peligro); }

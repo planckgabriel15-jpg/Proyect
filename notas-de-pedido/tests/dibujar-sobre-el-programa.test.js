@@ -6,7 +6,7 @@ import { datosCompletos } from './ayudante.js';
 import { moverVertice, trazarTramo, invertirPliegue, puntaLibre } from '../src/logica/pizarra.js';
 import { calcularGeometria } from '../src/logica/geometria.js';
 import { calcularDesarrollo } from '../src/logica/desarrollo.js';
-import { validarTramos } from '../src/logica/validaciones.js';
+import { validarTramos, validarNota } from '../src/logica/validaciones.js';
 import { crearRenglonDesdePlantilla } from '../src/logica/renglones.js';
 import { calcularRenglon } from '../src/logica/calculoRenglon.js';
 import { comoSeDibuja, pideDibujo, tieneCroquis } from '../src/logica/dibujo.js';
@@ -15,7 +15,7 @@ import { encuadrePerfil, svgDelPerfil } from '../src/vistas2d/perfilSvg.js';
 import { svgDelCroquis, limpiarCroquis } from '../src/vistas2d/croquisSvg.js';
 import {
   FORMAS, ponerForma, ponerPlegado, medidasSinCompletar, desarrolloDibujado, textoDeCota, imanarEnTablero, trazoEnPunto,
-  indicesDelGrupo, moverTrazos, estirarTrazos, girarTrazos, duplicarTrazos, desagrupar, cajaDe,
+  indicesDelGrupo, proximaSinMedida, moverTrazos, estirarTrazos, girarTrazos, duplicarTrazos, desagrupar, cajaDe,
 } from '../src/logica/tablero.js';
 
 const datos = datosCompletos();
@@ -185,10 +185,36 @@ test('croquis guardado antes de este cambio se sigue viendo igual; lo raro se de
   assert.deepEqual(raro.trazos, [{ tipo: 'linea', puntos: [[1, 1], [2, 2]] }]);
 });
 
+// ---------- medidas obligatorias ----------
+
+const completa = (trazos) => trazos.map((t) => (t.tipo === 'cota' && !t.auto ? { ...t, texto: '40' } : t));
+
+test('con una medida sin completar el renglón tiene error y la nota no se puede emitir', () => {
+  const plantilla = catalogo.plantillas.find((p) => p.id === 'trabajo_especial');
+  const renglon = crearRenglonDesdePlantilla(plantilla, config);
+  Object.assign(renglon.parametros, { descripcion: 'caja', desarrolloCm: 40 });
+  const { trazos } = ponerForma([], 'caja', [400, 250]);
+  const nota = { cliente: 'X', factura: '1', sucursalId: datos.sucursales[0].id, vendedorId: datos.vendedores[0].id, renglones: [renglon] };
+  const delDibujo = () => calcularRenglon(renglon, datos).problemas.filter((p) => p.campo === 'croquis').map((p) => p.mensaje);
+  const deLaNota = () => validarNota(nota, [calcularRenglon(renglon, datos)]).errores.some((e) => e.includes('en el dibujo'));
+
+  renglon.croquis = { trazos };
+  assert.deepEqual(delDibujo(), ['Faltan 3 medidas en el dibujo']);
+  assert.ok(deLaNota());
+  renglon.croquis = { trazos: completa(trazos).map((t, i, l) => (i === l.findIndex((x) => x.tipo === 'cota') ? { ...t, texto: ' ' } : t)) };
+  assert.deepEqual(delDibujo(), ['Falta 1 medida en el dibujo'], 'en blanco también falta');
+  assert.ok(proximaSinMedida(renglon.croquis.trazos) >= 0);
+  renglon.croquis = { trazos: completa(trazos) };
+  assert.deepEqual(delDibujo(), []);
+  assert.ok(!deLaNota());
+  renglon.croquis = null; // sin dibujo no se exige nada
+  assert.deepEqual(delDibujo(), []);
+});
+
 // ---------- todo lo especial se dibuja ----------
 
 test('TODAS las piezas del catálogo aceptan un dibujo y sale en la hoja impresa', () => {
-  const croquis = { ancho: 800, alto: 500, trazos: ponerForma([], 'caja', [400, 250]).trazos };
+  const croquis = { ancho: 800, alto: 500, trazos: completa(ponerForma([], 'caja', [400, 250]).trazos) };
   const renglones = catalogo.plantillas.map((p) => ({ ...crearRenglonDesdePlantilla(p, config), croquis }));
   assert.ok(renglones.every(tieneCroquis));
   const hoja = armarHoja({ id: 'n', numero: 1, fecha: '2026-12-28T10:00:00', cliente: 'X', factura: '1', sucursalId: datos.sucursales[0].id, vendedorId: datos.vendedores[0].id, renglones }, datos);

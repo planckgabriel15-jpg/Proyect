@@ -15,6 +15,7 @@ import { armarDescripcion } from './descripcion.js';
 import { buscarPlantilla } from './renglones.js';
 import { armarCodigoGenerico } from './codigoGenerico.js';
 import { validarAccesorios, normalizarBoqueta, nombreDeBoqueta, perfilDeTapa, TIPOS_BOQUETA, tipoDeTapa } from './accesoriosCanaleta.js';
+import { validarCroquis } from './tablero.js';
 import { validarCortes } from './cortes.js';
 import { tramosDeChapa, validarEmpalme, textoEmpalme } from './empalme.js';
 import { tienePendiente, calcularPendiente, validarPendiente } from './pendiente.js';
@@ -124,6 +125,9 @@ export function calcularRenglon(renglon, datos) {
   if (renglon.cortes?.length) {
     agregar(validarCortes(renglon, config));
   }
+
+  // ---- 2d) Dibujo del trabajo: todas sus medidas completas ----
+  agregar(validarCroquis(renglon.croquis));
 
   // ---- 3) Material, calibre, color, cantidad ----
   agregar(validarMaterialYCantidad(renglon, materiales, config));
