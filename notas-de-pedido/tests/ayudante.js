@@ -20,6 +20,7 @@ export function datosCompletos() {
     grupo: leerDatos('empresas.json'),
     sucursales: leerDatos('sucursales.json').sucursales,
     vendedores: leerDatos('vendedores.json').vendedores,
+    stock: leerDatos('stock.json'),
   };
 }
 

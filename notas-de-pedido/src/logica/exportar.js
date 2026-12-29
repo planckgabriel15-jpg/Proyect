@@ -45,7 +45,8 @@ export function leerCsvParametros(texto) {
   return { valores, errores };
 }
 
-function dividir(linea, separador) {
+/** Parte una línea de CSV respetando las comillas. */
+export function dividir(linea, separador) {
   const partes = [];
   let actual = '';
   let comillas = false;

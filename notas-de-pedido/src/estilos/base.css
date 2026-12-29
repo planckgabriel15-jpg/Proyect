@@ -765,3 +765,35 @@ details.plegable h3 { display: none; } /* el título ya está en el resumen */
 /* Plegado con corte láser: orden de producción para láser. */
 .caja-laser { border-color: #b36b00; background: #fff6e5; display: flex; flex-direction: column; gap: .3rem; margin-top: .5rem; }
 .linea-laser { font-size: .9rem; color: #7a4a00; }
+
+/* ---------- Stock (cortes láser, chapas y recortes) ---------- */
+.tabla-stock td.numero, .tabla-movimientos td.numero { text-align: right; font-variant-numeric: tabular-nums; }
+.tabla-stock { min-width: 760px; }
+.tabla-stock th, .tabla-stock td { overflow-wrap: normal; word-break: normal; }
+.tabla-stock > * > tr > :first-child { min-width: 9.5rem; }
+.tabla-stock .texto-chico { max-width: 24rem; }
+@media (max-width: 700px) {
+  /* En el celular la tabla se desliza de costado y el nombre queda fijo. */
+  .tabla-stock > * > tr:not(.fila-detalle) > :first-child { position: sticky; left: 0; z-index: 1; background: var(--fondo); box-shadow: 1px 0 0 var(--borde-suave); }
+  .tabla-stock > thead > tr > :first-child, .tabla-stock > tbody > .fila-abierta > :first-child { background: var(--fondo-suave) !important; }
+  .detalle-stock { max-width: calc(100vw - 3rem); position: sticky; left: 0; }
+}
+.fila-abierta td { border-bottom: none; background: var(--fondo-suave); }
+.fila-detalle > td { background: var(--fondo-suave); }
+.detalle-stock { padding: .25rem 0 .75rem; }
+.etiqueta-estado.stock-mal { background: var(--peligro); border-color: var(--peligro); color: #fff; }
+.etiqueta-estado.stock-aviso { background: var(--aviso-fondo); border-color: var(--aviso); }
+.etiqueta-estado.stock-bien { border-color: var(--ok); }
+.etiqueta-estado.stock-nada { border-style: dashed; font-weight: 400; }
+.tabla-stock .etiqueta-estado { white-space: nowrap; }
+.stock-alcanza { color: var(--ok); }
+.stock-falta { color: var(--peligro); }
+.panel-stock ul { margin: .5rem 0 .5rem 1.2rem; padding: 0; }
+.panel-stock > summary { font-weight: 700; cursor: pointer; }
+.fila-recibir { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .35rem 0; }
+.fila-recibir > span:first-child { flex: 1 1 14rem; }
+.tabla-parametros { max-width: 46rem; }
+.hoja-corte .titulo-corte { border-bottom: 2px solid #000; margin-bottom: .75rem; }
+.hoja-corte .titulo-corte h1 { margin: 0; }
+.hoja-corte section { margin-bottom: 1rem; }
+.lista-guardar { padding-left: 1.2rem; }

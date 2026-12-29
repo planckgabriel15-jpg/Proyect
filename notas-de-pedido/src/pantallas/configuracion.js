@@ -245,7 +245,7 @@ function seccionDatos(cuerpo) {
       h('button', {
         type: 'button', class: 'boton peligro',
         onclick: async () => {
-          if (!confirmar('¿Borrar TODAS las notas y los contadores de este navegador? No se puede deshacer.')) return;
+          if (!confirmar('¿Borrar TODAS las notas, los contadores y el stock de este navegador? No se puede deshacer.')) return;
           if (!confirmar('¿Seguro? Se pierden todas las notas guardadas acá.')) return;
           await almacenamiento.borrarNotasYContadores();
           mostrarAviso('Notas y contadores borrados', 'ok');

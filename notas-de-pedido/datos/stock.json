@@ -1,0 +1,37 @@
+{
+  "_leeme": "Stock de cortes láser, chapas y recortes. Familias y clases ABC: informe del depósito de Abasto (23/10/2026, sección 1.2 y LAM-01). Las CANTIDADES no están acá: se cuentan en la pantalla Stock y quedan en el navegador. Lo que dice SUPUESTO está en PENDIENTES.md.",
+  "plantasConStock": ["taller_abasto"],
+  "_plantasConStock": "SUPUESTO: el stock de chapa que lleva el programa es el del taller de Abasto. Lo que se fabrica en otra planta del grupo no lo descuenta.",
+  "familias": [
+    { "id": "codos", "nombre": "Codos", "clase": "A", "plantillas": ["h_codo_soldado_45", "h_codo_soldado_90", "codo_rectangular"] },
+    { "id": "tapas", "nombre": "Tapas, tapas con boqueta y tapitas", "clase": "A", "plantillas": ["h_tapa_hiper", "h_tapa_americana", "h_tapa_moldura", "h_tapa_rectangular", "h_tapa_con_boqueta_hiper", "h_tapa_con_boqueta_americana", "h_tapa_con_boqueta_moldura", "h_tapa_con_boqueta_rectangular", "tapa_suelta"] },
+    { "id": "grampas", "nombre": "Grampas", "clase": "B", "plantillas": ["grampa_plana"] },
+    { "id": "embudos", "nombre": "Embudos", "clase": "B", "plantillas": ["embudo_colector_moldura"] },
+    { "id": "boquetas", "nombre": "Boquetas, caños, troneras, adaptadores y cucharas", "clase": "B", "plantillas": ["boqueta_suelta", "tronera", "cano", "h_canos_rectangulares", "h_cuchara_aljibe"] },
+    { "id": "intermedias", "nombre": "Intermedias", "clase": "C", "plantillas": ["h_intermedia_1_2_cana", "h_intermedia_americana"] },
+    { "id": "esquineros", "nombre": "Esquineros y rinconeros", "clase": "C", "plantillas": ["h_esquinero_1_2_cana", "h_esquinero_moldura", "h_rinconero_1_2_cana", "h_rinconero_americana"] },
+    { "id": "ramales", "nombre": "Ramales", "clase": "C", "plantillas": ["ramal"] }
+  ],
+  "_familias": "A CONFIRMAR: qué producto del catálogo corresponde a cada familia del depósito. Se eligió por el nombre.",
+  "recortes": {
+    "anchoMinimoCm": 10,
+    "largoMinimoCm": 30,
+    "permitirGirar": true,
+    "maximoPiezasPorPlan": 2000,
+    "_recortes": "SUPUESTO: desde 10 × 30 cm un sobrante se guarda como recorte (10 cm es la banda más chica, D10); más chico es desperdicio. Se puede girar la pieza sobre el recorte."
+  },
+  "demanda": {
+    "semanasMaximo": 26,
+    "semanasMinimo": 4,
+    "semanasFirme": 12,
+    "_demanda": "SUPUESTO: con menos de 4 semanas de historia no se calcula nada; de 4 a 11 el resultado es provisorio; desde 12 es firme. Se miran las últimas 26.",
+    "nivelServicio": { "A": 0.95, "B": 0.9, "C": 0.85 },
+    "semanasEntreEnvios": { "A": 1, "B": 2, "C": 4 },
+    "_politica": "SUPUESTO: nivel de servicio y cada cuánto se repone según la clase. Se cambia en Stock → Parámetros.",
+    "plazoLaserDiasHabiles": 5,
+    "_plazoLaserDiasHabiles": "Confirmado por el área comercial (09/12/2026): el láser tarda 5 días hábiles.",
+    "plazoChapaDiasHabiles": null,
+    "_plazoChapaDiasHabiles": "A CONFIRMAR: cuánto tarda el proveedor de chapa. Sin este dato no se calcula el stock de seguridad de chapa.",
+    "claseChapa": "A"
+  }
+}

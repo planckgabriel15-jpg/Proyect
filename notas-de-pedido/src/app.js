@@ -5,6 +5,7 @@
 //   #inicio · #ingreso · #nota/<id> · #nota/nueva · #nota/repetir-<id> · #imprimir/<id>[/imprimir]
 //   #orden-laser/<id> (orden de producción para láser de una nota)
 //   #produccion[/<pestaña>] · #operario[/<id>] · #hoja-ruta/<operario|lote>/<id>/<día>
+//   #stock[/<pestaña>] (cortes láser, chapas, recortes, pedido al láser) · #hoja-corte/<notaId> · #pedido-laser/<pedidoId>
 //   #configuracion
 // Roles (sesión): comercial (carga notas), jefe de producción y operario.
 // =============================================================
@@ -22,6 +23,8 @@ import { pantallaProduccion } from './pantallas/produccion.js';
 import { pantallaConfiguracion } from './pantallas/configuracion.js';
 import { pantallaOperario } from './pantallas/operario.js';
 import { pantallaHojaRuta } from './pantallas/hojaRuta.js';
+import { pantallaStock } from './pantallas/stock.js';
+import { pantallaHojaCorte, pantallaPedidoLaser } from './pantallas/hojaCorte.js';
 import { mostrarAyudaAtajos } from './pantallas/atajos.js';
 
 const principal = document.getElementById('principal');
@@ -43,8 +46,8 @@ function dibujarMenu(rutaActual) {
   const enlace = (ruta, texto) => h('a', { href: ruta, class: rutaActual === ruta ? 'activo' : '' }, texto);
   const empresa = empresaActual();
   aplicarColoresDeMarca(empresa);
-  let enlaces = [enlace('#inicio', 'Inicio'), enlace('#produccion', 'Producción'), enlace('#configuracion', 'Configuración')];
-  if (rol === 'jefe') enlaces = [enlace('#produccion', 'Producción'), enlace('#operario', 'Vista operario'), enlace('#configuracion', 'Configuración')];
+  let enlaces = [enlace('#inicio', 'Inicio'), enlace('#produccion', 'Producción'), enlace('#stock', 'Stock'), enlace('#configuracion', 'Configuración')];
+  if (rol === 'jefe') enlaces = [enlace('#produccion', 'Producción'), enlace('#stock', 'Stock'), enlace('#operario', 'Vista operario'), enlace('#configuracion', 'Configuración')];
   if (rol === 'operario') enlaces = [enlace('#operario', 'Mis trabajos')];
   menu.replaceChildren(
     h('a', { href: '#inicio', class: 'marca' },
@@ -90,6 +93,9 @@ async function mostrarPantalla() {
     else if (ruta === '#produccion') limpiarPantallaAnterior = await pantallaProduccion(principal, parametro);
     else if (ruta === '#operario') limpiarPantallaAnterior = await pantallaOperario(principal, parametro);
     else if (ruta === '#hoja-ruta') limpiarPantallaAnterior = await pantallaHojaRuta(principal, parametro, resto[0], resto[1]);
+    else if (ruta === '#stock') limpiarPantallaAnterior = await pantallaStock(principal, parametro);
+    else if (ruta === '#hoja-corte') limpiarPantallaAnterior = await pantallaHojaCorte(principal, parametro);
+    else if (ruta === '#pedido-laser') limpiarPantallaAnterior = await pantallaPedidoLaser(principal, parametro);
     else if (ruta === '#configuracion') limpiarPantallaAnterior = await pantallaConfiguracion(principal);
     else limpiarPantallaAnterior = await pantallaInicio(principal);
   } catch (error) {
@@ -104,6 +110,8 @@ async function arrancar() {
     estado.sesion = await almacenamiento.leerSesion();
     // Notas guardadas con versiones anteriores: se completan una sola vez (ver almacenamiento.migrarDatos).
     await almacenamiento.migrarDatos(estado.datos);
+    // Desde hoy cada nota emitida descuenta stock. Si esto falla, el programa sigue andando.
+    await almacenamiento.leerStock(estado.datos).catch((error) => console.error('Stock:', error));
   } catch (error) {
     principal.replaceChildren(h('div', { class: 'aviso-caja error-caja' },
       `No se pudieron cargar los datos: ${error.message}. ¿Abriste la página con un servidor? (ver README.md)`));

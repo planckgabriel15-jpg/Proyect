@@ -50,6 +50,7 @@ export async function pantallaImpresion(contenedor, notaId, imprimirYa = false) 
     h('button', { type: 'button', class: 'boton grande principal', onclick: () => window.print() }, 'Imprimir / Guardar PDF', etiquetaAtajo('Ctrl+P')),
     // Con piezas con corte láser: la orden de producción para láser, para imprimir y mandar.
     hoja.ordenLaser ? h('a', { href: `#orden-laser/${nota.id}`, class: 'boton principal' }, 'Orden de producción para láser') : null,
+    hoja.emitida && !nota.demo ? h('a', { href: `#hoja-corte/${nota.id}`, class: 'boton', title: 'Qué recortes y chapas usar, y qué sacar del depósito' }, 'Hoja de corte') : null,
     hoja.emitida ? h('a', { href: `#nota/repetir-${nota.id}`, class: 'boton', title: 'Nota nueva con el mismo cliente y las mismas piezas' }, 'Repetir esta nota')
       : h('a', { href: `#nota/${nota.id}`, class: 'boton' }, 'Seguir editando'),
     h('span', { class: 'texto-chico' }, 'Para PDF: en la ventana de impresión elegí "Guardar como PDF". Recomendado: Chrome o Edge.'));

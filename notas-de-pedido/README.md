@@ -149,6 +149,8 @@ src/pantallas/
   contextoProduccion.js        junta notas, registros, lotes y tiempos para esas pestañas
   operario.js                  trabajos del día del operario (HECHA, iniciar, pausar)
   hojaRuta.js                  hoja de ruta imprimible por operario o lote
+  stock.js, panelStock.js      stock de cortes láser, chapas y recortes; aviso del depósito dentro de la nota
+  hojaCorte.js                 hoja de corte de una nota y pedido al láser, imprimibles
   configuracion.js             sucursales, último número, importar códigos, copias de seguridad
   util.js, estado.js           herramientas chicas y datos compartidos
 src/vistas2d/
@@ -219,6 +221,7 @@ docs/ESPECIFICACION.md         la especificación original
 | Agregar una sucursal a una empresa | `sucursales.json` | copiar una línea, cambiar `id`, `nombre`, `letra` y poner el `empresaId` (`abasto`, `hiper` o `gtec`) |
 | Agregar una planta | `empresas.json` y `produccion.json` | una línea en `plantas`; después, sus máquinas y operarios con `"planta": "<id>"` |
 | Decir qué empresa vende un producto | `catalogo.json` | `empresas` de la plantilla: `["abasto"]`, `["hiper", "abasto"]`… Vacío (`[]`) = lo venden las tres |
+| Stock: familias, recorte mínimo, nivel de servicio, plazos | `stock.json` | Cada dato tiene su explicación al lado |
 | Decir dónde se hace un producto | `catalogo.json` | `fabricaEn`: `taller_abasto`, `planta_hiper`, `planta_gtec`, `"tercero"` (otra marca) o `null` (la planta de quien vende). `abastecimiento`: `"stock"` (sale de depósito) o `"a_pedido"` (se fabrica para la nota) |
 | Cargar el código de facturación de un producto relevado | `catalogo.json` | agregar `"codigo": "…"` en la plantilla o, si tiene modelos, en cada opción de `variante`. Con código cargado deja de salir "código pendiente" |
 | Agregar un modelo a un producto de catálogo | `catalogo.json` | en el parámetro `variante` de la plantilla, copiar una opción (`valor` y `etiqueta` iguales) |
@@ -307,6 +310,20 @@ El comercial ve el Tablero (para saber cuándo está lista una nota) y las notas
 **Editar los parámetros de tiempos:** Producción → Parámetros de tiempos. Cada fila tiene el valor, la unidad, el estado (DATO, [SUPUESTO] o [A VALIDAR]) y la fuente; arriba se ve cómo cambia el ejemplo EJ1 de la planilla. "Guardar cambios" los aplica a todos los tiempos; "Volver a los valores del estudio" los descarta. Para traer los valores de la planilla de Google: hoja PARAMETROS_API → Archivo → Descargar → CSV → "Importar CSV de PARAMETROS_API". Para regenerar todo el archivo desde la planilla (también actividades, materiales, pliegues y detalles): `python3 -I herramientas/importar-modelo-mtm.py "Modelo MTM Zinguería.xlsx"`.
 
 **Recalibrar:** los tiempos son estimaciones hasta cronometrar en planta. En Parámetros → "Recalibración con lo real" se ve el desvío de cada nota terminada (semáforo ±5 % / ±10 %) y la eficiencia observada, que se puede cargar como `p_eficiencia`. Orden recomendado (informe MTM, secciones 11 y 13): primero revisar si el método real coincide con el modelado; después cronometrar y cargar los parámetros [A VALIDAR] que más pesan (setup de plegadora y guillotina, ciclo por golpe, umbral de dos operarios, detalles); con 30 notas o más, ajustar por regresión. Conviene usar los tiempos del cronómetro: los de la casilla HECHA sola incluyen esperas.
+
+---
+
+### Stock
+
+Menú **Stock**. Lo carga el jefe de producción; el comercial solo mira.
+
+1. **Primera vez:** Cortes láser → **Importar una planilla (CSV)**, o "Contar / editar" en cada pieza. En **Chapas** y **Recortes** se carga lo que hay hoy. Lo que no se contó dice "Sin contar".
+2. **Al emitir una nota** se descuentan solos los cortes láser y las chapas. Primero se usan los recortes de la misma chapa. El botón **Hoja de corte**, en la nota impresa, dice de dónde cortar cada tira y qué recortes guardar con su número.
+3. Si el recorte no está: **No está o no sirve** en la hoja de corte, y se arma otro plan.
+4. Si una tapa o boqueta de una nota ya existe en el depósito con otro nombre: abrila en Cortes láser y tocá **Es la misma**.
+5. **Pedido al láser** dice cada cuánto y cuántas piezas mandar. Al llegar: **Llegó: cargar lo recibido**.
+
+Las cuentas aparecen a partir de 4 semanas de notas (o con la demanda de una planilla). Los porcentajes y plazos se cambian en **Parámetros**.
 
 ---
 

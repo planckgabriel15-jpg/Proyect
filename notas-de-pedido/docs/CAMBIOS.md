@@ -546,3 +546,17 @@ base con pendiente entra en los recorridos del catálogo— y 9 nuevas, `tests/r
 | I13 | La base con pendiente pregunta **cómo trae la pendiente el cliente**: altura de los dos muros (viene elegida), porcentaje o cuánto sube por metro. Con los muros la saca el programa: (alto − bajo) ÷ distancia horizontal × 100. Las tres maneras dan la misma pieza y el mismo código. El dato original queda en el dibujo impreso para que el operario lo controle. Con los muros pide también la **distancia** entre ellos, porque sin ella no hay forma de calcular la pendiente (`conPendienteResuelta` en `logica/piezasEspeciales.js`) | 1 prueba nueva (223 en total): muros 320 y 260 a 400 → 15 %, lado largo 21; navegador, 1366 px y 390 px |
 
 **Confirmado el 29/12/2026 ("Exigir la distancia"):** con los dos muros, sin la distancia entre ellos la pieza no se agrega a la nota. Ya funcionaba así; no cambió el programa.
+
+## Pedido del 29/12/2026: stock de cortes láser, chapas y recortes, con la demanda
+
+| # | Qué se hizo | Cómo se verificó |
+|---|---|---|
+| I14 | **Cada nota emitida descuenta sola** los cortes láser (piezas del depósito y tapas y boquetas puestas en las canaletas) y las chapas que abre de verdad (`logica/stock.js`). Una nota no descuenta dos veces; borradores y notas de demostración no descuentan. Lo nunca contado dice "sin contar", no 0 | Pruebas; navegador |
+| I15 | **Plan de corte con recortes** (`logica/corteDeChapa.js`): primero usa los recortes de la misma chapa (material, calibre y color), después abre chapas, y guarda con número lo que sobra desde 10 × 30 cm. **Hoja de corte** imprimible, con "No está o no sirve" para armar otro plan | Pruebas (la superficie cierra); 2000 piezas con 300 recortes en 46 ms |
+| I16 | **En qué nota sirve cada recorte:** en Stock → Recortes, contra borradores y notas sin empezar; y en la nota, el panel "Depósito" dice qué recorte se puede usar y si alcanza el stock (no frena la venta) | Prueba; navegador |
+| I17 | **Demanda, stock de seguridad, cada cuánto y cuánto manda el láser** (`logica/demanda.js`): por semana, con 5 días hábiles de plazo. Con menos de 4 semanas de historia no se calcula. Pedido al láser imprimible, que queda en camino y entra al stock al recibirlo | Prueba con un caso hecho a mano |
+| I18 | **Importar la planilla del depósito** (CSV): reconoce las columnas, se corrigen a mano, y se ve todo antes de guardar. "1.200" se lee como mil doscientos cuando toda la columna usa ese formato | Pruebas; navegador |
+
+**No cambia ninguna regla confirmada.** La "Cantidad" que se factura sigue siendo piezas × largo ÷ 2,44; las chapas del
+stock son las que se abren de verdad y van aparte. Pruebas: 243 pasan (223 de antes y 20 nuevas, `tests/stock.test.js`).
+Recorrido completo en navegador a 1366 y 390 px, sin errores. Supuestos y faltantes: `PENDIENTES.md`, puntos 149 a 159.

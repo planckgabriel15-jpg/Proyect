@@ -80,3 +80,17 @@ Se detallan en `docs/CATALOGO_GRUPO.md`. Resumen:
 - Estudios con mediciones sobre carga de pedidos **en mostrador** (no comercio electrónico):
   no se encontraron en acceso libre. Por eso la medición propia con KLM.
 - Evaluaciones independientes de Lantek Integra o de AppliCad: solo material del fabricante.
+
+## 6. Stock, demanda y corte con recortes (29/12/2026)
+
+| # | Fuente | Qué dice | Qué se usó |
+|---|---|---|---|
+| 34 | Wikipedia. *Safety stock*. https://en.wikipedia.org/wiki/Safety_stock — **abierta** | SS = z·√(E(L)·σD² + E(D)²·σL²); punto de pedido = E(L)·E(D) + SS; z = 1,65 para 95 %. Con revisión periódica hay que cubrir el período **más** el plazo | `politicaDeReposicion` en `logica/demanda.js`, con R + L en lugar de L |
+| 35 | Saylor Academy, módulo de inventarios. https://learn.saylor.org/mod/page/view.php?id=61354, y CWI, *(R,S) model*. https://www.cwi.nl/documents/199631/BIM_RS-model.pdf | Revisión periódica: en cada revisión se pide hasta un nivel S | El láser manda cada R semanas y se pide hasta el nivel objetivo |
+| 36 | Syntetos, Boylan y Croston (2005). *On the categorization of demand patterns*, JORS 56(5), 495–503. https://orca.cardiff.ac.uk/id/eprint/65453/ | Cortes ADI 1,32 y CV² 0,49 para separar demanda regular, intermitente, errática e irregular | Se muestra el tipo de demanda. Con demanda intermitente o irregular la fórmula normal es menos confiable |
+| 37 | Wikipedia. *Economic order quantity*. https://en.wikipedia.org/wiki/Economic_order_quantity — **abierta** | Q* = √(2DK/h) | **No se usa:** faltan el costo de pedir y el de guardar |
+| 38 | Andrade, Birgin y Morabito. *Two-stage two-dimensional guillotine cutting stock problems with usable leftover*. https://www.ime.usp.br/~egbirgin/publications/abmro.pdf | Entre planes que gastan lo mismo conviene el que deja sobrantes utilizables | Guardar como recorte lo que supera un mínimo y usarlo antes de abrir una chapa |
+| 39 | Wikipedia. *Guillotine cutting*. https://en.wikipedia.org/wiki/Guillotine_cutting — **abierta** | Cada corte va de lado a lado; el problema general es difícil de resolver exacto | Regla rápida: de mayor a menor, al sobrante que menos deja (`logica/corteDeChapa.js`). **No garantiza el óptimo** |
+| 40 | Informe corregido del depósito de Abasto (23/10/2026), documento interno | Familias y clases ABC del depósito | `datos/stock.json` → `familias`. No trae cantidades por pieza |
+
+No se pudieron abrir los originales de King (*Crack the Code*) ni de Jylänki (*A Thousand Ways to Pack the Bin*): se citan solo las fuentes leídas.

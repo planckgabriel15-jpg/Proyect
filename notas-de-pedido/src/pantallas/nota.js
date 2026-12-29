@@ -29,6 +29,7 @@ import { siguienteNumeroNP } from '../logica/numeracion.js';
 import { fechaEntregaDe } from '../logica/produccion.js';
 import { formatearCorto, leerNumero } from '../logica/numeros.js';
 import { duplicarRenglon, datosParaRepetir, buscarPlantilla } from '../logica/renglones.js';
+import { panelDeStock } from './panelStock.js';
 import { registrarAtajos, etiquetaAtajo } from './atajos.js';
 import { svgDelPerfil } from '../vistas2d/perfilSvg.js';
 import { svgDeEspecial } from '../vistas2d/especialSvg.js';
@@ -255,8 +256,14 @@ export async function pantallaNota(contenedor, notaId) {
     return nota.renglones.findIndex((r) => r.id === id) + 1;
   }
 
+  // Qué saldría del depósito si se emitiera ahora (chapas, recortes y cortes láser).
+  const stock = await almacenamiento.leerStock(datos).catch(() => null);
+  const zonaStock = h('div');
+  const dibujarStock = () => zonaStock.replaceChildren(...[stock && panelDeStock(nota, datos, stock)].filter(Boolean));
+
   function dibujarRenglones() {
     actualizarResumenOpciones();
+    dibujarStock();
     listaRenglones.replaceChildren();
     if (!nota.renglones.length) {
       listaRenglones.append(h('p', { class: 'vacio' }, 'Todavía no hay piezas. Tocá "Agregar pieza".'));
@@ -490,6 +497,8 @@ export async function pantallaNota(contenedor, notaId) {
       await almacenamiento.guardarBorrador(nota);
       const emitida = await almacenamiento.emitirNota(nota, datos.sucursales);
       hayCambios = false;
+      // Descuenta chapas, recortes y cortes láser. Si falla no frena la nota: se descuenta la próxima vez que se abra el programa.
+      await almacenamiento.leerStock(datos).catch((error) => console.error('Stock:', error));
       mostrarAviso(`Nota emitida: NP Nº ${emitida.numero}`, 'ok', 3);
       // "Emitir e imprimir": la hoja se abre y la ventana de impresión aparece sola.
       ir(`#imprimir/${emitida.id}/imprimir`);
@@ -514,6 +523,7 @@ export async function pantallaNota(contenedor, notaId) {
       h('div', { class: 'titulo-seccion' }, h('h2', {}, 'Piezas'), ayuda(datos.glosario, 'desarrollo'), totalTiempo),
       listaRenglones,
       h('button', { type: 'button', class: 'boton grande principal', onclick: () => abrir(null) }, 'Agregar pieza', etiquetaAtajo('Alt+P'))),
+    zonaStock,
     zonaErrores,
     h('div', { class: 'barra-botones barra-final' },
       h('a', { href: '#inicio', class: 'boton' }, 'Volver al inicio'),

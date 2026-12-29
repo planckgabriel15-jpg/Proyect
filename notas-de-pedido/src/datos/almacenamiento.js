@@ -15,6 +15,7 @@ import { asignarNumeroNP, contadoresDesdeSucursales } from '../logica/numeracion
 import { crearId } from '../logica/renglones.js';
 import { completarFotoVieja } from '../logica/fotoCalculo.js';
 import { empresaDeSucursal, abastecimientoDe } from '../logica/empresas.js';
+import { estadoVacio, sincronizar } from '../logica/stock.js';
 import { preferenciasVacias } from '../logica/preferencias.js';
 
 const PREFIJO = 'notasPedido.';
@@ -78,7 +79,7 @@ async function guardar(clave, valor) {
  * @returns {Promise<{config, sucursales, vendedores, materiales, catalogo, codigos, glosario}>}
  */
 export async function cargarDatosBase() {
-  const [config, sucursales, vendedores, materiales, catalogo, codigosArchivo, glosario, tiemposMtm, produccion, grupo] = await Promise.all([
+  const [config, sucursales, vendedores, materiales, catalogo, codigosArchivo, glosario, tiemposMtm, produccion, grupo, stock] = await Promise.all([
     leerArchivoDatos('config.json'),
     leerArchivoDatos('sucursales.json'),
     leerArchivoDatos('vendedores.json'),
@@ -89,6 +90,7 @@ export async function cargarDatosBase() {
     leerArchivoDatos('tiempos-mtm.json'),
     leerArchivoDatos('produccion.json'),
     leerArchivoDatos('empresas.json'),
+    leerArchivoDatos('stock.json'),
   ]);
 
   // Si en Configuración se importó una tabla de códigos, manda esa.
@@ -110,6 +112,7 @@ export async function cargarDatosBase() {
     codigos: codigosImportados || codigosArchivo,
     glosario: glosario.terminos,
     tiemposMtm,
+    stock,
     produccion: {
       ...produccion,
       operarios: operariosEditados || produccion.operarios,
@@ -434,6 +437,27 @@ export async function guardarCriteriosAgrupamiento(criterios) {
 }
 
 // =============================================================
+// STOCK (cortes láser, chapas y recortes). La lógica está en logica/stock.js.
+// =============================================================
+
+/** Estado del stock, con todas las notas emitidas ya descontadas. */
+export async function leerStock(datos) {
+  const guardado = await leer('stock', null);
+  // La primera vez se fija el inicio: lo emitido antes no descuenta, pero cuenta como demanda.
+  const estado = guardado || estadoVacio(new Date().toISOString());
+  const alDia = sincronizar(estado, await leer('notas', []), datos);
+  if (alDia !== guardado) await guardar('stock', alDia);
+  return alDia;
+}
+
+/** Cambia el stock sobre lo último guardado (otra ventana pudo haber descontado una nota). */
+export async function cambiarStock(datos, cambio) {
+  const nuevo = cambio(await leerStock(datos));
+  await guardar('stock', nuevo);
+  return nuevo;
+}
+
+// =============================================================
 // DATOS DE DEMOSTRACIÓN (marcados demo: true; no tocan los contadores reales)
 // =============================================================
 
@@ -526,10 +550,11 @@ export async function exportarTodo() {
     operariosEditados: await leer('operariosEditados', null),
     criteriosAgrupamiento: await leer('criteriosAgrupamiento', null),
     preferencias: await leer('preferencias', {}),
+    stock: await leer('stock', null),
   };
 }
 
 /** Borra las notas, los contadores y lo de producción (para empezar de cero después de probar). La configuración queda. */
 export async function borrarNotasYContadores() {
-  for (const clave of ['notas', 'contadores', 'produccion', 'lotes', 'lotesAnterior', 'incidencias']) motor.removeItem(PREFIJO + clave);
+  for (const clave of ['notas', 'contadores', 'produccion', 'lotes', 'lotesAnterior', 'incidencias', 'stock']) motor.removeItem(PREFIJO + clave);
 }

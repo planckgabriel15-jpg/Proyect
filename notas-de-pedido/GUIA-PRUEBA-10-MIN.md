@@ -72,6 +72,7 @@ Objetivo: cargar la nota real de la empresa en el programa, con tapas y boqueta 
 - **Celular:** abrilo en el celular. En la ficha de la pieza vas a ver las pestañas **Datos / 2D / 3D** (el 3D se carga recién al abrirlo).
 - **Jefe de producción** (clave `jefe2026`): al entrar elegí la **planta** (taller de Abasto, HIPER, G-TEC o todas). En **Datos de demostración** cargá las 600 notas de ejemplo y mirá el tablero de cada planta.
 - **Pieza metalmecánica** (entrando como vendedor de G-TEC): **Pieza metalmecánica a medida**, con descripción, medidas, material, espesor en mm, procesos y el nombre del plano.
+- **Stock** (como jefe): en **Chapas** contá 10 de la chapa de tu nota, emití una nota con esa chapa y volvé: tiene que haber menos. Abrí la **Hoja de corte** y mirá qué recorte quedó; una segunda nota igual tiene que ofrecértelo en el panel **Depósito**.
 - **Configuración** (clave `zingueria2026`): poné el último número de Colón en **4520** y emití una nota: tiene que salir la **4521**.
 
 ---
