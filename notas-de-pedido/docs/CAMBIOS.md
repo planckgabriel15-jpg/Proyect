@@ -544,3 +544,5 @@ base con pendiente entra en los recorridos del catálogo— y 9 nuevas, `tests/r
 | # | Qué se hizo | Cómo se verificó |
 |---|---|---|
 | I13 | La base con pendiente pregunta **cómo trae la pendiente el cliente**: altura de los dos muros (viene elegida), porcentaje o cuánto sube por metro. Con los muros la saca el programa: (alto − bajo) ÷ distancia horizontal × 100. Las tres maneras dan la misma pieza y el mismo código. El dato original queda en el dibujo impreso para que el operario lo controle. Con los muros pide también la **distancia** entre ellos, porque sin ella no hay forma de calcular la pendiente (`conPendienteResuelta` en `logica/piezasEspeciales.js`) | 1 prueba nueva (223 en total): muros 320 y 260 a 400 → 15 %, lado largo 21; navegador, 1366 px y 390 px |
+
+**Confirmado el 29/12/2026 ("Exigir la distancia"):** con los dos muros, sin la distancia entre ellos la pieza no se agrega a la nota. Ya funcionaba así; no cambió el programa.
