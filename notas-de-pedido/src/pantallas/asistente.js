@@ -748,11 +748,11 @@ export function abrirAsistente(opciones) {
             },
           }), ` ${o.etiqueta}`)));
       } else if (definicion.tipo === 'opciones') {
-        campo = selector(definicion.opciones.map((o) => ({ valor: o.valor, texto: o.etiqueta })), valorActual, {
+        campo = selector(definicion.opciones.map((o) => ({ valor: o.valor, texto: o.etiqueta })), valorActual ?? definicion.siFalta, {
           onchange: (e) => {
             borrador.parametros[definicion.id] = leerNumero(e.target.value) || e.target.value;
-            // Si cambió la forma, cambian las medidas que se piden.
-            if (definicion.id === 'forma') refrescarCamposPaso2();
+            // Si cambió la forma (o cómo se da la pendiente), cambian las medidas que se piden.
+            if (definicion.id === 'forma' || plantilla.parametros.some((d) => d.soloSi?.parametro === definicion.id)) refrescarCamposPaso2();
             actualizar();
           },
         });

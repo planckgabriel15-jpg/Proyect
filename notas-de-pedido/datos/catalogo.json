@@ -3330,7 +3330,7 @@
       "grupo": "especial",
       "tipoPieza": "especial",
       "elemento": "base_con_pendiente",
-      "textoDescripcion": "base c/ pendiente {pendientePorc}% Ø{diametroCm} chapa {baseLargoCm}x{baseAnchoCm} cogote {altoCortoCm}",
+      "textoDescripcion": "base c/ pendiente {pendientePorc}%[ (muros {muroAltoCm}/{muroBajoCm} a {distanciaMurosCm})] Ø{diametroCm} chapa {baseLargoCm}x{baseAnchoCm} cogote {altoCortoCm}",
       "usaLargo": false,
       "calculoDesarrollo": "unidad",
       "generador3d": "baseConPendiente",
@@ -3346,6 +3346,72 @@
           "ayuda": "El del extractor o caño que va arriba."
         },
         {
+          "id": "pendienteModo",
+          "etiqueta": "¿Cómo trae la pendiente el cliente?",
+          "tipo": "opciones",
+          "valorPorDefecto": "muros",
+          "siFalta": "porcentaje",
+          "opciones": [
+            {
+              "valor": "muros",
+              "etiqueta": "Altura de los dos muros"
+            },
+            {
+              "valor": "porcentaje",
+              "etiqueta": "Porcentaje"
+            },
+            {
+              "valor": "porMetro",
+              "etiqueta": "Cuánto sube por metro"
+            }
+          ]
+        },
+        {
+          "id": "muroAltoCm",
+          "etiqueta": "Altura del muro más alto",
+          "unidad": "cm",
+          "tipo": "numero",
+          "valorPorDefecto": "",
+          "minimo": 0,
+          "ayuda": "En cm: 3,20 m = 320.",
+          "soloSi": {
+            "parametro": "pendienteModo",
+            "valores": [
+              "muros"
+            ]
+          }
+        },
+        {
+          "id": "muroBajoCm",
+          "etiqueta": "Altura del muro más bajo",
+          "unidad": "cm",
+          "tipo": "numero",
+          "valorPorDefecto": "",
+          "minimo": 0,
+          "ayuda": "En cm.",
+          "soloSi": {
+            "parametro": "pendienteModo",
+            "valores": [
+              "muros"
+            ]
+          }
+        },
+        {
+          "id": "distanciaMurosCm",
+          "etiqueta": "Distancia entre los dos muros",
+          "unidad": "cm",
+          "tipo": "numero",
+          "valorPorDefecto": "",
+          "minimo": 0,
+          "ayuda": "En horizontal, de muro a muro. Sin esta medida no se puede sacar la pendiente.",
+          "soloSi": {
+            "parametro": "pendienteModo",
+            "valores": [
+              "muros"
+            ]
+          }
+        },
+        {
           "id": "pendientePorc",
           "etiqueta": "Pendiente del techo",
           "unidad": "%",
@@ -3353,6 +3419,28 @@
           "valorPorDefecto": "",
           "minimo": 0,
           "ayuda": "Cuántos cm sube cada 100 cm. 30 % = sube 30 cm por metro.",
+          "maximo": 300,
+          "soloSi": {
+            "parametro": "pendienteModo",
+            "valores": [
+              "porcentaje"
+            ]
+          }
+        },
+        {
+          "id": "subePorMetroCm",
+          "etiqueta": "Cuánto sube por metro horizontal",
+          "unidad": "cm",
+          "tipo": "numero",
+          "valorPorDefecto": "",
+          "minimo": 0,
+          "ayuda": "Cm que sube el techo en cada metro medido a nivel.",
+          "soloSi": {
+            "parametro": "pendienteModo",
+            "valores": [
+              "porMetro"
+            ]
+          },
           "maximo": 300
         },
         {
@@ -3405,10 +3493,11 @@
         "inclinada",
         "techo",
         "ventilación",
-        "caño"
+        "caño",
+        "muro"
       ],
       "ayuda": "Como la base común de extractor, pero para un techo con pendiente: el cogote queda a plomo y se corta inclinado. La base estándar de una medida está en \"Bases extractores eólicos\".",
-      "referencia": "Pedido del área comercial, 29/12/2026",
+      "referencia": "Pedido del área comercial, 29/12/2026 (la pendiente puede venir por los muros, en % o por metro)",
       "notaOrigen": "[A CONFIRMAR] Medidas que pide el taller, dónde se fabrica y su código.",
       "aMedida": true
     },

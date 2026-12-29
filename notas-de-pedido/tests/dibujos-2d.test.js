@@ -59,7 +59,7 @@ test('esquema 2D de todas las piezas especiales (salvo tapas, que usan el perfil
   for (const plantilla of catalogo.plantillas.filter((p) => p.tipoPieza === 'especial' && !p.usaPerfil)) {
     const renglon = crearRenglonDesdePlantilla(plantilla, config);
     // La base con pendiente nace sin medidas (no se inventan): se completan como lo haría el vendedor.
-    if (plantilla.id === 'base_con_pendiente') Object.assign(renglon.parametros, { diametroCm: 40, pendientePorc: 30, altoCortoCm: 15, baseLargoCm: 80, baseAnchoCm: 70 });
+    if (plantilla.id === 'base_con_pendiente') Object.assign(renglon.parametros, { diametroCm: 40, pendienteModo: 'porcentaje', pendientePorc: 30, altoCortoCm: 15, baseLargoCm: 80, baseAnchoCm: 70 });
     const svg = svgDeEspecial(renglon);
     assert.ok(!svg.includes('Sin esquema'), `${plantilla.id} no tiene esquema 2D`);
     assert.ok(!textos(svg).some((x) => x.includes('?')), `${plantilla.id}: hay medidas sin completar`);

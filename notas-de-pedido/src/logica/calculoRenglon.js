@@ -9,7 +9,7 @@ import { leerNumero, formatearCorto } from './numeros.js';
 import { calcularDesarrollo } from './desarrollo.js';
 import { calcularBanda, AVISO_REQUIERE_SOLDAR } from './banda.js';
 import { buscarCodigo, codigoProvisorio, limpiarCodigoManual } from './codigos.js';
-import { calcularDesarrolloEspecial, validarParametros } from './piezasEspeciales.js';
+import { calcularDesarrolloEspecial, validarParametros, conPendienteResuelta, validarPendienteDeBase } from './piezasEspeciales.js';
 import { validarTramos, validarLargo, validarMaterialYCantidad } from './validaciones.js';
 import { armarDescripcion } from './descripcion.js';
 import { buscarPlantilla } from './renglones.js';
@@ -44,7 +44,10 @@ export function codigoCargadoEnCatalogo(plantilla, parametros) {
  *   problemasTramos: Array, pendiente: object|null  (ver pendiente.js → calcularPendiente)
  * }}
  */
-export function calcularRenglon(renglon, datos) {
+export function calcularRenglon(renglonCargado, datos) {
+  // La base con pendiente se calcula siempre con el porcentaje, venga como venga el dato del cliente.
+  const conBase = renglonCargado.generador3d === 'baseConPendiente';
+  const renglon = conBase ? { ...renglonCargado, parametros: conPendienteResuelta(renglonCargado.parametros) } : renglonCargado;
   const { config, materiales, codigos, catalogo } = datos;
   const errores = [];
   const avisos = [];
@@ -85,6 +88,7 @@ export function calcularRenglon(renglon, datos) {
     const plantilla = catalogo ? buscarPlantilla(catalogo, renglon.plantillaId) : null;
     if (plantilla) {
       agregar(validarParametros(plantilla, renglon.parametros));
+      if (conBase) agregar(validarPendienteDeBase(renglon.parametros));
     }
 
     // Tapa suelta: necesita el perfil de la canaleta para poder fabricarse.

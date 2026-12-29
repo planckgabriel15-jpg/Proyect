@@ -71,7 +71,7 @@ test('base con pendiente: nace sin medidas, calcula y lleva dibujo; la estándar
   const plantilla = catalogo.plantillas.find((p) => p.id === 'base_con_pendiente');
   const base = crearRenglonDesdePlantilla(plantilla, datos.config);
   assert.equal(calcularRenglon(base, datos).puedeEmitirse, false, 'ninguna medida viene inventada');
-  Object.assign(base.parametros, { diametroCm: 40, pendientePorc: 30, altoCortoCm: 15, baseLargoCm: 80, baseAnchoCm: 70 });
+  Object.assign(base.parametros, { diametroCm: 40, pendienteModo: 'porcentaje', pendientePorc: 30, altoCortoCm: 15, baseLargoCm: 80, baseAnchoCm: 70 });
   const r = calcularRenglon(base, datos);
   assert.deepEqual(r.errores, []);
   assert.match(r.descripcion, /pendiente 30% Ø40/i);
@@ -133,4 +133,39 @@ test('local de retiro: obligatorio, manda en la hoja y no se copia al repetir', 
   assert.equal('retiroId' in datosParaRepetir(emitida), false);
   // Las notas de antes no tienen el dato: se retiraban donde se tomaron.
   assert.equal(localDeRetiro({ estado: 'emitida', sucursalId: 'colon' }, datos).id, 'colon');
+});
+
+test('base: la pendiente sale de los dos muros, del porcentaje o de lo que sube por metro', () => {
+  const plantilla = catalogo.plantillas.find((p) => p.id === 'base_con_pendiente');
+  const con = (datosPendiente) => {
+    const base = crearRenglonDesdePlantilla(plantilla, datos.config);
+    Object.assign(base.parametros, { diametroCm: 40, altoCortoCm: 15, baseLargoCm: 80, baseAnchoCm: 70 }, datosPendiente);
+    return { base, r: calcularRenglon(base, datos), svg: dibujosDeRenglon(base, 'especial', datos).principal };
+  };
+  assert.equal(crearRenglonDesdePlantilla(plantilla, datos.config).parametros.pendienteModo, 'muros', 'lo más común viene primero');
+  // Muros de 3,20 y 2,60 m separados 4 m: sube 60 en 400 = 15 %. Lado largo: 15 + 40 x 0,15 = 21.
+  const muros = con({ muroAltoCm: 320, muroBajoCm: 260, distanciaMurosCm: 400 });
+  assert.deepEqual(muros.r.errores, []);
+  assert.match(muros.r.descripcion, /pendiente 15% \(muros 320\/260 a 400\)/);
+  assert.match(muros.svg, /pendiente 15 % \(muros 320 y 260, a 400\)/);
+  assert.match(muros.svg, /largo 21</);
+  // Las otras dos maneras dan la misma pieza y el mismo código.
+  const porc = con({ pendienteModo: 'porcentaje', pendientePorc: 15, muroAltoCm: 999 });
+  const metro = con({ pendienteModo: 'porMetro', subePorMetroCm: 15 });
+  for (const x of [porc, metro]) {
+    assert.deepEqual(x.r.errores, []);
+    assert.match(x.svg, /largo 21</);
+    assert.equal(x.r.codigo.codigo, muros.r.codigo.codigo);
+    assert.doesNotMatch(x.r.descripcion, /muros/, 'lo cargado en otra manera no se mezcla');
+  }
+  // Sin la distancia no se puede sacar, y no se inventa.
+  const sin = con({ muroAltoCm: 320, muroBajoCm: 260 });
+  assert.deepEqual(sin.r.problemas.filter((p) => p.nivel === 'error').map((p) => p.campo), ['distanciaMurosCm']);
+  assert.match(sin.svg, /pendiente \? %/);
+  assert.equal(con({ muroAltoCm: 260, muroBajoCm: 320, distanciaMurosCm: 400 }).r.puedeEmitirse, false, 'muros al revés');
+  assert.match(con({ muroAltoCm: 3.2, muroBajoCm: 2.6, distanciaMurosCm: 4 }).r.avisos.join(), /metros/);
+  // Una base cargada antes de poder elegir sigue valiendo en porcentaje.
+  const vieja = con({ pendientePorc: 30 });
+  delete vieja.base.parametros.pendienteModo;
+  assert.deepEqual(calcularRenglon(vieja.base, datos).errores, []);
 });

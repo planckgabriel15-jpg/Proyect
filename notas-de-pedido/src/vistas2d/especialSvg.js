@@ -7,6 +7,7 @@
 // =============================================================
 
 import { leerNumero, formatearCorto } from '../logica/numeros.js';
+import { conPendienteResuelta } from '../logica/piezasEspeciales.js';
 import { escaparTexto } from './perfilSvg.js';
 import { completarTexto } from '../logica/descripcion.js';
 
@@ -126,7 +127,10 @@ const DIBUJOS = {
   },
 
   /** Vista de costado: chapa inclinada y cogote a plomo, cortado con la misma pendiente. */
-  baseConPendiente: (p) => {
+  baseConPendiente: (cargados) => {
+    const p = conPendienteResuelta(cargados);
+    // El dato como lo trajo el cliente va al lado del porcentaje, para que el operario lo pueda controlar.
+    const delCliente = { muros: ` (muros ${f(p.muroAltoCm)} y ${f(p.muroBajoCm)}, a ${f(p.distanciaMurosCm)})`, porMetro: ` (sube ${f(p.subePorMetroCm)} cm por metro)` }[p.pendienteModo] || '';
     const n = (v, d) => (leerNumero(v) > 0 ? leerNumero(v) : d);
     const pendiente = Math.min(1.2, n(p.pendientePorc, 30) / 100);
     const cx = 310;
@@ -145,7 +149,7 @@ const DIBUJOS = {
       <line class="cota" x1="${b + 18}" y1="${arriba}" x2="${b + 18}" y2="${enChapa(b)}"/>
       ${texto(b + 26, (arriba + enChapa(b)) / 2 + 4, `corto ${f(p.altoCortoCm)}`, 'start')}
       <line class="cota" stroke-dasharray="6 5" x1="${x1}" y1="${enChapa(x1)}" x2="${x2}" y2="${enChapa(x1)}"/>
-      ${texto(cx + 20, enChapa(x1) + 18, `pendiente ${f(p.pendientePorc)} %`)}
+      ${texto(cx + 20, enChapa(x1) + 18, `pendiente ${f(p.pendientePorc)} %${delCliente}`)}
       ${texto(cx, enChapa(x1) + 38, `chapa ${f(p.baseLargoCm)} (en la pendiente) × ${f(p.baseAnchoCm)}`)}</g>`;
   },
 

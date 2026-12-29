@@ -7,6 +7,7 @@
 // fabricar es el esquema 2D acotado.
 // =============================================================
 
+import { conPendienteResuelta } from '../logica/piezasEspeciales.js';
 import * as THREE from 'three';
 import { leerNumero } from '../logica/numeros.js';
 import { calcularGeometria, ladoPintadoDelPerfil } from '../logica/geometria.js';
@@ -206,7 +207,8 @@ export const GENERADORES = {
   },
 
   /** Base para techo con pendiente: chapa inclinada con el agujero y cogote a plomo cortado en la pendiente. */
-  baseConPendiente(p, r, m) {
+  baseConPendiente(cargados, r, m) {
+    const p = conPendienteResuelta(cargados);
     const radio = num(p.diametroCm, 30) / 2;
     const pendiente = num(p.pendientePorc, 30) / 100;
     const corto = num(p.altoCortoCm, radio);

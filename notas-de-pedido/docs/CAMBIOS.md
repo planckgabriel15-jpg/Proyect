@@ -535,3 +535,12 @@ lista real cargada y ese valor en `false`, vuelve la regla original. No cambian 
 
 Pruebas: 222 pasan (213 de antes, 5 adaptadas —la nota lleva local de retiro, el caso 12 corre con la lista real y la
 base con pendiente entra en los recorridos del catálogo— y 9 nuevas, `tests/retiro-codigo-y-medidas.test.js`).
+
+### Respuesta del 29/12/2026: cómo traen la pendiente los clientes
+
+> "Generalmente los clientes traen la altura del muro más alto y la altura del muro más abajo y ahí el operario lo
+> saca, sino a veces vienen con el porcentaje o por la elevación por metro horizontal."
+
+| # | Qué se hizo | Cómo se verificó |
+|---|---|---|
+| I13 | La base con pendiente pregunta **cómo trae la pendiente el cliente**: altura de los dos muros (viene elegida), porcentaje o cuánto sube por metro. Con los muros la saca el programa: (alto − bajo) ÷ distancia horizontal × 100. Las tres maneras dan la misma pieza y el mismo código. El dato original queda en el dibujo impreso para que el operario lo controle. Con los muros pide también la **distancia** entre ellos, porque sin ella no hay forma de calcular la pendiente (`conPendienteResuelta` en `logica/piezasEspeciales.js`) | 1 prueba nueva (223 en total): muros 320 y 260 a 400 → 15 %, lado largo 21; navegador, 1366 px y 390 px |

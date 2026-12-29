@@ -138,5 +138,43 @@ export function validarParametros(plantilla, parametros) {
  * redonda pide diámetro y una rectangular pide lado a y lado b).
  */
 export function parametrosVisibles(plantilla, parametros) {
-  return (plantilla.parametros || []).filter((d) => !d.soloSiForma || d.soloSiForma.includes(parametros?.forma));
+  const elegido = (id) => parametros?.[id] ?? (plantilla.parametros || []).find((d) => d.id === id)?.siFalta;
+  return (plantilla.parametros || []).filter((d) => (!d.soloSiForma || d.soloSiForma.includes(parametros?.forma))
+    && (!d.soloSi || d.soloSi.valores.includes(elegido(d.soloSi.parametro))));
+}
+
+// ---------- pendiente del techo (base especial con pendiente) ----------
+// El cliente la trae de tres maneras (área comercial, 29/12/2026): la altura del muro más alto y la del
+// más bajo, el porcentaje, o cuánto sube por metro horizontal. La pieza usa siempre el porcentaje.
+
+/** Datos que usa cada manera de dar la pendiente. */
+const DATOS_DE_PENDIENTE = { muros: ['muroAltoCm', 'muroBajoCm', 'distanciaMurosCm'], porcentaje: [], porMetro: ['subePorMetroCm'] };
+
+/**
+ * Parámetros de la base con `pendientePorc` calculado según cómo la trajo el cliente (null si falta algo)
+ * y sin los datos de las otras maneras. No modifica lo cargado.
+ *   muros: (alto − bajo) ÷ distancia horizontal × 100    por metro: cm que sube en 100 cm = porcentaje
+ */
+export function conPendienteResuelta(parametros = {}) {
+  const pendienteModo = parametros.pendienteModo ?? 'porcentaje'; // las cargadas antes de poder elegir
+  const p = { ...parametros, pendienteModo };
+  for (const [modo, ids] of Object.entries(DATOS_DE_PENDIENTE)) if (modo !== pendienteModo) ids.forEach((id) => delete p[id]);
+  if (pendienteModo === 'muros') {
+    const [alto, bajo, distancia] = DATOS_DE_PENDIENTE.muros.map((id) => leerNumero(p[id]));
+    p.pendientePorc = bajo > 0 && distancia > 0 && alto > bajo ? redondear(((alto - bajo) / distancia) * 100, 1) : null;
+  } else if (pendienteModo === 'porMetro') {
+    const sube = leerNumero(p.subePorMetroCm);
+    p.pendientePorc = sube > 0 ? redondear(sube, 1) : null;
+  }
+  return p;
+}
+
+/** Lo que se revisa además de que estén los datos. */
+export function validarPendienteDeBase(parametros) {
+  if (parametros.pendienteModo !== 'muros') return [];
+  const [alto, bajo] = [leerNumero(parametros.muroAltoCm), leerNumero(parametros.muroBajoCm)];
+  if (!(alto > 0 && bajo > 0)) return [];
+  if (alto <= bajo) return [{ nivel: 'error', campo: 'muroAltoCm', mensaje: 'El muro más alto tiene que medir más que el más bajo (si son iguales no hay pendiente: va la base estándar)' }];
+  if (alto < 20) return [{ nivel: 'aviso', campo: 'muroAltoCm', mensaje: `¿${formatearCorto(alto)} son metros? Las alturas van en cm (3,20 m = 320)` }];
+  return [];
 }

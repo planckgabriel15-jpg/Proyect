@@ -66,7 +66,7 @@ export async function pantallaOperario(contenedor, operarioPedido) {
     const renglon = t.renglon;
     const dibujo = renglon.tipoPieza === 'plegada' || renglon.usaPerfil
       ? svgDelPerfil(renglon.perfil, { config: estado.datos.config, ancho: 260, alto: 160, miniatura: true })
-      : svgDeEspecial(renglon, 400, 260);
+      : svgDeEspecial(renglon);
     const alternarHecha = (hecha) => guardar(ctx, t, (registro) => {
       const horas = ctx.trabajos.filter((x) => x.operarioId === operario.id && x.hecha && x.horaHecha && diaDe(x.horaHecha) === diaDe(new Date())).map((x) => x.horaHecha);
       return marcarHecha(registro, t.renglonId, { hecha, tiempoEstandarMin: t.minutosEnLote, ahorroLoteMin: t.ahorroLoteMin, horasAnterioresDelOperario: horas, inicioTurno: turno?.inicio }, quien);
