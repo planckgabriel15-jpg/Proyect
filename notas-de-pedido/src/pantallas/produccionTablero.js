@@ -40,7 +40,7 @@ export async function seccionTablero(contenedor, { refrescar }) {
     const cola = ordenarCola(ctx.notasEstado);
     return cola.filter((n) => n.estado !== 'hecha').concat(cola.filter((n) => n.estado === 'hecha'))
       .filter((n) => (!filtros.estado || (filtros.estado === 'abiertas' ? n.estado !== 'hecha' : n.estado === filtros.estado))
-      && (!filtros.sucursal || n.sucursalId === filtros.sucursal)
+      && (!filtros.sucursal || n.retiroId === filtros.sucursal)
       && (!filtros.operario || (filtros.operario === '-' ? n.trabajos.some((t) => !t.hecha && !t.operarioId) : n.operarios.includes(filtros.operario)))
       && (!filtros.origen || (filtros.origen === 'demo') === n.demo)
       && (!filtros.texto || `${n.numeroNota} ${n.cliente}`.toLowerCase().includes(filtros.texto)));
@@ -72,7 +72,7 @@ export async function seccionTablero(contenedor, { refrescar }) {
     tabla.replaceChildren(lista.length ? h('table', { class: 'tabla-notas tabla-tablero' },
       h('thead', {}, h('tr', {},
         jefe ? h('th', { title: 'Arrastrá las filas o usá las flechas para cambiar el orden de la cola' }, 'Orden') : null,
-        h('th', {}, 'NP'), h('th', {}, 'Cliente'), h('th', {}, 'Sucursal'), h('th', {}, 'Entrega'), h('th', {}, 'Estado'),
+        h('th', {}, 'NP'), h('th', {}, 'Cliente'), h('th', {}, 'Retira en'), h('th', {}, 'Entrega'), h('th', {}, 'Estado'),
         h('th', {}, 'Avance'), h('th', {}, 'Pendiente'), h('th', {}, 'Operarios'), h('th', {}, ''))),
       h('tbody', {}, lista.slice(0, 400).map((n) => {
         const posicion = cola.findIndex((c) => c.notaId === n.notaId);
@@ -83,7 +83,7 @@ export async function seccionTablero(contenedor, { refrescar }) {
             h('button', { type: 'button', class: 'boton mini', 'aria-label': 'Bajar', disabled: posicion === cola.length - 1, onclick: () => mover(n.notaId, posicion + 1) }, '↓')]) : null,
           h('td', {}, h('strong', {}, String(n.numeroNota)), n.prioridad === 'urgente' ? h('span', { class: 'etiqueta-urgente' }, 'URGENTE') : null, n.demo ? h('span', { class: 'etiqueta-demo' }, 'DEMO') : null),
           h('td', {}, n.cliente),
-          h('td', {}, nombreSucursal(n.sucursalId)),
+          h('td', {}, nombreSucursal(n.retiroId), n.retiroId !== n.sucursalId ? h('div', { class: 'texto-chico' }, `tomada en ${nombreSucursal(n.sucursalId)}`) : null),
           h('td', {}, fechaCorta(`${n.fechaEntrega}T12:00:00`)),
           h('td', {}, etiquetaEstado(n.estado)),
           h('td', {}, h('span', { class: 'barra-avance', style: `--avance:${Math.round(n.avance * 100)}%` }), ` ${textoPorcentaje(n.avance)}`),

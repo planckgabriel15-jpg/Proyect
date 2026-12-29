@@ -111,12 +111,14 @@ test('11. Largo 2,45 m → aviso de empalme (no bloquea)', () => {
 test('12. Combinación sin código en la tabla → "Código no encontrado" y emisión bloqueada', () => {
   // Usamos una tabla a la que le falta la fila de CG05P61 (la de la canaleta de la nota real).
   const tablaSinCG05P60 = codigos.filter((f) => f.codigo !== 'CG05P61');
-  const datos = { ...datosCompletos(), codigos: tablaSinCG05P60 };
+  // Con la lista real cargada (hasta entonces va un código provisorio: ver retiro-codigo-y-medidas.test.js).
+  const base = datosCompletos();
+  const datos = { ...base, config: { ...base.config, codigosProvisorios: false }, codigos: tablaSinCG05P60 };
   const r = calcularRenglon(renglonCanaletaNotaReal(), datos);
   assert.equal(r.codigo.encontrado, false);
   assert.ok(r.errores.some((e) => e.includes('Código no encontrado')));
 
-  const nota = { sucursalId: 'colon', cliente: 'Cliente de prueba', factura: '0001-00001234', renglones: [renglonCanaletaNotaReal()] };
+  const nota = { sucursalId: 'colon', retiroId: 'colon', cliente: 'Cliente de prueba', factura: '0001-00001234', renglones: [renglonCanaletaNotaReal()] };
   const validacion = validarNota(nota, [r]);
   assert.equal(validacion.puedeEmitir, false);
   assert.ok(validacion.errores.some((e) => e.includes('Código no encontrado')));

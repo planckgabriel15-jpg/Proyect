@@ -9,7 +9,7 @@ con fuentes: [`docs/CATALOGO_GRUPO.md`](docs/CATALOGO_GRUPO.md).
 
 El vendedor:
 
-1. completa el encabezado casi sin escribir (origen, fecha y número salen solos; la factura se pega);
+1. completa el encabezado casi sin escribir (fecha y número salen solos; la factura se pega) y elige **dónde retira el cliente**;
 2. elige la pieza de una galería (arriba, **lo último que usó y lo que más usa**; el buscador entiende varias palabras y el vocabulario del mostrador: "extractor 150", "durlock"), con los productos de su empresa (primero los **estándar de la plegadora**: cumbrera D30, media cumbrera D33, limahoya, canaleta Hiper, esquinero americano, babeta y cumbrera articulada T101; después canaletas con sus tapas y boquetas, babetas, cumbreras, limahoya, cenefas, chapa lisa, boquetas, troneras, caños, curvas, codos, ramales, tapas y sombreros circulares o rectangulares), o dibuja una a mano;
 3. carga largo, cantidad, medidas y material en **una sola ficha** (el material arranca como el de la pieza anterior; lo que se usa poco está plegado) y ve **al mismo tiempo** el dibujo 2D acotado y la pieza en 3D **con todas sus cotas**; si prefiere, abre el **editor 3D** a pantalla completa (también en el celular) y cambia las medidas tocando las cotas, agrega tramos con "+" o borra la parte que elija;
    los plegados pueden ser **con pendiente**: se cargan las medidas de las dos puntas y el 3D muestra cómo cambia la pieza a lo largo;

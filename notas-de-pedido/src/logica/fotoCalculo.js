@@ -27,6 +27,8 @@ export function fotoDelCalculo(renglon, resultado, config) {
     descripcion: resultado.descripcion,
     codigo: resultado.codigo.encontrado ? resultado.codigo.codigo : null,
     codigoGenerico: Boolean(resultado.codigo.generico),
+    codigoManual: Boolean(resultado.codigo.manual), // lo escribió el vendedor (el automático era codigoAutomatico)
+    codigoAutomatico: resultado.codigoAutomatico,
     codigosAdicionales: resultado.codigosAdicionales,
     desarrolloCm: resultado.desarrolloCm,
     desarrolloEsManual: resultado.desarrolloEsManual,

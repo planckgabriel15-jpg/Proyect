@@ -54,6 +54,16 @@ export function empresaDeNota(nota, datos) {
   return buscarEmpresa(datos, nota?.empresaId) || empresaDeSucursal(datos, nota?.sucursalId);
 }
 
+/**
+ * Local donde el CLIENTE retira el pedido (se le pregunta; puede no ser donde se tomó).
+ * Las notas emitidas antes de este dato se retiraban donde se tomaron; en un borrador falta elegirlo.
+ * @returns {object|null} la sucursal
+ */
+export function localDeRetiro(nota, datos) {
+  const id = nota?.retiroId || (nota?.estado === 'borrador' ? null : nota?.sucursalId);
+  return (datos.sucursales || []).find((s) => s.id === id) || null;
+}
+
 export function sucursalesDeEmpresa(datos, empresaId) {
   const primera = listaEmpresas(datos)[0]?.id;
   return (datos.sucursales || []).filter((s) => (s.empresaId || primera) === empresaId);

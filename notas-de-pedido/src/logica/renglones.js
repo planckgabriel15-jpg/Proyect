@@ -93,6 +93,9 @@ export function crearRenglonDesdePlantilla(plantilla, config) {
     observaciones: '',
     desarrolloManualCm: null,
     codigoPendiente: plantilla.codigoPendiente === true, // productos sin código de facturación cargado
+    // Código escrito por el vendedor ('' = el automático) y los de tapas y boquetas ({automático: escrito}).
+    codigoManual: '',
+    codigosExtraManual: {},
     // Tapas y boquetas puestas en la canaleta (solo canaletas).
     accesorios: plantilla.admiteAccesorios ? accesoriosVacios() : null,
     // Frente de la canaleta: de qué lado del dibujo está (define la punta izquierda y la derecha, ver frente.js).
@@ -123,7 +126,7 @@ export function duplicarRenglon(renglon) {
  * Cada renglón sale con id nuevo y SIN la foto del cálculo ni la elección de 3D del renglón:
  * se vuelve a calcular con los códigos y la configuración de hoy. La nota original no se toca.
  * @returns {{cliente: string, mostrar3d: string, renglones: Array}} lo que se copia a la nota nueva
- *   (número, factura, fecha de entrega y prioridad NO se copian: son de cada pedido)
+ *   (número, factura, local de retiro, fecha de entrega y prioridad NO se copian: son de cada pedido)
  */
 export function datosParaRepetir(nota) {
   return {

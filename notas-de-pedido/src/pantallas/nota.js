@@ -9,9 +9,10 @@
 // - emitir: valida todo, asigna el número y abre la impresión.
 // =============================================================
 
+import { limpiarCodigoManual } from '../logica/codigos.js';
 import { h, selector, ayuda, mostrarAviso, confirmar } from './util.js';
 import { estado, ir, sucursalActual } from './estado.js';
-import { empresaDeSucursal, empresaDeNota, sucursalesDeEmpresa, repartoPorPlanta } from '../logica/empresas.js';
+import { listaEmpresas, localDeRetiro, empresaDeSucursal, empresaDeNota, sucursalesDeEmpresa, repartoPorPlanta } from '../logica/empresas.js';
 import { abrirAsistente } from './asistente.js';
 import * as almacenamiento from '../datos/almacenamiento.js';
 import { calcularRenglon } from '../logica/calculoRenglon.js';
@@ -179,9 +180,17 @@ export async function pantallaNota(contenedor, notaId) {
   // Origen = empresa + sucursal. La empresa es la del vendedor; se elige entre SUS sucursales.
   const empresa = empresaDeNota(nota, datos);
   nota.empresaId ??= empresa?.id || null;
+  // El que importa es el local donde RETIRA el cliente (se le pregunta): va a la vista y no viene elegido.
+  // Donde se tomó el pedido solo define el número: queda en las opciones plegadas.
+  const locales = [empresa, ...listaEmpresas(datos).filter((e) => e.id !== empresa?.id)].filter(Boolean);
+  const selectorRetiro = h('select', {
+    'aria-label': 'Local donde retira el cliente',
+    onchange: (e) => { nota.retiroId = e.target.value || null; marcarCambio(); quitarError('retiroId'); dibujarRenglones(); },
+  }, h('option', { value: '' }, '¿Dónde lo retira?'),
+  locales.map((e) => h('optgroup', { label: e.nombre }, sucursalesDeEmpresa(datos, e.id).map((s) => h('option', { value: s.id, selected: s.id === nota.retiroId }, s.nombre)))));
   const selectorOrigen = selector(sucursalesDeEmpresa(datos, empresa?.id).map((s) => ({ valor: s.id, texto: s.nombre })), nota.sucursalId, {
-    'aria-label': 'Sucursal de origen',
-    onchange: (e) => { nota.sucursalId = e.target.value; marcarCambio(); },
+    'aria-label': 'Sucursal donde se toma el pedido',
+    onchange: (e) => { nota.sucursalId = e.target.value; marcarCambio(); actualizarResumenOpciones(); },
   });
 
   const campoEntrega = h('input', {
@@ -202,7 +211,7 @@ export async function pantallaNota(contenedor, notaId) {
   function actualizarResumenOpciones() {
     const [a, m, d] = String(fechaEntregaDe(nota, datos.produccion, datos)).split('-');
     const conLaser = nota.renglones.some(pasaPorLaser);
-    resumenOpciones.textContent = `Entrega ${d}/${m}/${a}${nota.fechaEntrega ? '' : (conLaser ? ' (automática, con la demora del láser)' : ' (automática)')} · ${nota.prioridad === 'urgente' ? 'URGENTE' : 'prioridad normal'} · ${OPCIONES_3D_NOTA.find((o) => o.valor === (nota.mostrar3d || 'auto'))?.texto || ''}`;
+    resumenOpciones.textContent = `Entrega ${d}/${m}/${a}${nota.fechaEntrega ? '' : (conLaser ? ' (automática, con la demora del láser)' : ' (automática)')} · ${nota.prioridad === 'urgente' ? 'URGENTE' : 'prioridad normal'} · ${OPCIONES_3D_NOTA.find((o) => o.valor === (nota.mostrar3d || 'auto'))?.texto || ''} · tomado en ${datos.sucursales.find((s) => s.id === nota.sucursalId)?.nombre || '—'}`;
   }
   for (const control of [campoEntrega, selectorPrioridad, selector3d]) control.addEventListener('change', actualizarResumenOpciones);
   actualizarResumenOpciones();
@@ -212,14 +221,15 @@ export async function pantallaNota(contenedor, notaId) {
     h('div', { class: 'fila-campos' },
       h('label', { class: 'campo-parametro ancho', 'data-campo': 'cliente' }, h('span', {}, 'Cliente *'), campoCliente),
       h('label', { class: 'campo-parametro', 'data-campo': 'factura' }, h('span', {}, 'Factura Nº *'), h('span', { class: 'campo-con-atajos' }, campoFactura, botonPegar)),
-      h('label', { class: 'campo-parametro', 'data-campo': 'sucursalId' }, h('span', {}, `Origen · ${empresa?.nombreCorto || ''}`), selectorOrigen)),
+      h('label', { class: 'campo-parametro', 'data-campo': 'retiroId' }, h('span', {}, 'Retira en *'), selectorRetiro)),
     // Lo que casi siempre queda como está: plegado, con su valor a la vista.
     h('details', { class: 'plegable', open: Boolean(nota.fechaEntrega) || nota.prioridad === 'urgente' },
       resumenOpciones,
       h('div', { class: 'fila-campos' },
         h('label', { class: 'campo-parametro' }, h('span', {}, 'Fecha de entrega'), campoEntrega),
         h('label', { class: 'campo-parametro' }, h('span', {}, 'Prioridad'), selectorPrioridad),
-        h('label', { class: 'campo-parametro' }, h('span', {}, 'Imagen 3D'), selector3d))),
+        h('label', { class: 'campo-parametro' }, h('span', {}, 'Imagen 3D'), selector3d),
+        h('label', { class: 'campo-parametro', 'data-campo': 'sucursalId' }, h('span', {}, `Tomado en · ${empresa?.nombreCorto || ''}`), selectorOrigen))),
     estadoGuardado);
 
   /** Marca un campo del encabezado con lo que le falta (y lo desmarca al corregirlo). */
@@ -272,7 +282,7 @@ export async function pantallaNota(contenedor, notaId) {
         miniatura = h('div', { class: 'miniatura-renglon', 'data-renglon': renglon.id, 'data-con3d': con3d ? 'si' : 'no',
           html: renglon.tipoPieza === 'plegada' || renglon.usaPerfil
             ? svgDelPerfil(renglon.perfil, { config: datos.config, ancho: 200, alto: 140, miniatura: true, ladoPintura: renglon.terminacion === 'P' ? renglon.ladoPintura : null })
-            : svgDeEspecial(renglon, 640, 420) });
+            : svgDeEspecial(renglon) });
       }
       // Tocar el dibujo abre lo que se dibujó: el tablero o la pieza.
       if (miniatura) {
@@ -288,14 +298,23 @@ export async function pantallaNota(contenedor, notaId) {
         onfocus: (e) => e.target.select(),
         onchange: (e) => { renglon.cantidad = numeroOTexto(e.target.value); marcarCambio(); dibujarRenglones(); },
       });
-      const codigo = r.codigo.encontrado ? `${r.codigo.codigo}${r.codigo.generico ? ' (genérico)' : ''}` : (renglon.codigoPendiente ? 'PENDIENTE' : 'no encontrado');
+      // El código sale solo y se puede cambiar hasta emitir; borrándolo vuelve el automático.
+      const campoDeCodigo = (valor, automatico, etiqueta, alCambiar) => h('input', {
+        type: 'text', class: 'campo-codigo', value: valor || '', placeholder: 'sale solo', maxlength: 24, autocomplete: 'off', spellcheck: false, 'aria-label': etiqueta,
+        title: `Se puede cambiar antes de emitir. Vacío = automático${automatico ? ` (${automatico})` : ''}`,
+        onfocus: (e) => e.target.select(),
+        onkeydown: (e) => { if (e.key === 'Enter' && !e.ctrlKey) e.target.blur(); },
+        onchange: (e) => { const escrito = limpiarCodigoManual(e.target.value); alCambiar(escrito === automatico ? '' : escrito); marcarCambio(); dibujarRenglones(); },
+      });
+      const campoCodigo = campoDeCodigo(r.codigo.codigo, r.codigoAutomatico, `Código del renglón ${i + 1}`, (escrito) => { renglon.codigoManual = escrito; });
       listaRenglones.append(h('article', { class: `tarjeta-renglon${r.errores.length ? ' con-error' : ''}${miniatura ? '' : ' sin-miniatura'}`, 'data-renglon': renglon.id },
         h('div', { class: 'numero-renglon' }, String(i + 1)),
         miniatura,
         h('div', { class: 'datos-renglon' },
           h('div', { class: 'descripcion-renglon' }, r.descripcion),
-          h('div', { class: 'linea-renglon' }, 'Código ', h('strong', {}, codigo),
-            r.codigosAdicionales.map((c) => h('span', { class: 'codigo-extra' }, ` + ${c.codigo} x${c.cantidad}`)),
+          h('div', { class: 'linea-renglon' }, h('label', { class: 'campo-en-linea' }, 'Código', campoCodigo),
+            r.codigo.manual ? h('span', { class: 'texto-chico' }, `a mano${r.codigoAutomatico ? ` (automático: ${r.codigoAutomatico})` : ''}`) : (r.codigo.generico ? h('span', { class: 'texto-chico' }, 'genérico') : null),
+            r.codigosAdicionales.map((c) => h('label', { class: 'campo-en-linea codigo-extra', title: c.descripcion }, '+', campoDeCodigo(c.codigo, c.automatico, `Código de ${c.descripcion}`, (escrito) => { renglon.codigosExtraManual = { ...renglon.codigosExtraManual, [c.automatico]: escrito }; }), `x${c.cantidad}`)),
             ' · ', h('label', { class: 'campo-en-linea' }, cantidad.unidad === 'chapas' ? 'Piezas' : 'Cantidad', campoCantidad),
             cantidad.unidad === 'chapas' ? [' = ', h('strong', {}, `${cantidad.texto} chapa(s)`)] : (cantidad.abreviatura !== 'u.' ? ` ${cantidad.abreviatura}` : '')),
           // Datos de producción y del cálculo: a un toque, no encima de lo que el vendedor controla.
@@ -421,7 +440,7 @@ export async function pantallaNota(contenedor, notaId) {
     const resultados = nota.renglones.map((r) => calcularRenglon(r, datos));
     const faltantes = faltantesDeNota(nota, resultados);
     zonaErrores.replaceChildren();
-    for (const campo of ['cliente', 'factura', 'sucursalId']) quitarError(campo);
+    for (const campo of ['cliente', 'factura', 'retiroId', 'sucursalId']) quitarError(campo);
     if (faltantes.length) {
       // Cada cosa que falta se marca en su lugar y la lista lleva hasta ahí con un toque.
       for (const f of faltantes.filter((x) => x.donde === 'encabezado')) marcarError(f.campo, f.mensaje);
@@ -447,7 +466,7 @@ export async function pantallaNota(contenedor, notaId) {
     const proximo = siguienteNumeroNP(contadores, nota.sucursalId);
     const confirmarBoton = h('button', { type: 'button', class: 'boton grande principal', onclick: () => emitirDeVerdad() }, 'Emitir e imprimir', etiquetaAtajo('Ctrl+Enter'));
     zonaErrores.append(h('div', { class: 'aviso-caja caja-confirmar', role: 'alertdialog', 'aria-label': 'Confirmar emisión' },
-      h('strong', {}, `Vas a emitir la nota Nº ${proximo} de ${sucursal?.nombre}. `), 'Después no se puede modificar.',
+      h('strong', {}, `Vas a emitir la nota Nº ${proximo} de ${sucursal?.nombre}. `), h('strong', {}, `El cliente retira en ${localDeRetiro(nota, datos)?.nombre}. `), 'Después no se puede modificar.',
       validacion.avisos.length ? h('ul', { class: 'lista-mensajes' }, validacion.avisos.map((a) => h('li', { class: 'aviso' }, a))) : null,
       h('div', { class: 'barra-botones' }, confirmarBoton,
         h('button', { type: 'button', class: 'boton', onclick: () => zonaErrores.replaceChildren() }, 'Seguir editando'))));

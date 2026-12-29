@@ -48,12 +48,12 @@ export async function pantallaHojaRuta(contenedor, tipo, id, dia) {
         h('thead', {}, h('tr', {}, h('th', {}, '#'), h('th', {}, 'NP / cliente'), h('th', {}, 'Trabajo'), h('th', {}, 'Dibujo'), h('th', {}, 'Material'), h('th', {}, 'Tiempo'), h('th', {}, 'Hecha (hora y firma)'))),
         h('tbody', {}, trabajos.map((t, i) => h('tr', { class: 'fila-ruta' },
           h('td', {}, String(i + 1)),
-          h('td', {}, h('strong', {}, String(t.numeroNota)), h('div', { class: 'texto-chico' }, `${t.cliente} · ${nombreSucursal(t.sucursalId)}`),
+          h('td', {}, h('strong', {}, String(t.numeroNota)), h('div', { class: 'texto-chico' }, `${t.cliente} · retira en ${nombreSucursal(t.retiroId)}`),
             h('div', { class: 'texto-chico' }, `Entrega ${fechaCorta(`${t.fechaEntrega}T12:00:00`)}${t.prioridad === 'urgente' ? ' · URGENTE' : ''}`)),
           h('td', {}, t.descripcion, h('div', {}, `Piezas: ${String(t.piezas).replace('.', ',')} · ${t.cantidad.texto} ${t.cantidad.abreviatura ?? (t.cantidad.unidad === 'chapas' ? 'chapa(s)' : 'u.')}`), h('div', { class: 'texto-chico' }, nombreMaquina(t.maquina), t.loteActual ? ` · lote ${t.loteActual}` : '')),
           h('td', { class: 'ruta-dibujo', html: t.renglon.tipoPieza === 'plegada' || t.renglon.usaPerfil
             ? svgDelPerfil(t.renglon.perfil, { config: estado.datos.config, ancho: 200, alto: 120, miniatura: true })
-            : svgDeEspecial(t.renglon, 300, 200) }),
+            : svgDeEspecial(t.renglon) }),
           h('td', {}, materialDe(t.renglon)),
           h('td', {}, textoMinutos(t.minutosEnLote)),
           h('td', { class: 'ruta-firma' }, t.hecha ? `✓ ${new Date(t.horaHecha).toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit' })}` : '☐'))))) : h('p', { class: 'vacio' }, 'No hay trabajos para esta hoja.'),

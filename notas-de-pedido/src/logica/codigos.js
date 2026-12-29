@@ -40,6 +40,21 @@ export function buscarCodigo(tabla, criterio) {
 }
 
 /**
+ * Código provisorio para lo que no está en la tabla, mientras no llegue la lista de la empresa
+ * (config.codigosProvisorios). Sale de los datos de la pieza: a igual pieza, igual código.
+ */
+export function codigoProvisorio(...datosDeLaPieza) {
+  let n = 7;
+  for (const letra of datosDeLaPieza.join('|')) n = (n * 31 + letra.codePointAt(0)) % 90000;
+  return `TMP-${10000 + n}`;
+}
+
+/** Código escrito por el vendedor: sin espacios de más, en mayúsculas y hasta 24 letras. '' = automático. */
+export function limpiarCodigoManual(texto) {
+  return String(texto ?? '').replace(/\s+/g, ' ').trim().toUpperCase().slice(0, 24);
+}
+
+/**
  * Convierte un texto CSV (exportado del sistema de facturación) en filas de la tabla.
  * Primera línea = encabezados: elemento,material,espesor,terminacion,banda,codigo
  * Acepta coma o punto y coma como separador (Excel en español usa punto y coma).

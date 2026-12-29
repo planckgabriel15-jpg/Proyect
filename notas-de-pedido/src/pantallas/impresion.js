@@ -41,7 +41,7 @@ export async function pantallaImpresion(contenedor, notaId, imprimirYa = false) 
 
   // Pie de página de cada hoja impresa (lo dibuja el navegador en el margen).
   const estiloPie = h('style', {}, `@page {
-    @bottom-left { content: "Vendedor: ${textoParaCss(hoja.pie.vendedor)} · ${textoParaCss(hoja.pie.emision)}"; font: 9pt system-ui, sans-serif; }
+    @bottom-left { content: "Vendedor: ${textoParaCss(hoja.pie.vendedor)} · Tomada en ${textoParaCss(hoja.pie.tomada)} · ${textoParaCss(hoja.pie.emision)}"; font: 9pt system-ui, sans-serif; }
     @bottom-right { content: "Página " counter(page) " de " counter(pages); font: 9pt system-ui, sans-serif; }
   }`);
 
@@ -59,7 +59,8 @@ export async function pantallaImpresion(contenedor, notaId, imprimirYa = false) 
     h('div', { class: 'hoja-origen' },
       // Logo de la empresa del grupo que EMITE la nota (no la de quien la está mirando), chico, y la sigla grande.
       logoDeEmpresa(hoja.empresa, 'hoja-logo'),
-      h('span', { class: 'origen-grande', title: hoja.origen }, hoja.sigla.toUpperCase()),
+      h('span', { class: 'rotulo' }, 'Retira en'),
+      h('span', { class: 'origen-grande', title: hoja.retiro }, hoja.sigla.toUpperCase()),
       hoja.telefono ? h('span', { class: 'hoja-telefono' }, hoja.telefono) : null),
     h('div', { class: 'hoja-datos' },
       h('div', { class: 'hoja-titulo-np' },
@@ -119,7 +120,7 @@ export async function pantallaImpresion(contenedor, notaId, imprimirYa = false) 
     hoja.emitida ? null : h('div', { class: 'marca-borrador' }, 'BORRADOR – NO EMITIDA'),
     encabezado,
     tabla,
-    h('footer', { class: 'hoja-pie-pantalla no-imprimir' }, `Vendedor: ${hoja.pie.vendedor} · ${hoja.pie.emision}`),
+    h('footer', { class: 'hoja-pie-pantalla no-imprimir' }, `Vendedor: ${hoja.pie.vendedor} · Tomada en ${hoja.pie.tomada} · ${hoja.pie.emision}`),
     // Mientras no esté la lista de códigos de la empresa, se aclara (también en papel) que son provisorios.
     datos.config.codigosProvisorios ? h('p', { class: 'hoja-codigos-provisorios' }, 'Códigos provisorios (prueba): falta cargar la lista de códigos de la empresa.') : null);
 

@@ -65,7 +65,9 @@ export function desarrolloDibujado(croquis) {
   if (plegados.length !== 1) return null;
   const { puntos } = plegados[0];
   const lados = puntos.length - 1;
-  const cotas = croquis.trazos.filter((t) => t.tipo === 'cota');
+  // Solo las medidas del plegado: las líneas y rectángulos de al lado tienen las suyas.
+  const { grupo } = plegados[0];
+  const cotas = croquis.trazos.filter((t) => t.tipo === 'cota' && (!grupo || t.grupo === grupo));
   if (cotas.some((t) => !t.auto)) {
     if (cotas.length !== lados) return null;
     const medidas = cotas.map((t) => leerNumero(textoDeCota(t, croquis)));
@@ -94,11 +96,110 @@ export function cotasDelPlegado(puntos) {
   return salida;
 }
 
+// ---------- medidas que se ponen solas ----------
+// Pedido del área comercial (29/12/2026): líneas, rectángulos y círculos salen con su medida.
+
+/** Lo que se mide solo al dibujarlo. (El lápiz y la línea oculta no: son ayudas, no la pieza.) */
+export const SE_MIDEN_SOLOS = ['linea', 'rect', 'circulo', 'arco', 'plegado'];
+const HOJA = { ancho: 800, alto: 500 };
+
+/** Cota al costado de un segmento: del lado de afuera del dibujo y sin salirse de la hoja. */
+function cotaAlCostado(a, b, trazos, preferida = null) {
+  const largo = distancia(a, b);
+  if (largo < 1) return [];
+  let n = [-(b[1] - a[1]) / largo, (b[0] - a[0]) / largo];
+  const medio = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  const resto = cajaDe(trazos.filter((t) => !['cota', 'texto', 'flecha'].includes(t.tipo)));
+  // Hacia afuera de lo ya dibujado; si está solo, abajo o a la izquierda.
+  const lado = preferida
+    || (resto ? [medio[0] - (resto.x1 + resto.x2) / 2, medio[1] - (resto.y1 + resto.y2) / 2] : [0, 0]);
+  const hacia = lado[0] * n[0] + lado[1] * n[1];
+  if (Math.abs(hacia) > 1 ? hacia < 0 : n[1] < -0.01 || (Math.abs(n[1]) <= 0.01 && n[0] > 0)) n = [-n[0], -n[1]];
+  const correr = (s) => [a, b].map(([x, y]) => [r1(x + n[0] * CUADRADITO * s), r1(y + n[1] * CUADRADITO * s)]);
+  const entra = ([[x1, y1], [x2, y2]]) => {
+    const [x, y] = [(x1 + x2) / 2, (y1 + y2) / 2];
+    return x >= 12 && y >= 12 && x <= HOJA.ancho - 12 && y <= HOJA.alto - 12;
+  };
+  const puntos = !entra(correr(1)) && entra(correr(-1)) ? correr(-1) : correr(1);
+  return [{ tipo: 'cota', puntos, auto: true }];
+}
+
+/**
+ * Medidas de una figura recién dibujada, a escala: largo de la línea, ancho y alto del rectángulo,
+ * diámetro del círculo, abertura y altura de la curva y cada lado del plegado.
+ * @param {object} figura  @param {Array} trazos  lo que ya está dibujado (para no poner la medida encima)
+ */
+export function cotasDeFigura(figura, trazos = []) {
+  const [a, b] = figura.puntos;
+  switch (figura.tipo) {
+    case 'linea': return cotaAlCostado(a, b, trazos);
+    case 'arco': {
+      const [, medio, fin] = figura.puntos;
+      const largo = distancia(a, fin);
+      if (largo < 1) return [];
+      // La abertura del lado de adentro y la altura de la curva al costado de la punta.
+      const [ux, uy] = [((fin[0] - a[0]) / largo) * CUADRADITO, ((fin[1] - a[1]) / largo) * CUADRADITO];
+      const alto = [medio[0] - (a[0] + fin[0]) / 2, medio[1] - (a[1] + fin[1]) / 2];
+      const pie = [r1(fin[0] + ux), r1(fin[1] + uy)];
+      return [...cotaAlCostado(a, fin, [], [-alto[0], -alto[1]]),
+        { tipo: 'cota', puntos: [pie, [r1(pie[0] + alto[0]), r1(pie[1] + alto[1])]], auto: true }];
+    }
+    case 'rect': {
+      const [x1, x2] = [Math.min(a[0], b[0]), Math.max(a[0], b[0])];
+      const [y1, y2] = [Math.min(a[1], b[1]), Math.max(a[1], b[1])];
+      return [...cotaAlCostado([x1, y2], [x2, y2], [], [0, 9]).map((t) => (t.puntos[0][1] < y2 ? cotaAlCostado([x1, y1], [x2, y1], [], [0, -9])[0] : t)),
+        ...cotaAlCostado([x1, y2], [x1, y1], [], [-9, 0]).map((t) => (t.puntos[0][0] > x1 ? cotaAlCostado([x2, y2], [x2, y1], [], [9, 0])[0] : t))];
+    }
+    case 'circulo': {
+      const r = distancia(a, b);
+      if (r < 1) return [];
+      // En un círculo chico el número taparía el dibujo: va arriba (o abajo, si no hay lugar).
+      const y = r >= 2 * CUADRADITO ? a[1] : r1(a[1] + (a[1] - r < 45 ? r + 32 : -(r + 12)));
+      return [{ tipo: 'cota', puntos: [[r1(a[0] - r), y], [r1(a[0] + r), y]], auto: true, diametro: true }];
+    }
+    case 'plegado': return cotasDelPlegado(figura.puntos);
+    default: return [];
+  }
+}
+
+/** Agrega una figura con sus medidas, todo junto (se mueve y se borra de una vez). */
+export function ponerConMedidas(trazos, figura) {
+  const cotas = cotasDeFigura(figura, trazos);
+  const grupo = cotas.length ? { grupo: nuevoGrupo(trazos) } : {};
+  const nuevos = [figura, ...cotas].map((t) => ({ ...t, ...grupo }));
+  return { trazos: trazos.concat(nuevos), indices: nuevos.map((_, k) => trazos.length + k) };
+}
+
 /** Agrega un plegado con sus cotas, todo junto en una forma. */
 export function ponerPlegado(trazos, puntos) {
-  const grupo = nuevoGrupo(trazos);
-  const nuevos = [{ tipo: 'plegado', puntos, grupo }, ...cotasDelPlegado(puntos).map((t) => ({ ...t, grupo }))];
-  return { trazos: trazos.concat(nuevos), indices: nuevos.map((_, k) => trazos.length + k) };
+  return ponerConMedidas(trazos, { tipo: 'plegado', puntos });
+}
+
+/** Si lo elegido es UNA figura (con o sin sus medidas), su índice; si no, -1. */
+export function figuraElegida(trazos, indices) {
+  const figuras = indices.filter((i) => trazos[i]?.tipo !== 'cota');
+  return figuras.length === 1 && SE_MIDEN_SOLOS.includes(trazos[figuras[0]].tipo) ? figuras[0] : -1;
+}
+
+/** Cambia los puntos de una figura y corre sus medidas con ella (lo escrito a mano se conserva). */
+export function cambiarFigura(trazos, indices, figura, puntos) {
+  const cotas = indices.filter((i) => trazos[i].tipo === 'cota');
+  const nueva = { ...trazos[figura], puntos };
+  const nuevas = cotasDeFigura(nueva, trazos.filter((_, i) => !indices.includes(i)));
+  return trazos.map((t, i) => {
+    if (i === figura) return nueva;
+    const k = cotas.indexOf(i);
+    return k >= 0 && nuevas.length === cotas.length ? { ...t, puntos: nuevas[k].puntos } : t;
+  });
+}
+
+/** Le pone las medidas a una figura que no las tiene, o se las saca. @returns {{trazos, indices}} */
+export function alternarMedidas(trazos, indices) {
+  const i = figuraElegida(trazos, indices);
+  if (i < 0) return { trazos, indices };
+  const { grupo: _g, ...figura } = trazos[i];
+  const resto = trazos.filter((_, k) => !indices.includes(k));
+  return indices.length > 1 ? { trazos: resto.concat([figura]), indices: [resto.length] } : ponerConMedidas(resto, figura);
 }
 
 // ---------- imán ----------
@@ -317,7 +418,7 @@ export const FORMAS = [
   ] },
   { id: 'tapa', nombre: 'Tapa con agujero', trazos: [
     { tipo: 'rect', puntos: [[0, 0], [250, 200]] }, { tipo: 'circulo', puntos: [[125, 100], [175, 100]] },
-    cota([0, 225], [250, 225]), cota([-25, 200], [-25, 0]), cota([75, 100], [175, 100]),
+    cota([0, 225], [250, 225]), cota([-25, 200], [-25, 0]), { ...cota([75, 100], [175, 100]), diametro: true },
   ] },
   { id: 'cilindro', nombre: 'Caño', trazos: [
     elipse([0, 0], [150, 50]), linea([0, 25], [0, 225]), linea([150, 25], [150, 225]), elipse([0, 200], [150, 250]),
@@ -331,6 +432,18 @@ export const FORMAS = [
     elipse([87.5, 0], [187.5, 25]), linea([0, 150], [100, 200], [275, 175], [175, 137.5]), linea([175, 137.5], [0, 150]),
     linea([0, 150], [87.5, 12.5]), linea([100, 200], [137.5, 25]), linea([275, 175], [187.5, 12.5]),
     cota([87.5, -25], [187.5, -25]), cota([0, 175], [100, 225]), cota([112.5, 225], [287.5, 200]), cota([-25, 150], [-25, 12.5]),
+  ] },
+  { id: 'base', nombre: 'Base', trazos: [
+    linea([0, 250], [60, 200], [360, 200], [300, 250]), linea([300, 250], [0, 250]),
+    elipse([130, 0], [230, 25]), linea([130, 12.5], [130, 225]), linea([230, 12.5], [230, 225]), { tipo: 'arco', puntos: [[130, 225], [180, 237.5], [230, 225]] },
+    { ...cota([130, -25], [230, -25]), diametro: true }, cota([105, 225], [105, 12.5]), cota([0, 275], [300, 275]), cota([325, 250], [385, 200]),
+  ] },
+  { id: 'base_pendiente', nombre: 'Base con pendiente', trazos: [
+    linea([0, 250], [60, 290], [360, 190], [300, 150]), linea([300, 150], [0, 250]),
+    elipse([130, 0], [230, 25]), linea([130, 12.5], [130, 236.7]), linea([230, 12.5], [230, 203.3]), { tipo: 'arco', puntos: [[130, 236.7], [186, 236], [230, 203.3]] },
+    oculta([60, 290], [360, 290]),
+    { ...cota([130, -25], [230, -25]), diametro: true }, cota([105, 236.7], [105, 12.5]), cota([255, 203.3], [255, 12.5]),
+    cota([68, 315], [368, 215]), cota([-20, 265], [40, 305]), cota([395, 290], [395, 190]),
   ] },
   { id: 'l', nombre: 'Ángulo L', trazos: [plegado([0, 0], [0, 200], [200, 200]), cota([-25, 200], [-25, 0]), cota([0, 225], [200, 225])] },
   { id: 'u', nombre: 'U', trazos: [plegado([0, 0], [0, 150], [200, 150], [200, 0]), cota([-25, 150], [-25, 0]), cota([0, 175], [200, 175]), cota([225, 150], [225, 0])] },

@@ -224,7 +224,7 @@ test('TODAS las piezas del catálogo aceptan un dibujo y sale en la hoja impresa
 test('lo especial a medida tiene su forma de dibujarse a la vista', () => {
   const especiales = catalogo.plantillas.filter((p) => ['especial', 'metalmecanica', 'servicios'].includes(p.grupo) && p.id !== 'mano_de_obra');
   assert.ok(especiales.length >= 12);
-  for (const p of especiales) assert.ok(comoSeDibuja(p) === 'perfil' || pideDibujo(p), p.id);
+  for (const p of especiales) assert.ok(comoSeDibuja(p) === 'perfil' || pideDibujo(p) || p.siempreConDibujo, p.id);
   // Lo estándar sigue sin pedir dibujo.
   assert.equal(pideDibujo(catalogo.plantillas.find((p) => p.id === 'h_montante')), false);
 });

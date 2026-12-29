@@ -270,6 +270,7 @@ export function armarTrabajos(notas, registros, { datos, modelo, prod }) {
         numeroNota: nota.numero,
         cliente: nota.cliente,
         sucursalId: nota.sucursalId,
+        retiroId: nota.retiroId || nota.sucursalId, // a dónde se manda terminado
         demo: Boolean(nota.demo),
         descripcion: renglon.calculado?.descripcion || resultado.descripcion,
         piezas,
@@ -329,6 +330,7 @@ export function armarTrabajos(notas, registros, { datos, modelo, prod }) {
         numeroNota: nota.numero,
         cliente: nota.cliente,
         sucursalId: nota.sucursalId,
+        retiroId: nota.retiroId || nota.sucursalId, // a dónde se manda terminado
         demo: Boolean(nota.demo),
         descripcion: renglon.calculado?.descripcion || resultado.descripcion,
         piezas: leerNumero(renglon.cantidad) || 0,
@@ -407,6 +409,7 @@ export function notasConEstado(trabajos, hoy) {
       numeroNota: lista[0].numeroNota,
       cliente: lista[0].cliente,
       sucursalId: lista[0].sucursalId,
+      retiroId: lista[0].retiroId,
       fechaEntrega: lista[0].fechaEntrega,
       prioridad: lista[0].prioridad,
       orden: lista[0].orden,

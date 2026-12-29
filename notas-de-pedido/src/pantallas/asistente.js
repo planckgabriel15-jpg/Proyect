@@ -18,6 +18,7 @@ import { svgDeEspecial, svgMiniaturaEspecial } from '../vistas2d/especialSvg.js'
 import { crearPizarra } from './pizarraPerfil.js';
 import { desarrolloDibujado, validarCroquis } from '../logica/tablero.js';
 import { cargar3d } from '../vistas3d/cargar3d.js';
+import { limpiarCodigoManual } from '../logica/codigos.js';
 import { calcularRenglon } from '../logica/calculoRenglon.js';
 import { leerNumero, formatearNumero, formatearCorto, numeroOTexto, textoDeCantidad } from '../logica/numeros.js';
 import { crearRenglonDesdePlantilla, buscarPlantilla, filtrarPlantillas, agruparPlantillas } from '../logica/renglones.js';
@@ -199,6 +200,13 @@ export function abrirAsistente(opciones) {
       return;
     }
     resultado = calcularRenglon(borrador, datos);
+    // Lo mismo si el dibujo sale solo de los datos (base con pendiente): sin medidas no hay dibujo.
+    const falta = buscarPlantilla(datos.catalogo, borrador.plantillaId)?.siempreConDibujo && resultado.problemas.find((x) => x.nivel === 'error' && x.campo);
+    if (falta) {
+      mostrarAviso(`${falta.mensaje}: el dibujo no puede ir sin medidas.`, 'error', 6);
+      irAlCampo(falta.campo);
+      return;
+    }
     const guardado = JSON.parse(JSON.stringify(borrador));
     terminar();
     opciones.alGuardar(guardado, resultado);
@@ -602,6 +610,10 @@ export function abrirAsistente(opciones) {
           oninput: (e) => { const n = leerNumero(e.target.value); borrador.desarrolloManualCm = n > 0 ? n : null; actualizar(); },
         })));
     }
+    seccion.append(h('label', { class: 'campo-parametro' }, h('span', {}, 'Código (vacío = automático)'), h('input', {
+      type: 'text', class: 'campo-codigo', maxlength: 24, autocomplete: 'off', value: borrador.codigoManual || '', placeholder: 'automático',
+      oninput: (e) => { borrador.codigoManual = limpiarCodigoManual(e.target.value); actualizar(); },
+    })));
     seccion.append(h('label', { class: 'campo-parametro' }, h('span', {}, 'Observaciones'), h('textarea', {
       rows: 2, maxlength: 300, placeholder: 'Ej.: entregar con la tapa puesta',
       oninput: (e) => { borrador.observaciones = e.target.value; actualizar(); },
@@ -888,7 +900,7 @@ export function abrirAsistente(opciones) {
     const r = resultado;
     const errores = r.problemas.filter((p) => p.nivel === 'error');
     const avisos = r.avisos.filter((m) => !m.startsWith('Código genérico') && !m.startsWith('Código pendiente'));
-    const codigo = r.codigo.encontrado ? `${r.codigo.codigo}${r.codigo.generico ? ' (genérico)' : ''}` : (borrador.codigoPendiente ? 'PENDIENTE' : 'no encontrado');
+    const codigo = r.codigo.encontrado ? `${r.codigo.codigo}${r.codigo.generico ? ' (genérico)' : r.codigo.manual ? ' (a mano)' : ''}` : (borrador.codigoPendiente ? 'PENDIENTE' : 'no encontrado');
     const linea = h('div', { class: 'resultado-linea' },
       h('span', { class: 'descripcion-viva' }, r.descripcion),
       h('span', { class: 'resultado-dato' }, 'Código ', h('strong', { class: r.codigo.encontrado ? 'codigo-ok' : 'codigo-falta' }, codigo)));

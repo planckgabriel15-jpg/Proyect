@@ -205,6 +205,31 @@ export const GENERADORES = {
     return GENERADORES.boquetaRectangular(lados, r, m);
   },
 
+  /** Base para techo con pendiente: chapa inclinada con el agujero y cogote a plomo cortado en la pendiente. */
+  baseConPendiente(p, r, m) {
+    const radio = num(p.diametroCm, 30) / 2;
+    const pendiente = num(p.pendientePorc, 30) / 100;
+    const corto = num(p.altoCortoCm, radio);
+    const largo = num(p.baseLargoCm, radio * 4);
+    const ancho = num(p.baseAnchoCm, radio * 4);
+    const grupo = new THREE.Group();
+    const cogote = new THREE.CylinderGeometry(radio, radio, 1, 48, 1, true);
+    const puntos = cogote.attributes.position;
+    for (let i = 0; i < puntos.count; i++) puntos.setY(i, puntos.getY(i) > 0 ? corto + radio * pendiente : puntos.getX(i) * pendiente);
+    cogote.computeVertexNormals();
+    grupo.add(superficie(cogote, m, r.ladoPintura));
+    const angulo = Math.atan(pendiente);
+    const chapa = new THREE.Shape([[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([x, z]) => new THREE.Vector2((x * largo) / 2, (z * ancho) / 2)));
+    const agujero = new THREE.Path();
+    agujero.absellipse(0, 0, radio / Math.cos(angulo), radio, 0, Math.PI * 2, true);
+    if (largo / 2 > radio / Math.cos(angulo) && ancho / 2 > radio) chapa.holes.push(agujero);
+    const plana = new THREE.ShapeGeometry(chapa, 48);
+    plana.rotateX(-Math.PI / 2);
+    plana.rotateZ(angulo);
+    grupo.add(superficie(plana, m, r.ladoPintura));
+    return grupo;
+  },
+
   codoRedondo(p, r, m) {
     const radio = num(p.diametroCm, 10) / 2;
     const angulo = (num(p.anguloGrados, 90) * Math.PI) / 180;

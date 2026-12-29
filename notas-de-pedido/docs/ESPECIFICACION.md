@@ -87,7 +87,8 @@ Dibujo del perfil: tramos 1 (dobladillo con aplastamiento) + 20 + 32 + 7 = 60
 
 ### 5.1 Encabezado
 
-- **Origen** = sucursal donde trabaja el vendedor. Viene precargada por defecto, con un selector para cambiarla si ese día trabaja en otra.
+- **Retira en** (desde el 29/12/2026) = local donde el **cliente** retira. Se le pregunta, no viene elegido y es obligatorio. Es el que va en grande en la hoja y a donde se manda el pedido.
+- **Origen** (ahora "Tomado en", en las opciones plegadas; define el número) = sucursal donde trabaja el vendedor. Viene precargada por defecto, con un selector para cambiarla si ese día trabaja en otra.
 - **Número de nota (NP)**: correlativo **por sucursal**. En la nota se muestra **solo el número**, porque la sucursal ya figura en grande arriba. Cada sucursal tiene un "último número usado" configurable, para continuar desde el talonario de papel.
 - **Fecha**: automática (fecha del día, formato dd/mm/aaaa).
 - **Número de factura**: por ahora el vendedor lo pega a mano. Es obligatorio para emitir la nota.
@@ -115,6 +116,7 @@ Dibujo del perfil: tramos 1 (dobladillo con aplastamiento) + 20 + 32 + 7 = 60
 
 - Estructura confirmada: **material + espesor + terminación + banda**. Ejemplo: `CG` + `05` + `P` + `60` = `CG05P60`.
 - Los códigos reales **ya existen en el sistema de facturación**. El programa **no arma el código letra por letra**: lo **busca** en una tabla (`datos/codigos.json`) con las columnas `elemento`, `material`, `espesor`, `terminacion`, `banda` y `codigo`.
+- **Desde el 29/12/2026**, mientras los códigos sean provisorios, si no encuentra la combinación pone uno genérico, y el vendedor puede cambiar cualquier código antes de emitir (ver `CAMBIOS.md`, I10). Con la lista real cargada:
 - Si no encuentra la combinación, muestra el aviso "Código no encontrado: avisar a administración" y no deja emitir la nota hasta que se corrija o se marque como "código pendiente".
 - El tipo de elemento **también cambia el código**, pero todavía no sabemos cómo. `SUPUESTO`: en la tabla de ejemplo la columna `elemento` vale `"*"` (cualquiera). Cuando llegue la lista real, se reemplaza el archivo.
 - Generá la tabla de ejemplo con un script `herramientas/generar-codigos-ejemplo.js` que combine materiales × espesores × terminaciones × bandas con el patrón confirmado. Tiene que incluir, sí o sí, `CG05P60`.

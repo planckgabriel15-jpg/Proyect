@@ -32,7 +32,7 @@ function canaletaConTapasYBoqueta() {
   return r;
 }
 function notaCon(renglones, extra = {}) {
-  return { id: 'n1', estado: 'borrador', numero: null, sucursalId: 'colon', empresaId: 'abasto', vendedorId: 'v01', cliente: 'Cliente', factura: 'A-1', fechaCreacion: '2026-11-13T12:52:00', mostrar3d: 'auto', renglones, ...extra };
+  return { id: 'n1', estado: 'borrador', numero: null, sucursalId: 'colon', retiroId: 'colon', empresaId: 'abasto', vendedorId: 'v01', cliente: 'Cliente', factura: 'A-1', fechaCreacion: '2026-11-13T12:52:00', mostrar3d: 'auto', renglones, ...extra };
 }
 
 // ---------- lo que se recuerda del vendedor ----------

@@ -172,11 +172,14 @@ export function avisosDeNota(nota, otrasNotas = [], hoy = null, datos = null) {
   return avisos;
 }
 
-/** Revisa el encabezado de la nota: sucursal, cliente y factura son obligatorios. */
+/** Revisa el encabezado de la nota: sucursal, local de retiro, cliente y factura son obligatorios. */
 export function validarEncabezado(nota) {
   const problemas = [];
   if (!nota.sucursalId) {
     problemas.push({ nivel: 'error', campo: 'sucursalId', mensaje: 'Falta la sucursal de origen' });
+  }
+  if (!nota.retiroId) {
+    problemas.push({ nivel: 'error', campo: 'retiroId', mensaje: 'Falta el local de retiro: preguntale al cliente dónde lo retira' });
   }
   if (!String(nota.cliente || '').trim()) {
     problemas.push({ nivel: 'error', campo: 'cliente', mensaje: 'Falta el cliente' });

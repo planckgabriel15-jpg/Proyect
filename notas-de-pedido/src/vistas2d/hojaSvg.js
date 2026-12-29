@@ -40,7 +40,7 @@ export function dibujosDeRenglon(renglon, tipoDibujo, datos, pendiente = null) {
     principal = `<p class="titulo-perfil">Punta izquierda (inicio)</p>${svgDelPerfil(renglon.perfil, opciones)}`
       + `<p class="titulo-perfil">Punta derecha (final)</p>${svgDelPerfil(perfilFinal(renglon.perfil), opciones)}`;
   } else {
-    principal = usaPerfil ? svgDelPerfil(renglon.perfil, opciones) : svgDeEspecial(renglon, 560, 360);
+    principal = usaPerfil ? svgDelPerfil(renglon.perfil, opciones) : svgDeEspecial(renglon);
   }
   const lateral = tipoDibujo === 'pendiente' && pendiente ? svgPendienteLateral(renglon, pendiente, { config, ancho: 640, alto: 210 }) : '';
   const laseres = usaPerfil ? renglon.perfil.tramos.map((t, n) => (t.corteLaser ? svgCorteLaser(t, n + 1, renglon.largoCm, config, 560, 190) : '')).join('') : '';

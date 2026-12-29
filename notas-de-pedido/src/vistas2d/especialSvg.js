@@ -125,6 +125,30 @@ const DIBUJOS = {
       ${medidasExtra(p, [['largoPrincipalCm', 'largo caño'], ['largoRamalCm', 'largo ramal']])}`;
   },
 
+  /** Vista de costado: chapa inclinada y cogote a plomo, cortado con la misma pendiente. */
+  baseConPendiente: (p) => {
+    const n = (v, d) => (leerNumero(v) > 0 ? leerNumero(v) : d);
+    const pendiente = Math.min(1.2, n(p.pendientePorc, 30) / 100);
+    const cx = 310;
+    const cy = 275;
+    const enChapa = (x) => Math.round(cy - (x - cx) * pendiente);
+    const medio = Math.min(170, 85 / Math.max(pendiente, 0.5));
+    const radio = Math.min(65, medio * 0.6);
+    const [x1, x2, a, b] = [cx - medio, cx + medio, cx - radio, cx + radio].map(Math.round);
+    const arriba = Math.max(110, enChapa(b) - 95);
+    const largoDelCogote = leerNumero(p.altoCortoCm) + (leerNumero(p.diametroCm) * leerNumero(p.pendientePorc)) / 100;
+    // Agrandado: en la hoja impresa este esquema ocupa media página y se tiene que leer.
+    return `<g transform="translate(${320 - 1.25 * cx} -92) scale(1.25)"><polygon class="pieza" points="${a},${arriba} ${b},${arriba} ${b},${enChapa(b)} ${a},${enChapa(a)}"/>
+      <line class="pieza-ancha" x1="${x1}" y1="${enChapa(x1)}" x2="${x2}" y2="${enChapa(x2)}"/>
+      ${cotaH(a, b, arriba - 18, `Ø ${f(p.diametroCm)}`)}
+      ${cotaV(a - 18, arriba, enChapa(a), `largo ${Number.isFinite(largoDelCogote) ? formatearCorto(largoDelCogote, 1) : '?'}`)}
+      <line class="cota" x1="${b + 18}" y1="${arriba}" x2="${b + 18}" y2="${enChapa(b)}"/>
+      ${texto(b + 26, (arriba + enChapa(b)) / 2 + 4, `corto ${f(p.altoCortoCm)}`, 'start')}
+      <line class="cota" stroke-dasharray="6 5" x1="${x1}" y1="${enChapa(x1)}" x2="${x2}" y2="${enChapa(x1)}"/>
+      ${texto(cx + 20, enChapa(x1) + 18, `pendiente ${f(p.pendientePorc)} %`)}
+      ${texto(cx, enChapa(x1) + 38, `chapa ${f(p.baseLargoCm)} (en la pendiente) × ${f(p.baseAnchoCm)}`)}</g>`;
+  },
+
   reduccion: (p) => `
     <polygon class="pieza" points="200,80 440,80 380,320 260,320"/>
     ${cotaH(200, 440, 60, `Ø ${f(p.diametroMayorCm)}`)}
@@ -207,7 +231,9 @@ const DIBUJOS = {
  * @param {object} renglon  renglón de una pieza especial (usa generador3d y parametros)
  * @returns {string} SVG
  */
-export function svgDeEspecial(renglon, ancho = 640, alto = 420) {
+export function svgDeEspecial(renglon) {
+  // Todos los esquemas están dibujados en 640 × 420: el tamaño en pantalla o en papel lo da el CSS (con otro viewBox se cortan).
+  const [ancho, alto] = [640, 420];
   const dibujar = DIBUJOS[renglon.generador3d];
   const contenido = dibujar
     ? dibujar(renglon.parametros || {}, renglon)

@@ -221,6 +221,7 @@ export function generarDemo(datos, { modelo, prod, operarios }, opciones = {}) {
         numero: `D-${sucursal.letra}${String(n).padStart(3, '0')}`,
         empresaId: empresa?.id || null,
         sucursalId: sucursal.id,
+        retiroId: sucursal.id,
         vendedorId: vendedor?.id || null,
         fechaCreacion: `${emision}T09:00:00.000Z`,
         fechaEmision: `${emision}T${String(8 + azar.entero(0, 9)).padStart(2, '0')}:${String(azar.entero(0, 59)).padStart(2, '0')}:00.000Z`,

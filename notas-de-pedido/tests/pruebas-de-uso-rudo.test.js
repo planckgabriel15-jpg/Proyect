@@ -78,7 +78,7 @@ test('avisos al emitir: entrega ya pasada y factura repetida en otra nota emitid
   assert.deepEqual(avisosDeNota({ ...nota, fechaEntrega: '2026-11-20', factura: 'B-1' }, otras, '2026-11-14'), []);
   assert.deepEqual(avisosDeNota({ ...nota, fechaEntrega: null, factura: '' }, otras, '2026-11-14'), []);
   // No frenan: validarNota (lo que bloquea) no cambió.
-  assert.equal(validarNota({ sucursalId: 'colon', cliente: 'X', factura: 'A-1', renglones: [renglonCanaletaNotaReal()] }, [calcularRenglon(renglonCanaletaNotaReal(), datos)]).puedeEmitir, true);
+  assert.equal(validarNota({ sucursalId: 'colon', retiroId: 'colon', cliente: 'X', factura: 'A-1', renglones: [renglonCanaletaNotaReal()] }, [calcularRenglon(renglonCanaletaNotaReal(), datos)]).puedeEmitir, true);
 });
 
 test('dos ventanas con el mismo borrador: la segunda no pisa a la primera (avisa)', async () => {

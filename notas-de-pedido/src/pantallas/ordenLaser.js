@@ -58,7 +58,7 @@ export async function pantallaOrdenLaser(contenedor, notaId) {
           h('div', {}, h('span', { class: 'rotulo' }, 'Listo para el '), h('strong', { class: 'numero-np' }, fecha(orden.fechaListo)))),
         h('div', { class: 'hoja-cliente' },
           h('span', {}, h('span', { class: 'rotulo' }, 'Cliente: '), h('strong', {}, hoja.cliente)),
-          h('span', {}, h('span', { class: 'rotulo' }, 'Origen: '), h('strong', {}, hoja.origen)))),
+          h('span', {}, h('span', { class: 'rotulo' }, 'Retira en: '), h('strong', {}, hoja.retiro)))),
       h('table', { class: 'hoja-tabla' },
         h('thead', {}, h('tr', {}, h('th', { class: 'col-piezas' }, 'Piezas'), h('th', {}, 'Qué hacer'), h('th', {}, 'Cuando esté listo, mandarlo a'))),
         filas),

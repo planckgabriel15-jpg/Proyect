@@ -12,7 +12,7 @@
 //   { tipo: 'circulo', puntos: [[cx, cy], [x, y]] }          círculo (centro y un punto del borde)
 //   { tipo: 'elipse',  puntos: [[x1, y1], [x2, y2]] }        círculo en perspectiva (dos esquinas)
 //   { tipo: 'arco',    puntos: [[x1, y1], [x2, y2], [x3, y3]] }  curva que pasa por los tres puntos
-//   { tipo: 'cota',    puntos: [[x1, y1], [x2, y2]], texto, auto }  medida (auto = la mide a escala)
+//   { tipo: 'cota',    puntos: [[x1, y1], [x2, y2]], texto, auto, diametro }  medida (auto = la mide a escala)
 //   { tipo: 'flecha',  puntos: [[x1, y1], [x2, y2]] }        señala algo (la punta va en el segundo punto)
 //   { tipo: 'texto',   puntos: [[x, y]], texto }             nota escrita
 // `grupo` une los trazos de una forma (se eligen y se mueven juntos). `escalaCm`: cm por cuadradito.
@@ -41,7 +41,7 @@ export function limpiarCroquis(croquis) {
     .filter((t) => t && TIPOS_DE_TRAZO.includes(t.tipo) && Array.isArray(t.puntos) && t.puntos.every(dentro))
     .filter((t) => (t.tipo === 'texto' ? t.puntos.length === 1 && String(t.texto || '').trim() : t.puntos.length >= (t.tipo === 'arco' ? 3 : 2)))
     .map((t) => ({ tipo: t.tipo, puntos: t.puntos.map(([x, y]) => [r1(Number(x)), r1(Number(y))]), ...(t.texto !== undefined ? { texto: String(t.texto).slice(0, 80) } : {}),
-      ...(t.tipo === 'cota' && t.auto === true ? { auto: true } : {}),
+      ...(t.tipo === 'cota' && t.auto === true ? { auto: true } : {}), ...(t.tipo === 'cota' && t.diametro === true ? { diametro: true } : {}),
       ...(typeof t.grupo === 'string' && /^g\d+$/.test(t.grupo) ? { grupo: t.grupo } : {}) }));
   return { ancho, alto, ...escalaCm, trazos };
 }
@@ -95,7 +95,7 @@ export function trazoSvg(t, croquis = {}) {
       const [nx, ny] = posicionDelNumero(t);
       return `<line class="croquis-cota" x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`
         + flechita(a[0], a[1], angulo + Math.PI) + flechita(b[0], b[1], angulo)
-        + `<text class="croquis-texto" x="${r1(nx)}" y="${r1(ny + 6)}" text-anchor="middle">${escaparTexto(textoDeCota(t, croquis))}</text>`;
+        + `<text class="croquis-texto" x="${r1(nx)}" y="${r1(ny + 6)}" text-anchor="middle">${t.diametro ? 'Ø ' : ''}${escaparTexto(textoDeCota(t, croquis))}</text>`;
     }
     case 'texto': return `<text class="croquis-texto" x="${a[0]}" y="${a[1]}">${escaparTexto(t.texto || '')}</text>`;
     default: return '';

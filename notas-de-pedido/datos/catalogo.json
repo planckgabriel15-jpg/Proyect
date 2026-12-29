@@ -3325,6 +3325,94 @@
       "aMedida": true
     },
     {
+      "id": "base_con_pendiente",
+      "nombre": "Base especial con pendiente (cogote inclinado)",
+      "grupo": "especial",
+      "tipoPieza": "especial",
+      "elemento": "base_con_pendiente",
+      "textoDescripcion": "base c/ pendiente {pendientePorc}% Ø{diametroCm} chapa {baseLargoCm}x{baseAnchoCm} cogote {altoCortoCm}",
+      "usaLargo": false,
+      "calculoDesarrollo": "unidad",
+      "generador3d": "baseConPendiente",
+      "siempreConDibujo": true,
+      "parametros": [
+        {
+          "id": "diametroCm",
+          "etiqueta": "Diámetro del cogote",
+          "unidad": "cm",
+          "tipo": "diametro",
+          "valorPorDefecto": "",
+          "minimo": 0,
+          "ayuda": "El del extractor o caño que va arriba."
+        },
+        {
+          "id": "pendientePorc",
+          "etiqueta": "Pendiente del techo",
+          "unidad": "%",
+          "tipo": "numero",
+          "valorPorDefecto": "",
+          "minimo": 0,
+          "ayuda": "Cuántos cm sube cada 100 cm. 30 % = sube 30 cm por metro.",
+          "maximo": 300
+        },
+        {
+          "id": "altoCortoCm",
+          "etiqueta": "Alto del cogote, del lado corto",
+          "unidad": "cm",
+          "tipo": "numero",
+          "valorPorDefecto": "",
+          "minimo": 0,
+          "ayuda": "Del lado de arriba del techo. El lado largo se calcula solo con la pendiente."
+        },
+        {
+          "id": "baseLargoCm",
+          "etiqueta": "Chapa: largo (en el sentido de la pendiente)",
+          "unidad": "cm",
+          "tipo": "numero",
+          "valorPorDefecto": "",
+          "minimo": 0,
+          "ayuda": ""
+        },
+        {
+          "id": "baseAnchoCm",
+          "etiqueta": "Chapa: ancho",
+          "unidad": "cm",
+          "tipo": "numero",
+          "valorPorDefecto": "",
+          "minimo": 0,
+          "ayuda": ""
+        }
+      ],
+      "codigoGenerico": {
+        "siglas": "BP",
+        "medidas": [
+          "diametroCm",
+          "pendientePorc"
+        ]
+      },
+      "empresas": [],
+      "fabricaEn": null,
+      "abastecimiento": "a_pedido",
+      "palabrasClave": [
+        "base",
+        "base especial",
+        "base estandar",
+        "cogote",
+        "extractor",
+        "eolico",
+        "pendiente",
+        "inclinado",
+        "inclinada",
+        "techo",
+        "ventilación",
+        "caño"
+      ],
+      "ayuda": "Como la base común de extractor, pero para un techo con pendiente: el cogote queda a plomo y se corta inclinado. La base estándar de una medida está en \"Bases extractores eólicos\".",
+      "referencia": "Pedido del área comercial, 29/12/2026",
+      "notaOrigen": "[A CONFIRMAR] Medidas que pide el taller, dónde se fabrica y su código.",
+      "aMedida": true
+    },
+    {
       "id": "mano_de_obra",
       "nombre": "Mano de obra",
       "grupo": "especial",

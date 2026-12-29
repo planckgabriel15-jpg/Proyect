@@ -18,7 +18,7 @@
 
 import { leerNumero } from './numeros.js';
 import { sumarDiasHabiles, diaDe } from './dias.js';
-import { buscarPlanta, empresaDeNota } from './empresas.js';
+import { localDeRetiro, buscarPlanta, empresaDeNota } from './empresas.js';
 
 /** ¿El renglón pasa por láser? Un plegado (o una tapa con perfil) con algún tramo con corte láser. */
 export function pasaPorLaser(renglon) {
@@ -56,8 +56,7 @@ export function destinoDespuesDelLaser(renglon, nota, datos) {
     const planta = buscarPlanta(datos, empresaDeNota(nota, datos)?.plantaPorDefecto);
     return { tipo, nombre: `Producción (${planta?.nombreCorto || planta?.nombre || 'taller'})`, motivo: elegido ? 'elegido por el vendedor' : `le falta: ${faltan.join(', ')}`, automatico: !elegido };
   }
-  const sucursal = (datos.sucursales || []).find((s) => s.id === nota.sucursalId);
-  return { tipo, nombre: `Local de retiro: ${sucursal?.nombre || nota.sucursalId || '—'}`, motivo: elegido ? 'elegido por el vendedor' : 'sale terminado del láser', automatico: !elegido };
+  return { tipo, nombre: `Local de retiro: ${localDeRetiro(nota, datos)?.nombre || 'a elegir'}`, motivo: elegido ? 'elegido por el vendedor' : 'sale terminado del láser', automatico: !elegido };
 }
 
 const diasHabilesDe = (datos) => datos.produccion?.diasHabiles || [1, 2, 3, 4, 5];

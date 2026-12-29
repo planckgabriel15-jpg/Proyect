@@ -217,7 +217,8 @@ export async function crearNotaVacia({ sucursalId, vendedorId, empresaId = null 
     estado: 'borrador',
     numero: null,              // se asigna al emitir
     empresaId,                 // empresa del grupo que emite (la de la sucursal de origen)
-    sucursalId,
+    sucursalId,                // donde se tomó el pedido (de ahí sale el número)
+    retiroId: null,            // local donde lo retira el cliente: se le pregunta, no viene elegido
     vendedorId,
     fechaCreacion: new Date().toISOString(),
     fechaEmision: null,
@@ -232,14 +233,16 @@ export async function crearNotaVacia({ sucursalId, vendedorId, empresaId = null 
 
 /**
  * Lista notas, con filtros opcionales.
- * @param {{sucursalId?, estado?, texto?, desde?, hasta?}} filtros
+ * @param {{sucursalId?, retiroId?, estado?, texto?, desde?, hasta?}} filtros
+ *   sucursalId: las que se tomaron ahí y las emitidas que se retiran ahí. retiroId: solo las que se retiran ahí.
  *   texto busca en cliente, número y factura. desde/hasta: 'aaaa-mm-dd'.
  */
 export async function listarNotas(filtros = {}) {
   const notas = await leer('notas', []);
   const texto = String(filtros.texto || '').toLowerCase().trim();
   return notas
-    .filter((n) => !filtros.sucursalId || n.sucursalId === filtros.sucursalId)
+    .filter((n) => !filtros.sucursalId || n.sucursalId === filtros.sucursalId || (n.estado === 'emitida' && n.retiroId === filtros.sucursalId))
+    .filter((n) => !filtros.retiroId || (n.retiroId || n.sucursalId) === filtros.retiroId)
     .filter((n) => !filtros.estado || n.estado === filtros.estado)
     .filter((n) => {
       if (!texto) return true;

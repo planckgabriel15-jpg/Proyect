@@ -17,7 +17,8 @@ Objetivo: cargar la nota real de la empresa en el programa, con tapas y boqueta 
 3. Tocá **Nueva nota de pedido** (o apretá **Alt+N**).
 4. Escribí el **Cliente** (inventado, por ejemplo "Cliente de Prueba"). La próxima vez, al escribir las primeras letras, el programa te lo va a sugerir.
 5. Pegá un **Factura Nº** inventado (por ejemplo "A-0001-00000123"). El número de la nota se asigna al emitir.
-6. Debajo hay una línea plegada, **Entrega … · prioridad normal · 3D automático**: abrila solo si el cliente pidió una fecha o es urgente.
+   En **Retira en** elegí el local donde el cliente quiere retirar (por ejemplo **Donato Álvarez**). No viene elegido: hay que preguntarle.
+6. Debajo hay una línea plegada, **Entrega … · prioridad normal · 3D automático · tomado en Colón**: abrila solo si el cliente pidió una fecha o es urgente.
 
 ## Minuto 2–5: la canaleta de la nota real, con tapas y boqueta
 
@@ -37,14 +38,14 @@ Objetivo: cargar la nota real de la empresa en el programa, con tapas y boqueta 
 17. **Cantidad en la tarjeta:** en la babeta, cambiá la cantidad a **4** directamente en la tarjeta: dice "= 4 chapa(s)". En **ver cálculo** están el desarrollo y el tiempo de fabricación.
 18. **Chapa lisa:** **Alt+P**, elegí **Chapa lisa (corte a medida)** y poné el largo **0,10** (el tramo ya es 10). El código tiene que ser **CL1010N (genérico)**, igual al ejemplo de la empresa. Agregala.
 19. **Artículo de catálogo:** **Alt+P**, buscá "rejilla" y elegí **Rejilla de ventilación**. Es una ficha corta: medida y cantidad, sin dibujo ni material. Con la medida 15x30 el código sale **RV1530**. Agregala.
-20. **Producto de HIPER:** **Alt+P**, buscá "extractor 150". Aparece **Extractores eólicos** (5 modelos). Elegí el de 150. Sale con **código PENDIENTE** (todavía no hay código de facturación cargado): se puede emitir igual.
+20. **Producto de HIPER:** **Alt+P**, buscá "extractor 150". Aparece **Extractores eólicos** (5 modelos). Elegí el de 150. Sale con un **código provisorio (TMP-…)**. En la tarjeta podés escribir otro; si lo borrás, vuelve el automático.
 21. **Servicio de G-TEC:** **Alt+P**, buscá "laser" y tildá **Ver todo el grupo**. Elegí **Corte láser de chapa**, escribí el alcance ("20 piezas según plano"), cantidad **2,5** (horas). Si en espesor ponés **25**, avisa que el láser llega a 20 mm y no deja emitir: poné **3**. Agregalo. En la nota dice que **se reparte sola**: ese renglón lo hace la planta de G-TEC.
 
 ## Minuto 8–10: emitir, imprimir y buscar
 
 22. Borrá el cliente y tocá **Emitir nota** (**Ctrl+Enter**): marca en rojo lo que falta, en su lugar. Volvé a escribirlo.
-23. Tocá **Emitir nota** otra vez: aparece "Vas a emitir la nota Nº 1 de Colón. Después no se puede modificar". Tocá **Emitir e imprimir** (**Ctrl+Enter** de nuevo): se abre la hoja con la ventana de impresión.
-24. Revisá la hoja: logo y sucursal en grande; NP, fecha y factura a la derecha; la tabla **Descripción | Código | Piezas | Cantidad (chapas)**; debajo de la canaleta, las filas de las tapas y la boqueta con sus códigos; al lado del 2D, la **ficha de material** (material, calibre, color y **Pintura AFUERA**); y la vista desde arriba con las posiciones. **Cada dato tiene que estar una sola vez.** Abajo: tu usuario, la hora y "Página 1 de …".
+23. Tocá **Emitir nota** otra vez: aparece "Vas a emitir la nota Nº 1 de Colón. El cliente retira en Donato Álvarez. Después no se puede modificar". Tocá **Emitir e imprimir** (**Ctrl+Enter** de nuevo): se abre la hoja con la ventana de impresión.
+24. Revisá la hoja: logo y **local de retiro** en grande; NP, fecha y factura a la derecha; la tabla **Descripción | Código | Piezas | Cantidad (chapas)**; debajo de la canaleta, las filas de las tapas y la boqueta con sus códigos; al lado del 2D, la **ficha de material** (material, calibre, color y **Pintura AFUERA**); y la vista desde arriba con las posiciones. **Cada dato tiene que estar una sola vez.** Abajo: tu usuario, la hora y "Página 1 de …".
 25. Volvé a **Inicio**: la nota figura con su estado de producción (**Pendiente**). Tocá **Repetir**: se arma una nota nueva con el mismo cliente y las mismas piezas; solo falta la factura.
 
 ## Extra: editor 3D y pendiente

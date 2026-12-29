@@ -510,3 +510,28 @@ Pruebas: 212 pasan (196 de antes y 16 nuevas, `tests/dibujar-sobre-el-programa.t
 |---|---|---|
 | I6 | Un dibujo con medidas en "?" o en blanco **no se puede agregar a la nota** (`validarCroquis`): "Agregar a la nota" abre el tablero en la primera que falta. Desde la nota, "Corregir dibujo" no guarda hasta completarlas. En la ficha se puede guardar a medias para no perder el dibujo. Un borrador guardado antes queda marcado "Falta" y no se emite. Sin dibujo no se exige nada. Es la segunda excepción a "la pieza se agrega aunque falte algo" (la otra es el frente, H5) | 1 prueba nueva (213 en total) y en el navegador, 1366 px y 390 px |
 | I7 | Los avisos flotantes quedaban debajo del tablero, y en el celular tapaban "Guardar": ahora van arriba y dejan tocar lo de abajo | Navegador, 390 px |
+
+---
+
+## Pedido del área comercial: medidas solas, base con pendiente, código editable y local de retiro (29/12/2026)
+
+> "En el dibujo de trabajos especiales que salgan las medidas de las líneas, rectángulos, círculos porque si no hacés
+> un dibujo sin medidas. Acordate que hay base estándar de una medida o bases especiales que son como bases estándar
+> pero con pendiente, o sea el cogote está inclinado y cortado distinto. El código que se autocomplete solo por ahora
+> genéricamente pero que se pueda modificar antes de hacer la nota de pedido completa. El local de origen no importa
+> sino el local de retiro por el cliente."
+
+| # | Qué se hizo | Cómo se verificó |
+|---|---|---|
+| I8 | **Las figuras salen con su medida** a la escala del dibujo (`cotasDeFigura`, `ponerConMedidas` en `logica/tablero.js`): largo de la línea, ancho y alto del rectángulo, **Ø del círculo**, abertura y altura de la curva. Se ven mientras se arrastra, van por fuera del dibujo y acompañan a la figura cuando se corrige. Tocando el número se escribe otro (y ese queda). "Quitar medidas / Poner medidas" para la figura elegida. El lápiz y la línea oculta no se miden. El desarrollo que se ofrece sigue saliendo **solo** del plegado | 4 pruebas nuevas; navegador, 1366 px y 390 px |
+| I9 | **Base especial con pendiente** (`base_con_pendiente`): Ø del cogote, pendiente en %, alto del lado corto y chapa. El **lado largo** se calcula: corto + Ø × pendiente. Lleva 2D acotado y 3D. Nace **sin ninguna medida** y no se agrega hasta completarlas. La base estándar sigue siendo la de HIPER ("Bases extractores eólicos"), sin dibujo. En el tablero hay dos formas nuevas: "Base" y "Base con pendiente" | 1 prueba nueva; Ø40, 30 %, corto 15 → largo 27 |
+| I10 | **El código se completa solo y se puede cambiar hasta emitir**, en la ficha y en la tarjeta de la nota (también los de tapas y boquetas). Vacío = vuelve el automático. La nota guarda el código escrito y el automático | 3 pruebas nuevas; navegador |
+| I11 | **Local de retiro** (`nota.retiroId`): se le pregunta al cliente, **no viene elegido** y sin él la nota no se emite. En la hoja va en grande "Retira en"; al pie, "Tomada en". Es el destino después del láser y el local que muestran producción, hoja de ruta y orden de láser. La sucursal que toma el pedido pasa a las opciones plegadas y sigue definiendo el **número** de la nota. Al repetir una nota se vuelve a preguntar. El local de retiro ve en su Inicio las notas emitidas que se retiran ahí. Las notas de antes se consideran retiradas donde se tomaron | 1 prueba nueva; navegador: tomada en Colón, retira en Donato Álvarez |
+| I12 | Defecto encontrado al revisar: en la hoja impresa y en la hoja de ruta los esquemas de piezas por medidas salían **recortados** a la derecha y abajo | Prueba y captura de la hoja |
+
+**Cambio de regla (5.4, código).** Mientras `config.json` → `codigosProvisorios` sea `true`, lo que no está en la tabla
+lleva un código provisorio `TMP-…` (a igual pieza, igual código) en lugar de frenar con "Código no encontrado". Con la
+lista real cargada y ese valor en `false`, vuelve la regla original. No cambian desarrollo, banda ni cantidad.
+
+Pruebas: 222 pasan (213 de antes, 5 adaptadas —la nota lleva local de retiro, el caso 12 corre con la lista real y la
+base con pendiente entra en los recorridos del catálogo— y 9 nuevas, `tests/retiro-codigo-y-medidas.test.js`).

@@ -104,9 +104,9 @@ export async function seccionIndicadores(contenedor) {
 }
 
 export function exportarTrabajos(ctx) {
-  const columnas = ['NP', 'Sucursal', 'Cliente', 'Renglón', 'Descripción', 'Piezas', 'Cantidad', 'Unidad', 'Máquina', 'Entrega', 'Prioridad', 'Estado', 'Operario', 'Día', 'Lote',
+  const columnas = ['NP', 'Sucursal', 'Retira en', 'Cliente', 'Renglón', 'Descripción', 'Piezas', 'Cantidad', 'Unidad', 'Máquina', 'Entrega', 'Prioridad', 'Estado', 'Operario', 'Día', 'Lote',
     'Estándar (min)', 'En lote (min)', 'Setup (min)', 'Real (min)', 'Origen del real', 'Hecha', 'Demo'];
-  const filas = ctx.trabajos.map((t) => [t.numeroNota, nombreSucursal(t.sucursalId), t.cliente, t.indice + 1, t.descripcion, t.piezas, t.cantidad.valor, t.cantidad.unidad,
+  const filas = ctx.trabajos.map((t) => [t.numeroNota, nombreSucursal(t.sucursalId), nombreSucursal(t.retiroId), t.cliente, t.indice + 1, t.descripcion, t.piezas, t.cantidad.valor, t.cantidad.unidad,
     nombreMaquina(t.maquina), t.fechaEntrega, t.prioridad, estadoDeTrabajo(t), t.operarioId ? nombreOperario(t.operarioId) : '', t.fecha || '', t.loteActual || '',
     t.tiempoEstandarMin ?? t.minutos, t.minutosEnLote, t.setupMin, t.tiempoRealMin ?? '', t.origenReal || '', t.horaHecha ? fechaYHora(t.horaHecha) : '', t.demo ? 'sí' : '']);
   descargarArchivo(`trabajos-${ctx.hoy}.csv`, armarCsv(columnas, filas));

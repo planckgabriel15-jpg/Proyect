@@ -81,7 +81,7 @@ export function esTrabajoEspecifico(renglon, catalogo) {
   if (tieneCroquis(renglon)) return true;
   const plantilla = catalogo ? buscarPlantilla(catalogo, renglon.plantillaId) : null;
   // Trabajo especial (desarrollo escrito a mano): siempre es específico.
-  if (plantilla?.conCroquis) return true;
+  if (plantilla?.conCroquis || plantilla?.siempreConDibujo) return true;
   if (renglon.sinDibujo) return false;
   if (tieneDetallesDeFabricacion(renglon)) return true;
   // Plegado: estándar si el perfil es el del catálogo tal cual (incluye los programas de la plegadora).

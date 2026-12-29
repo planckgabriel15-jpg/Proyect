@@ -579,6 +579,10 @@ details.plegable h3 { display: none; } /* el título ya está en el resumen */
 .botonera .boton.elegido, .boton.chico.elegido { background: var(--principal); color: var(--principal-texto); border-color: var(--principal); }
 .campo-cantidad { width: 5.5rem; text-align: right; font-weight: 700; }
 .campo-en-linea .campo-cantidad { min-height: 36px; }
+.campo-codigo { min-height: 36px; width: 9.5rem; font-weight: 700; text-transform: uppercase; }
+.codigo-extra .campo-codigo { width: 7rem; }
+.linea-renglon .campo-en-linea { white-space: nowrap; }
+@media (max-width: 600px) { .linea-renglon .campo-codigo { width: 8rem; } }
 .campo-con-error input, .campo-con-error select, .campo-con-error textarea { border-color: var(--peligro); box-shadow: 0 0 0 2px rgba(180, 0, 0, .15); }
 .error-campo { display: block; color: var(--peligro); font-weight: 700; font-size: .85rem; margin-top: .15rem; }
 .error-campo::before { content: "⚠ "; }

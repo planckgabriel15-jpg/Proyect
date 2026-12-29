@@ -105,16 +105,16 @@ async function seccionEmitidas(contenedor) {
   async function llenar() {
     const notas = await almacenamiento.listarNotas({
       estado: 'emitida',
-      sucursalId: selectorSucursal.value || null,
+      retiroId: selectorSucursal.value || null,
       texto: campoTexto.value,
       desde: campoDesde.value || null,
       hasta: campoHasta.value || null,
     });
     lista.replaceChildren(notas.length
       ? h('table', { class: 'tabla-notas' },
-        h('thead', {}, h('tr', {}, h('th', {}, 'Sucursal'), h('th', {}, 'NP Nº'), h('th', {}, 'Emitida'), h('th', {}, 'Cliente'), h('th', {}, 'Factura'), h('th', {}, 'Renglones'), h('th', {}, 'Piezas'), h('th', {}, ''))),
+        h('thead', {}, h('tr', {}, h('th', {}, 'Retira en'), h('th', {}, 'NP Nº'), h('th', {}, 'Emitida'), h('th', {}, 'Cliente'), h('th', {}, 'Factura'), h('th', {}, 'Renglones'), h('th', {}, 'Piezas'), h('th', {}, ''))),
         h('tbody', {}, notas.slice(0, 300).map((n) => h('tr', {},
-          h('td', {}, nombreSucursal(n.sucursalId)),
+          h('td', {}, nombreSucursal(n.retiroId || n.sucursalId), n.retiroId && n.retiroId !== n.sucursalId ? h('div', { class: 'texto-chico' }, `tomada en ${nombreSucursal(n.sucursalId)}`) : null),
           h('td', { title: `Identificador completo: ${identificadorDeNota(n, datos)}` }, h('strong', {}, String(n.numero)), n.demo ? h('span', { class: 'etiqueta-demo' }, 'DEMO') : null),
           h('td', {}, fechaYHora(n.fechaEmision)),
           h('td', {}, n.cliente),

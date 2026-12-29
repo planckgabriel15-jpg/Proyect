@@ -29,7 +29,7 @@ function entregaPorLaser(nota, datos) {
   return `desde ${d}/${m}/${a} (láser)`;
 }
 import { leerNumero, formatearCorto, formatearFecha, formatearHora } from './numeros.js';
-import { empresaDeNota, identificadorDeNota, repartoPorPlanta, plantaDeRenglon, buscarPlanta } from './empresas.js';
+import { localDeRetiro, empresaDeNota, identificadorDeNota, repartoPorPlanta, plantaDeRenglon, buscarPlanta } from './empresas.js';
 import { tienePendiente } from './pendiente.js';
 import { normalizarBoqueta, medidasDeTapa, tipoDeTapa } from './accesoriosCanaleta.js';
 import { calcularDesarrollo } from './desarrollo.js';
@@ -169,15 +169,18 @@ export function armarHoja(nota, datos) {
   const variasPlantas = repartoPorPlanta(nota, datos).length > 1;
   const momento = new Date(nota.fechaEmision || nota.fechaCreacion || Date.now());
   const sucursal = (datos.sucursales || []).find((s) => s.id === nota.sucursalId);
+  // En grande va el local de RETIRO: es a donde producción manda el pedido (área comercial, 29/12/2026).
+  const retiro = localDeRetiro(nota, datos);
   const vendedor = (datos.vendedores || []).find((v) => v.id === nota.vendedorId);
   const [a, m, d] = String(nota.fechaEntrega || '').split('-');
   const digitos = datos.config?.digitosNumeroNP ?? 7;
   return {
     empresa: empresaDeNota(nota, datos),
     origen: sucursal?.nombre || nota.sucursalId || '—',
-    // Como en el talonario: la sigla de la sucursal en grande (JBJ, D.A., MONSE…) y el teléfono abajo.
-    sigla: sucursal?.abreviatura || sucursal?.nombre || '—',
-    telefono: sucursal?.telefono || '',
+    // Como en el talonario: la sigla en grande (JBJ, D.A., MONSE…) y el teléfono abajo.
+    retiro: retiro?.nombre || '—',
+    sigla: retiro?.abreviatura || retiro?.nombre || '—',
+    telefono: retiro?.telefono || '',
     emitida,
     numero: emitida ? String(nota.numero) : 'BORRADOR',
     // "Nº 0011506": con ceros adelante, como el número impreso del talonario.
@@ -194,7 +197,7 @@ export function armarHoja(nota, datos) {
     urgente: nota.prioridad === 'urgente',
     renglones: (nota.renglones || []).map((renglon, i) => armarRenglonDeHoja(renglon, i, nota, datos, variasPlantas)),
     // La fecha ya está en el encabezado: en el pie va solo la hora de emisión.
-    pie: { vendedor: vendedor?.nombre || nota.vendedorId || '—', emision: emitida ? `Emitida a las ${formatearHora(momento)}` : 'BORRADOR (sin emitir)' },
+    pie: { vendedor: vendedor?.nombre || nota.vendedorId || '—', tomada: sucursal?.nombre || '—', emision: emitida ? `Emitida a las ${formatearHora(momento)}` : 'BORRADOR (sin emitir)' },
   };
 }
 

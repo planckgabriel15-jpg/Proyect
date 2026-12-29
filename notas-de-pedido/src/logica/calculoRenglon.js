@@ -8,7 +8,7 @@
 import { leerNumero, formatearCorto } from './numeros.js';
 import { calcularDesarrollo } from './desarrollo.js';
 import { calcularBanda, AVISO_REQUIERE_SOLDAR } from './banda.js';
-import { buscarCodigo } from './codigos.js';
+import { buscarCodigo, codigoProvisorio, limpiarCodigoManual } from './codigos.js';
 import { calcularDesarrolloEspecial, validarParametros } from './piezasEspeciales.js';
 import { validarTramos, validarLargo, validarMaterialYCantidad } from './validaciones.js';
 import { armarDescripcion } from './descripcion.js';
@@ -143,6 +143,8 @@ export function calcularRenglon(renglon, datos) {
   // ---- 5) Código (se BUSCA en la tabla, no se arma) ----
   const material = materiales.materiales.find((m) => m.id === renglon.materialId);
   const calibre = materiales.calibres.find((c) => c.id === renglon.calibreId);
+  // El vendedor lo puede cambiar antes de emitir (pedido del área comercial, 29/12/2026): lo escrito manda.
+  const codigoManual = limpiarCodigoManual(renglon.codigoManual);
   let codigo = { encontrado: false, codigo: null, aviso: null, generico: false };
   const plantillaDelRenglon = catalogo ? buscarPlantilla(catalogo, renglon.plantillaId) : null;
   const codigoDelCatalogo = codigoCargadoEnCatalogo(plantillaDelRenglon, renglon.parametros);
@@ -151,7 +153,7 @@ export function calcularRenglon(renglon, datos) {
     codigo = { encontrado: true, codigo: codigoDelCatalogo, aviso: null, generico: false };
   } else if (renglon.sinMaterial && renglon.codigoPendiente && !renglon.codigoGenerico) {
     // Producto sin código de facturación todavía: no se inventa ni se toma el de otro producto.
-    avisos.push(AVISO_CODIGO_PENDIENTE);
+    if (!codigoManual) avisos.push(AVISO_CODIGO_PENDIENTE);
   } else if (material && calibre) {
     const criterio = {
       elemento: renglon.elemento,
@@ -168,26 +170,39 @@ export function calcularRenglon(renglon, datos) {
         const generico = armarCodigoGenerico(renglon.codigoGenerico, renglon, materiales);
         if (generico) {
           codigo = { encontrado: true, codigo: generico, aviso: AVISO_CODIGO_GENERICO, generico: true };
-          avisos.push(AVISO_CODIGO_GENERICO);
+          if (!codigoManual) avisos.push(AVISO_CODIGO_GENERICO);
         }
       }
     } else {
       codigo = { ...buscarCodigo(codigos, criterio), generico: false };
     }
-    if (!codigo.encontrado) {
+    // Por ahora, lo que no está en la tabla se completa solo con un código provisorio.
+    const bandaDelCodigo = banda.numero ?? (porUnidad ? 'UN' : (desarrolloCm > 0 ? `D${desarrolloCm}` : null));
+    if (!codigo.encontrado && config.codigosProvisorios && !renglon.codigoPendiente && bandaDelCodigo !== null) {
+      codigo = { encontrado: true, codigo: codigoProvisorio(renglon.elemento, material.codigo, calibre.codigoEspesor, renglon.terminacion, bandaDelCodigo), aviso: AVISO_CODIGO_GENERICO, generico: true };
+      if (!codigoManual) avisos.push(AVISO_CODIGO_GENERICO);
+    }
+    if (!codigo.encontrado && !codigoManual) {
       if (renglon.codigoPendiente) {
         avisos.push(AVISO_CODIGO_PENDIENTE);
-      } else {
+      } else if (!config.codigosProvisorios || !errores.length) {
+        // (Con códigos provisorios solo puede faltar porque falta una medida, y eso ya está avisado.)
         errores.push(codigo.aviso || 'Código no encontrado: avisar a administración');
       }
     }
   }
 
+  const codigoAutomatico = codigo.encontrado ? codigo.codigo : null;
+  if (codigoManual && codigoManual !== codigoAutomatico) codigo = { encontrado: true, codigo: codigoManual, aviso: null, generico: false, manual: true };
+
   // ---- 5b) Códigos extra: tapas y boquetas puestas en la canaleta ----
   // Pedido de la empresa: se factura la canaleta con su código y, además, cada tapa
   // (con el código de la tapa suelta) y cada boqueta (con el de la boqueta suelta),
   // aunque ya vayan soldadas o engrampadas.
-  const codigosAdicionales = renglon.accesorios ? codigosDeAccesorios(renglon, datos) : [];
+  const codigosAdicionales = (renglon.accesorios ? codigosDeAccesorios(renglon, datos) : []).map((extra) => {
+    const escrito = limpiarCodigoManual(renglon.codigosExtraManual?.[extra.codigo]);
+    return { ...extra, automatico: extra.codigo, codigo: escrito || extra.codigo };
+  });
 
   // ---- 6) Descripción ----
   const descripcion = armarDescripcion(renglon, materiales, { desarrolloCm, porUnidad, pendiente, empalme });
@@ -205,6 +220,7 @@ export function calcularRenglon(renglon, datos) {
     porUnidad,
     banda,
     codigo,
+    codigoAutomatico,
     codigosAdicionales,
     descripcion,
     errores,

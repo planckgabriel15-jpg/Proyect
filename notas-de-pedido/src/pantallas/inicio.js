@@ -7,7 +7,7 @@
 
 import { h, selector, fechaCorta, confirmar, mostrarAviso, logoDeEmpresa } from './util.js';
 import { estado, ir, vendedorActual, sucursalActual, empresaActual } from './estado.js';
-import { listaEmpresas, listaPlantas, sucursalesDeEmpresa, identificadorDeNota } from '../logica/empresas.js';
+import { localDeRetiro, listaEmpresas, listaPlantas, sucursalesDeEmpresa, identificadorDeNota } from '../logica/empresas.js';
 import { registrarAtajos, etiquetaAtajo } from './atajos.js';
 import * as almacenamiento from '../datos/almacenamiento.js';
 import { cargarContexto } from './contextoProduccion.js';
@@ -145,13 +145,14 @@ export async function pantallaInicio(contenedor) {
       return;
     }
     lista.append(h('table', { class: 'tabla-notas' },
-      h('thead', {}, h('tr', {}, h('th', {}, 'Estado'), h('th', {}, 'NP Nº'), h('th', {}, 'Fecha'), h('th', {}, 'Cliente'), h('th', {}, 'Factura'), h('th', {}, 'Renglones'), h('th', {}, 'Producción'), h('th', {}, ''))),
+      h('thead', {}, h('tr', {}, h('th', {}, 'Estado'), h('th', {}, 'NP Nº'), h('th', {}, 'Fecha'), h('th', {}, 'Cliente'), h('th', {}, 'Factura'), h('th', {}, 'Retira en'), h('th', {}, 'Renglones'), h('th', {}, 'Producción'), h('th', {}, ''))),
       h('tbody', {}, notas.map((n) => h('tr', {},
         h('td', {}, h('span', { class: `etiqueta-estado ${n.estado}` }, n.estado === 'emitida' ? 'EMITIDA' : 'borrador')),
         h('td', { title: n.numero ? `Identificador completo: ${identificadorDeNota(n, datos)}` : '' }, n.numero ? String(n.numero) : '—', n.demo ? h('span', { class: 'etiqueta-demo' }, 'DEMO') : null),
         h('td', {}, fechaCorta(n.fechaEmision || n.fechaModificacion || n.fechaCreacion)),
         h('td', {}, n.cliente || '(sin cliente)'),
         h('td', {}, n.factura || '—'),
+        h('td', {}, localDeRetiro(n, datos)?.nombre || '(falta)', n.sucursalId !== estado.sesion.sucursalHoyId ? h('div', { class: 'texto-chico' }, `tomada en ${datos.sucursales.find((s) => s.id === n.sucursalId)?.nombre || '—'}`) : null),
         h('td', {}, String(n.renglones?.length || 0)),
         h('td', {}, estadoDeNota.has(n.id) ? etiquetaEstado(estadoDeNota.get(n.id)) : '—'),
         h('td', { class: 'acciones' },

@@ -19,6 +19,7 @@ import {
   CUADRADITO, ESCALAS_CM, FORMAS, SIN_MEDIDA, escalaDe, textoDeCota, medidasSinCompletar, posicionDelNumero, medirEnCm,
   imanarEnTablero, cajaDe, trazoEnPunto, indicesDelGrupo, moverTrazos, estirarTrazos, girarTrazos, espejarTrazos,
   duplicarTrazos, desagrupar, ponerForma, ponerPlegado, proximaSinMedida,
+  SE_MIDEN_SOLOS, cotasDeFigura, ponerConMedidas, figuraElegida, cambiarFigura, alternarMedidas,
 } from '../logica/tablero.js';
 import { formatearCorto } from '../logica/numeros.js';
 
@@ -26,10 +27,10 @@ import { formatearCorto } from '../logica/numeros.js';
 const HERRAMIENTAS = [
   { id: 'elegir', texto: 'Elegir', icono: 'M5 3l13 8-6 1.5L9 19z', ayuda: 'Tocá algo dibujado para moverlo, estirarlo o borrarlo. Tocá una medida para cambiarla.' },
   { id: 'lapiz', texto: 'Lápiz', icono: 'M4 17c3-9 5 3 8-5s4 2 8-6', ayuda: 'Dibujá a mano alzada.' },
-  { id: 'linea', texto: 'Línea', icono: 'M4 19L20 5', ayuda: 'Arrastrá de un punto al otro.' },
+  { id: 'linea', texto: 'Línea', icono: 'M4 19L20 5', ayuda: 'Arrastrá de un punto al otro: la medida sale sola. Tocala con Elegir para escribir otra.' },
   { id: 'plegado', texto: 'Plegado', icono: 'M4 6v12h9l7-8', grueso: true, ayuda: 'Tocá cada pliegue. Para terminar, tocá de nuevo el último punto: las medidas se ponen solas.' },
-  { id: 'rect', texto: 'Rectángulo', icono: 'M4 6h16v12H4z', ayuda: 'Arrastrá de una esquina a la opuesta.' },
-  { id: 'circulo', texto: 'Círculo', icono: 'M12 4a8 8 0 1 0 .01 0z', ayuda: 'Arrastrá del centro al borde.' },
+  { id: 'rect', texto: 'Rectángulo', icono: 'M4 6h16v12H4z', ayuda: 'Arrastrá de una esquina a la opuesta: ancho y alto salen solos. Tocalos con Elegir para escribir otros.' },
+  { id: 'circulo', texto: 'Círculo', icono: 'M12 4a8 8 0 1 0 .01 0z', ayuda: 'Arrastrá del centro al borde: el diámetro sale solo. Tocalo con Elegir para escribir otro.' },
   { id: 'arco', texto: 'Curva', icono: 'M4 18Q12 0 20 18', ayuda: 'Arrastrá de punta a punta y después, con Elegir, tirá del punto del medio.' },
   { id: 'oculta', texto: 'Oculta', icono: 'M4 19L20 5', cortada: true, ayuda: 'Línea cortada: lo que queda atrás o por dónde se pliega.' },
   { id: 'cota', texto: 'Medida', icono: 'M4 12h16M7 9l-3 3 3 3M17 9l3 3-3 3', ayuda: 'Arrastrá entre los dos puntos: se mide sola y podés escribir otra medida.' },
@@ -115,6 +116,12 @@ export function abrirCroquis({ croquis, titulo = 'Trabajo especial', alGuardar, 
   /** Puntos que se pueden agarrar de lo elegido: las puntas de una línea o la esquina de una forma. */
   function agarres() {
     if (!elegidos.length) return [];
+    // Una figura con sus medidas se corrige tirando de sus puntos: las medidas la siguen.
+    const figura = figuraElegida(dibujo.trazos, elegidos);
+    if (figura >= 0) {
+      return dibujo.trazos[figura].puntos.map((p, k) => ({ tipo: 'punto', trazo: figura, k, x: p[0], y: p[1] }))
+        .filter((a) => dibujo.trazos[figura].tipo !== 'circulo' || a.k === 1);
+    }
     const [i] = elegidos;
     const t = dibujo.trazos[i];
     if (elegidos.length === 1 && ['linea', 'oculta', 'cota', 'flecha', 'arco', 'plegado', 'circulo'].includes(t.tipo)) {
@@ -151,9 +158,10 @@ export function abrirCroquis({ croquis, titulo = 'Trabajo especial', alGuardar, 
   }
 
   function vistaPrevia() {
-    if (enCurso.tipo !== 'plegado') return [enCurso];
+    const conMedidas = (t) => [t, ...cotasDeFigura(t, dibujo.trazos)];
+    if (enCurso.tipo !== 'plegado') return SE_MIDEN_SOLOS.includes(enCurso.tipo) ? conMedidas(enCurso) : [enCurso];
     const puntos = enCurso.hasta ? enCurso.puntos.concat([enCurso.hasta]) : enCurso.puntos;
-    return puntos.length > 1 ? [{ tipo: 'plegado', puntos }] : [];
+    return puntos.length > 1 ? conMedidas({ tipo: 'plegado', puntos }) : [];
   }
 
   /** Punto del lienzo (en sus coordenadas) donde está el puntero. */
@@ -205,6 +213,7 @@ export function abrirCroquis({ croquis, titulo = 'Trabajo especial', alGuardar, 
         boton('Duplicar', () => { const r = duplicarTrazos(dibujo.trazos, elegidos); dibujo.trazos = r.trazos; elegidos = r.indices; anotar(); dibujar(); }),
         boton('Girar 90°', aplicar(girarTrazos)),
         boton('Espejar', aplicar(espejarTrazos)),
+        figuraElegida(dibujo.trazos, elegidos) >= 0 ? boton(elegidos.length > 1 ? 'Quitar medidas' : 'Poner medidas', () => { const r = alternarMedidas(dibujo.trazos, elegidos); dibujo.trazos = r.trazos; elegidos = r.indices; anotar(); dibujar(); }) : null,
         elegidos.length > 1 ? boton('Separar en líneas', () => { dibujo.trazos = desagrupar(dibujo.trazos, elegidos); elegidos = []; anotar(); dibujar(); mostrarAviso('Listo: ahora cada línea se elige por separado.', 'ok'); }) : null,
         boton('Borrar', borrarElegidos, 'peligro')].filter(Boolean));
     } else barraElegido.replaceChildren();
@@ -372,7 +381,11 @@ export function abrirCroquis({ croquis, titulo = 'Trabajo especial', alGuardar, 
       const { trazo, k } = gesto.agarre;
       const t = gesto.original[trazo];
       const otro = t.puntos[k === 0 ? 1 : k - 1];
-      dibujo.trazos = gesto.original.map((x, i) => (i === trazo ? { ...x, puntos: x.puntos.map((y, j) => (j === k ? acomodar(p, otro, e, [trazo]) : y)) } : x));
+      const puntos = t.puntos.map((y, j) => (j === k ? acomodar(p, t.tipo === 'rect' ? null : otro, e, elegidos) : y));
+      if (puntos.some((y, j) => j && Math.hypot(y[0] - puntos[j - 1][0], y[1] - puntos[j - 1][1]) < 4)) return; // no se aplasta
+      dibujo.trazos = figuraElegida(gesto.original, elegidos) === trazo
+        ? cambiarFigura(gesto.original, elegidos, trazo, puntos)
+        : gesto.original.map((x, i) => (i === trazo ? { ...x, puntos } : x));
     }
     dibujar();
   });
@@ -391,7 +404,8 @@ export function abrirCroquis({ croquis, titulo = 'Trabajo especial', alGuardar, 
       const largo = Math.hypot(b[0] - a[0], b[1] - a[1]);
       // Un toque sin arrastrar no deja una línea de largo 0.
       if (t.tipo === 'lapiz' ? t.puntos.length >= 2 : largo >= 4) {
-        dibujo.trazos.push(t);
+        if (SE_MIDEN_SOLOS.includes(t.tipo)) dibujo.trazos = ponerConMedidas(dibujo.trazos, t).trazos;
+        else dibujo.trazos.push(t);
         anotar();
         dibujar();
         if (t.tipo === 'cota') escribir(dibujo.trazos.length - 1);
