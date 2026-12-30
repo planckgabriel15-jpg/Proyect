@@ -37,7 +37,10 @@ import { tienePendiente, perfilFinal, activarPendiente } from '../logica/pendien
 import { svgPendienteLateral } from '../vistas2d/pendienteSvg.js';
 import { estado } from './estado.js';
 import { medidasDibujables } from '../logica/fotoCalculo.js';
-import { esTrabajoEspecifico, tieneCroquis, pideDibujo } from '../logica/dibujo.js';
+import { esTrabajoEspecifico, tieneCroquis, tieneDibujoPropio, pideDibujo } from '../logica/dibujo.js';
+import { tieneTaller, resumenDelTaller } from '../logica/taller.js';
+import { svgDelTaller } from '../vistas2d/tallerSvg.js';
+import { abrirTaller } from './taller.js';
 import { abrirCroquis } from './croquis.js';
 import { pasaPorLaser, destinoDespuesDelLaser } from '../logica/laser.js';
 import { svgDelCroquis } from '../vistas2d/croquisSvg.js';
@@ -308,7 +311,7 @@ export function abrirAsistente(opciones) {
   }
 
   /**
-   * Lo que no está en el catálogo se dibuja: dos entradas grandes, arriba de todo.
+   * Lo que no está en el catálogo se dibuja: tres entradas grandes, arriba de todo.
    * El plegado arma perfil, desarrollo y código solos; el trabajo especial abre el tablero.
    */
   function entradasParaDibujar() {
@@ -318,14 +321,16 @@ export function abrirAsistente(opciones) {
         dibujo: '<path class="trazo" d="M14 18v42h50V36l22-16"/><circle cx="14" cy="60" r="5"/><circle cx="64" cy="60" r="5"/><circle cx="64" cy="36" r="5"/>' },
       { plantilla: buscar('trabajo_especial'), titulo: 'Dibujar un trabajo especial', texto: 'Cajas, tapas, embudos, codos o lo que sea: poné una forma, estirala y cargale las medidas.',
         dibujo: '<path class="trazo fino" d="M12 32h48v34H12zM12 32l22-18h48L60 32M60 66l22-18V14"/><path class="cota" d="M12 75h48M12 71v8M60 71v8"/>' },
+      { plantilla: buscar('trabajo_especial'), en3d: true, titulo: 'Diseñar en 3D', texto: 'Partí de una chapa y plegala, cortala y agujereala. Ves la pieza armada y la chapa abierta con sus medidas.',
+        dibujo: '<path class="trazo fino" d="M10 52l30-16 46 14-32 18zM40 36V14l46 14v22M10 52V38l30-16"/><ellipse class="trazo fino" cx="63" cy="33" rx="7" ry="6"/>' },
     ].filter((e) => e.plantilla);
     return h('div', { class: 'entradas-dibujo' }, entradas.map((e) => h('button', {
-      type: 'button', class: 'entrada-dibujo', 'data-entrada': e.plantilla.id, onclick: () => elegirPlantilla(e.plantilla, true),
+      type: 'button', class: 'entrada-dibujo', 'data-entrada': e.en3d ? 'taller' : e.plantilla.id, onclick: () => elegirPlantilla(e.plantilla, e.en3d ? '3d' : true),
     }, h('span', { class: 'entrada-figura', html: `<svg viewBox="0 0 96 84" aria-hidden="true">${e.dibujo}</svg>` }),
     h('span', {}, h('strong', {}, e.titulo), h('span', { class: 'entrada-texto' }, e.texto)))));
   }
 
-  /** @param {boolean} [dibujar]  abre el tablero apenas aparece la ficha */
+  /** @param {boolean|'3d'} [dibujar]  abre el tablero (o el taller 3D) apenas aparece la ficha */
   function elegirPlantilla(plantilla, dibujar = false) {
     borrador = crearRenglonDesdePlantilla(plantilla, datos.config);
     // Arranca con el material de la pieza anterior de esta nota o el último que usó el vendedor (se ve y se cambia en la ficha).
@@ -335,7 +340,8 @@ export function abrirAsistente(opciones) {
     // Un plegado que arranca vacío se empieza por el dibujo (en el celular, su pestaña).
     pestanaCelular = usaPizarra() && !borrador.perfil?.tramos?.length ? '2d' : 'medidas';
     dibujarPaso();
-    if (dibujar && pideDibujo(plantilla)) abrirTablero();
+    if (dibujar === '3d') abrirDiseno();
+    else if (dibujar && pideDibujo(plantilla)) abrirTablero();
   }
 
   function tarjetaDePlantilla(plantilla, empresa) {
@@ -468,7 +474,7 @@ export function abrirAsistente(opciones) {
     }
     // Croquis a mano (trabajos especiales): abierto si la plantilla lo pide o si ya tiene un dibujo.
     const panelTablero = conTablero ? h('section', { class: 'panel panel-tablero' }, seccionCroquis()) : null;
-    if (!conTablero) panelMedidas.append(plegable('croquis', tieneCroquis(borrador), seccionCroquis()));
+    if (!conTablero) panelMedidas.append(plegable('croquis', tieneDibujoPropio(borrador), seccionCroquis()));
     panelMedidas.append(plegable('mas', Boolean(borrador.conPendiente || borrador.observaciones || borrador.desarrolloManualCm || borrador.conDibujo !== undefined && borrador.conDibujo !== null), seccionMasOpciones()));
 
     // --- Pestañas para celular ---
@@ -526,7 +532,7 @@ export function abrirAsistente(opciones) {
       const texto = describirCortes(borrador.cortes).replace(/^c\/ /, '');
       return `Cortes en la chapa: ${texto || 'ninguno'}`;
     }
-    if (id === 'croquis') return tieneCroquis(borrador) ? 'Dibujo libre: cargado' : 'Agregar un dibujo libre (detalles que no se cargan con medidas)';
+    if (id === 'croquis') return tieneTaller(borrador) ? 'Diseño en 3D: cargado' : tieneCroquis(borrador) ? 'Dibujo libre: cargado' : 'Agregar un dibujo o un diseño en 3D (detalles que no se cargan con medidas)';
     const partes = [];
     if (borrador.conPendiente) partes.push('con pendiente');
     if (borrador.desarrolloManualCm) partes.push('desarrollo a mano');
@@ -550,6 +556,35 @@ export function abrirAsistente(opciones) {
     });
   }
 
+  /** El taller de chapa (pliegues, cortes y agujeros en 3D y 2D). */
+  function abrirDiseno() {
+    abrirTaller({
+      taller: borrador.taller,
+      titulo: borrador.parametros?.descripcion || buscarPlantilla(datos.catalogo, borrador.plantillaId)?.nombre || 'trabajo especial',
+      alGuardar: (nuevo) => { borrador.taller = nuevo; refrescarCroquis(); },
+    });
+  }
+
+  /** Lo diseñado en 3D, con la chapa que lleva para usarla de desarrollo y largo. */
+  function seccionTaller(plantilla) {
+    const disenado = tieneTaller(borrador);
+    if (!disenado) return h('div', { class: 'barra-botones' }, h('button', { type: 'button', class: 'boton', 'data-accion': 'abrir-taller', onclick: abrirDiseno }, 'Diseñar en 3D: plegar, cortar y agujerear'));
+    const partes = resumenDelTaller(borrador.taller);
+    const [r] = partes;
+    const llevaDesarrollo = (plantilla?.parametros || []).some((d) => d.id === 'desarrolloCm');
+    // Con una sola parte la chapa sale del diseño: se ofrece, no se carga sola.
+    const ofrecer = partes.length === 1 && llevaDesarrollo && (leerNumero(borrador.parametros.desarrolloCm) !== r.desarrolloCm || leerNumero(borrador.largoCm) !== r.largoCm);
+    return h('div', { class: 'seccion-taller' },
+      h('button', { type: 'button', class: 'croquis-tapa dibujado', 'data-accion': 'abrir-taller', onclick: abrirDiseno, 'aria-label': 'Corregir el diseño 3D' }, h('span', { class: 'croquis-vista', html: svgDelTaller(borrador.taller) })),
+      ofrecer ? h('p', { class: 'aviso-caja oferta-desarrollo' }, `Abierta, la chapa mide ${formatearCorto(r.desarrolloCm, 1)} × ${formatearCorto(r.largoCm, 1)} cm. `, h('button', {
+        type: 'button', class: 'boton chico principal', 'data-accion': 'usar-chapa',
+        onclick: () => { borrador.parametros.desarrolloCm = r.desarrolloCm; borrador.largoCm = r.largoCm; refrescarCamposPaso2(); refrescarCroquis(); },
+      }, 'Usarla como desarrollo y largo')) : null,
+      partes.length > 1 ? h('p', { class: 'aviso-caja' }, `Son ${partes.length} partes: ${partes.map((p) => `${p.nombre} ${formatearCorto(p.desarrolloCm, 1)} × ${formatearCorto(p.largoCm, 1)}`).join('; ')} cm. El desarrollo y el largo a cobrar los cargás vos.`) : null,
+      h('div', { class: 'barra-botones' }, h('button', { type: 'button', class: 'boton chico', onclick: abrirDiseno }, 'Corregir el diseño'),
+        h('button', { type: 'button', class: 'boton chico peligro', onclick: () => { if (confirmar('¿Quitar el diseño 3D?')) { borrador.taller = null; refrescarCroquis(); } } }, 'Quitar')));
+  }
+
   function refrescarCroquis() {
     contenido.querySelector('[data-seccion="croquis"]')?.replaceWith(seccionCroquis());
     actualizar();
@@ -564,7 +599,8 @@ export function abrirAsistente(opciones) {
     const ofrecer = suma && leerNumero(borrador.parametros.desarrolloCm) !== suma;
     return h('section', { class: 'panel-croquis', 'data-seccion': 'croquis', 'data-campo': 'croquis' },
       h('h3', {}, 'Dibujo del trabajo'),
-      h('button', { type: 'button', class: `croquis-tapa${dibujado ? ' dibujado' : ''}`, 'data-accion': 'abrir-tablero', onclick: () => abrirTablero(), 'aria-label': dibujado ? 'Corregir el dibujo' : 'Dibujar el trabajo' },
+      seccionTaller(plantilla),
+      tieneTaller(borrador) && !dibujado ? h('button', { type: 'button', class: 'boton chico', onclick: () => abrirTablero() }, 'Agregar además un dibujo a mano') : h('button', { type: 'button', class: `croquis-tapa${dibujado ? ' dibujado' : ''}`, 'data-accion': 'abrir-tablero', onclick: () => abrirTablero(), 'aria-label': dibujado ? 'Corregir el dibujo' : 'Dibujar el trabajo' },
         dibujado
           ? h('span', { class: 'croquis-vista', html: svgDelCroquis(borrador.croquis, { ancho: 560, recortar: true }) })
           : h('span', { class: 'croquis-vacio' }, h('strong', {}, 'Tocá acá para dibujar'), h('span', {}, 'Con formas ya armadas, líneas, medidas y textos. Se imprime en la nota.'))),

@@ -17,7 +17,7 @@ El vendedor:
 4. obtiene solo el **desarrollo**, la **banda** y el **código** (de la tabla de facturación o, si el producto no está, un código genérico como CL1010N);
 5. elige material, calibre, color y cantidad de piezas (la nota muestra además la **cantidad de chapas** = piezas × largo ÷ 2,44 y el **tiempo estándar** de fabricación);
 6. emite e imprime (o guarda en PDF) una nota prolija para producción, **con cada dato una sola vez** (el 3D es opcional por nota y por renglón); si falta algo, se marca al lado del campo;
-7. para trabajos especiales (tapa cielo, gabinete, replegado…) toca **Dibujar un trabajo especial**: un tablero con formas para empezar (caja, bandeja, tapa, caño, embudo, codo…), líneas, medidas y textos, que se imprime en la nota; los plegados se dibujan y corrigen **arrastrando los puntos del perfil** (**Dibujar un plegado**); lo estándar va sin dibujo, como en el talonario;
+7. para trabajos especiales (tapa cielo, gabinete, replegado…) toca **Dibujar un trabajo especial**: un tablero con formas para empezar (caja, bandeja, tapa, caño, embudo, codo…), líneas, medidas y textos, que se imprime en la nota; los plegados se dibujan y corrigen **arrastrando los puntos del perfil** (**Dibujar un plegado**); si necesita pliegues, cortes y agujeros toca **Diseñar en 3D** (el **taller de chapa**): trabaja sobre la pieza armada o la chapa abierta y la nota sale con las dos vistas y la tabla de corte; lo estándar va sin dibujo, como en el talonario;
 8. puede **repetir** una nota anterior (mismo cliente y mismas piezas) y ve en Inicio el **estado de producción** de sus notas.
 
 Además de piezas plegadas y especiales, una nota puede llevar **artículos de reventa**, **piezas metalmecánicas a
@@ -109,7 +109,7 @@ cd notas-de-pedido
 npm test          # es lo mismo que:  node --test
 ```
 
-Tiene que terminar con `# fail 0`. Hay 117 pruebas; los **16 casos obligatorios** de la especificación están en `tests/casos-obligatorios.test.js`. Las pruebas no usan el navegador: prueban la lógica (`src/logica/`), el almacenamiento (con un "navegador falso" en memoria) y los dibujos 2D.
+Tiene que terminar con `# fail 0`. Hay 263 pruebas; los **16 casos obligatorios** de la especificación están en `tests/casos-obligatorios.test.js`. Las pruebas no usan el navegador: prueban la lógica (`src/logica/`), el almacenamiento (con un "navegador falso" en memoria) y los dibujos 2D.
 
 ---
 
@@ -139,6 +139,7 @@ src/pantallas/
   asistente.js                 "Agregar pieza" en 3 pasos (galería → medidas y dibujo → material)
   pizarraPerfil.js             el plegado editado sobre el dibujo 2D (reglas en logica/pizarra.js)
   croquis.js                   tablero para dibujar trabajos especiales (reglas en logica/tablero.js)
+  taller.js                    taller de chapa: diseño en 3D y 2D (cuentas en logica/taller.js, dibujos en vistas2d/tallerSvg.js y vistas3d/taller3d.js)
   editorTramos.js              tabla de tramos (Enter, deshacer/rehacer, atajos, corte láser, columnas de la punta final)
   editor3d.js                  editor 3D a pantalla completa: herramientas, propiedades de la parte elegida, resumen
   panelesPieza.js              paneles de tapas (también a medida), boquetas, cortes y empalme (paso 2 y editor 3D)

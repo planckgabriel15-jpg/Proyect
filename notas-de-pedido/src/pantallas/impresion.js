@@ -14,6 +14,7 @@
 // Se imprime con window.print(); desde ahí se puede "Guardar como PDF".
 // =============================================================
 
+import { svgDelTaller } from '../vistas2d/tallerSvg.js';
 import { h, mostrarAviso, logoDeEmpresa } from './util.js';
 import { etiquetaAtajo } from './atajos.js';
 import { estado } from './estado.js';
@@ -90,7 +91,8 @@ export async function pantallaImpresion(contenedor, notaId, imprimirYa = false) 
     const ficha = r.ficha.length ? h('dl', { class: 'hoja-ficha' }, r.ficha.flatMap((dato) => [h('dt', {}, dato.rotulo), h('dd', {}, dato.valor)])) : null;
     const notas = r.notas.length ? h('ul', { class: 'hoja-detalles' }, r.notas.map((n) => h('li', {}, h('strong', {}, `${n.rotulo}: `), n.valor))) : null;
     const croquis = r.croquis ? svgDelCroquis(r.croquis, { ancho: 520, recortar: true }) : '';
-    const hayFabricacion = Boolean(r.dibujo || ficha || notas || croquis);
+    const taller = r.taller ? svgDelTaller(r.taller) : '';
+    const hayFabricacion = Boolean(r.dibujo || ficha || notas || croquis || taller);
 
     tabla.append(h('tbody', { class: 'hoja-renglon' },
       h('tr', { class: 'fila-principal' },
@@ -111,6 +113,7 @@ export async function pantallaImpresion(contenedor, notaId, imprimirYa = false) 
           // Ficha de material junto al dibujo; debajo, la imagen 3D si el renglón la lleva.
           (ficha || r.con3d) ? h('div', { class: 'hoja-lateral' }, ficha, r.con3d ? h('div', { class: 'hoja-3d', 'data-renglon': r.id }) : null) : null,
           croquis ? h('div', { class: 'hoja-croquis', html: croquis }) : null,
+          taller ? h('div', { class: 'hoja-taller', html: taller }) : null,
           notas))) : null,
       // Vistas extra (corte láser, desde arriba, caras con cortes, tapas) en otra fila:
       // así un renglón largo puede seguir en la hoja siguiente sin dejar la primera vacía.

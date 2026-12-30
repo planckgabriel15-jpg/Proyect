@@ -82,6 +82,7 @@ async function mostrarPantalla() {
   if ((ruta === '#operario' || ruta === '#hoja-ruta') && rol !== 'jefe' && rol !== 'operario') { window.location.hash = '#ingreso'; return; }
   dibujarMenu(ruta);
   document.body.dataset.pantalla = ruta.slice(1) || 'inicio';
+  principal.classList.remove('entra');
   principal.replaceChildren(h('p', { class: 'texto-chico' }, 'Cargando…'));
   window.scrollTo(0, 0);
 
@@ -98,6 +99,7 @@ async function mostrarPantalla() {
     else if (ruta === '#pedido-laser') limpiarPantallaAnterior = await pantallaPedidoLaser(principal, parametro);
     else if (ruta === '#configuracion') limpiarPantallaAnterior = await pantallaConfiguracion(principal);
     else limpiarPantallaAnterior = await pantallaInicio(principal);
+    principal.classList.add('entra'); // la pantalla nueva aparece suave (ver "Movimiento" en base.css)
   } catch (error) {
     console.error(error);
     principal.replaceChildren(h('div', { class: 'aviso-caja error-caja' }, `Ocurrió un error: ${error.message}`), h('a', { href: '#inicio', class: 'boton' }, 'Volver al inicio'));

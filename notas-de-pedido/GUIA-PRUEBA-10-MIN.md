@@ -83,3 +83,10 @@ Objetivo: cargar la nota real de la empresa en el programa, con tapas y boqueta 
 |---|---|---|
 | | | |
 | | | |
+
+## Taller de chapa (3 minutos)
+
+1. En una nota nueva tocá **Agregar pieza → Diseñar en 3D → Bandeja o caja** y cargá 40, 30 y 8. Tiene que decir "Abierta: 46 × 56 cm".
+2. Tocá **Agujero**, después el fondo de la bandeja, poné diámetro 10 y **Aplicar**.
+3. Tocá **Abrir la chapa**: la bandeja se despliega.
+4. **Guardar el diseño** y después **Usarla como desarrollo y largo**. Al emitir, la hoja sale con la pieza armada, la chapa abierta y la tabla de corte.

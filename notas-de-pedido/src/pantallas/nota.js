@@ -36,6 +36,9 @@ import { svgDeEspecial } from '../vistas2d/especialSvg.js';
 import { abrirCroquis } from './croquis.js';
 import { svgDelCroquis } from '../vistas2d/croquisSvg.js';
 import { llevaDibujo, tieneCroquis, pideDibujo } from '../logica/dibujo.js';
+import { tieneTaller } from '../logica/taller.js';
+import { svgDelTaller } from '../vistas2d/tallerSvg.js';
+import { abrirTaller } from './taller.js';
 import { pasaPorLaser, destinoDespuesDelLaser, fechaListoDelLaser } from '../logica/laser.js';
 import { cargar3d } from '../vistas3d/cargar3d.js';
 
@@ -145,6 +148,7 @@ export async function pantallaNota(contenedor, notaId) {
     if (bloqueada) return;
     hayCambios = true;
     estadoGuardado.textContent = 'Cambios sin guardar…';
+    actualizarGuia();
     // Si estaba abierta la confirmación de emitir, cualquier cambio la cierra: hay que volver a revisar.
     if (confirmando) { zonaErrores.replaceChildren(); confirmando = false; }
   }
@@ -240,6 +244,39 @@ export async function pantallaNota(contenedor, notaId) {
     lugar.classList.add('campo-con-error');
     lugar.append(h('span', { class: 'error-campo', role: 'alert' }, mensaje));
   }
+  // ---------- guía de pasos: qué está listo y qué falta para emitir ----------
+
+  const guia = h('ol', { class: 'guia-nota', 'aria-label': 'Pasos de la nota' });
+  let resultadosDeHoy = [];
+  function actualizarGuia() {
+    const faltan = faltantesDeNota(nota, resultadosDeHoy);
+    const datosQueFaltan = faltan.filter((f) => f.donde === 'encabezado');
+    const conError = new Set(faltan.filter((f) => f.donde === 'renglon').map((f) => f.numero));
+    const n = nota.renglones.length;
+    const NOMBRES = { cliente: 'cliente', factura: 'factura', retiroId: 'dónde retira', sucursalId: 'sucursal' };
+    const pasos = [
+      { titulo: 'Datos del pedido', listo: !datosQueFaltan.length, detalle: datosQueFaltan.length ? `Falta ${Object.keys(NOMBRES).filter((c) => datosQueFaltan.some((f) => f.campo === c)).map((c) => NOMBRES[c]).join(', ')}` : 'Completos',
+        ir: () => encabezado.querySelector(`[data-campo="${Object.keys(NOMBRES).find((c) => datosQueFaltan.some((f) => f.campo === c)) || 'cliente'}"]`)?.querySelector('input, select')?.focus() },
+      { titulo: 'Piezas', listo: n > 0 && !conError.size, detalle: !n ? 'Agregá la primera' : conError.size ? `Revisá ${conError.size === 1 ? 'el renglón' : 'los renglones'} ${[...conError].join(', ')}` : `${n} ${n === 1 ? 'cargada' : 'cargadas'}`,
+        ir: () => { if (!n) abrir(null); else if (conError.size) editarRenglon(nota.renglones[[...conError][0] - 1]); else listaRenglones.scrollIntoView({ block: 'center' }); } },
+      { titulo: 'Emitir e imprimir', listo: false, detalle: faltan.length ? 'Cuando esté lo anterior' : 'Lista para emitir', ir: () => emitir() },
+    ];
+    const actual = pasos.findIndex((p) => !p.listo);
+    // Se cambia solo lo que cambió: así el foco no se pierde y la animación marca el paso que se completó.
+    pasos.forEach((p, i) => {
+      let li = guia.children[i];
+      if (!li) {
+        li = h('li', {}, h('button', { type: 'button', class: 'paso-nota', 'data-paso': i + 1 }, h('span', { class: 'paso-numero' }), h('span', { class: 'paso-textos' }, h('strong', {}, p.titulo), h('span', { class: 'paso-detalle' }))));
+        guia.append(li);
+      }
+      li.className = p.listo ? 'listo' : (i === actual ? 'actual' : '');
+      if (i === actual) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      li.querySelector('.paso-numero').textContent = p.listo ? '✓' : i + 1;
+      li.querySelector('.paso-detalle').textContent = p.detalle;
+      li.firstChild.onclick = p.ir;
+    });
+  }
+
   function quitarError(campo) {
     const lugar = encabezado.querySelector(`[data-campo="${campo}"]`);
     lugar?.classList.remove('campo-con-error');
@@ -261,6 +298,7 @@ export async function pantallaNota(contenedor, notaId) {
   const zonaStock = h('div');
   const dibujarStock = () => zonaStock.replaceChildren(...[stock && panelDeStock(nota, datos, stock)].filter(Boolean));
 
+  let yaVistos = null; // renglones que ya estaban dibujados
   function dibujarRenglones() {
     actualizarResumenOpciones();
     dibujarStock();
@@ -274,8 +312,10 @@ export async function pantallaNota(contenedor, notaId) {
     const textoReparto = reparto.length > 1 ? ` · Se reparte sola: ${reparto.map((g) => `${g.nombre} (renglón ${g.renglones.map((n) => n + 1).join(', ')})`).join(' · ')}` : '';
     // El tiempo total es un dato de producción: queda como texto chico (el de cada pieza está en "ver cálculo").
     totalTiempo.textContent = nota.renglones.length ? `Fabricación estimada: ${textoDeTiempo(tiempoTotal.totalEstandarS)}${textoReparto}` : '';
+    resultadosDeHoy = [];
     nota.renglones.forEach((renglon, i) => {
       const r = calcularRenglon(renglon, datos);
+      resultadosDeHoy.push(r);
       const tiempo = tiempoDeRenglon(renglon, datos, modelo, r);
       const cantidad = cantidadDeLaNota(renglon, r, datos.config);
       const diferencia = explicarDiferencia(renglon, r, datos.config);
@@ -283,7 +323,9 @@ export async function pantallaNota(contenedor, notaId) {
       const con3d = mostrar3d(renglon, nota, datos) && medidasDibujables(renglon, r);
       // Lo estándar va sin dibujo (como en el talonario); el croquis a mano, si hay, se ve en la tarjeta.
       let miniatura = null;
-      if (tieneCroquis(renglon)) {
+      if (tieneTaller(renglon)) {
+        miniatura = h('div', { class: 'miniatura-renglon', html: svgDelTaller(renglon.taller, { chico: true }) });
+      } else if (tieneCroquis(renglon)) {
         miniatura = h('div', { class: 'miniatura-renglon', html: svgDelCroquis(renglon.croquis, { ancho: 200, recortar: true }) });
       } else if (llevaDibujo(renglon, datos.catalogo) && !renglon.sinDibujo && renglon.generador3d !== 'articulo') {
         miniatura = h('div', { class: 'miniatura-renglon', 'data-renglon': renglon.id, 'data-con3d': con3d ? 'si' : 'no',
@@ -293,7 +335,7 @@ export async function pantallaNota(contenedor, notaId) {
       }
       // Tocar el dibujo abre lo que se dibujó: el tablero o la pieza.
       if (miniatura) {
-        const abrirDibujo = () => (tieneCroquis(renglon) ? dibujarRenglon(renglon, r.descripcion) : editarRenglon(renglon));
+        const abrirDibujo = () => (tieneTaller(renglon) ? disenarRenglon(renglon, r.descripcion) : tieneCroquis(renglon) ? dibujarRenglon(renglon, r.descripcion) : editarRenglon(renglon));
         miniatura.classList.add('se-toca');
         miniatura.title = 'Tocá para corregir el dibujo';
         miniatura.addEventListener('click', abrirDibujo);
@@ -336,7 +378,8 @@ export async function pantallaNota(contenedor, notaId) {
           pasaPorLaser(renglon) ? h('div', { class: 'linea-laser' }, h('strong', {}, 'Láser: '), `orden de producción para láser (${datos.config.laser?.demoraDiasHabiles ?? 5} días hábiles, listo el ${fechaCortaDia(fechaListoDelLaser(nota, datos))}) · después va a ${destinoDespuesDelLaser(renglon, nota, datos).nombre}`) : null),
         h('div', { class: 'acciones-renglon' },
           h('button', { type: 'button', class: 'boton', onclick: () => editarRenglon(renglon) }, 'Editar'),
-          tieneCroquis(renglon) || pideDibujo(buscarPlantilla(datos.catalogo, renglon.plantillaId))
+          tieneTaller(renglon) ? h('button', { type: 'button', class: 'boton', 'data-accion': 'disenar-renglon', onclick: () => disenarRenglon(renglon, r.descripcion) }, 'Corregir diseño') : null,
+          tieneCroquis(renglon) || !tieneTaller(renglon) && pideDibujo(buscarPlantilla(datos.catalogo, renglon.plantillaId))
             ? h('button', { type: 'button', class: `boton${tieneCroquis(renglon) ? '' : ' principal'}`, 'data-accion': 'dibujar-renglon', onclick: () => dibujarRenglon(renglon, r.descripcion) }, tieneCroquis(renglon) ? 'Corregir dibujo' : 'Dibujar') : null,
           h('button', { type: 'button', class: 'boton', onclick: () => duplicar(renglon) }, 'Duplicar'),
           renglon.sinDibujo ? null : h('button', {
@@ -347,6 +390,14 @@ export async function pantallaNota(contenedor, notaId) {
           h('button', { type: 'button', class: 'boton peligro', onclick: () => eliminar(renglon) }, 'Eliminar'))));
     });
     zonaErrores.replaceChildren();
+    actualizarGuia();
+    // La pieza que se acaba de agregar se marca un momento, para verla entrar en la nota.
+    if (yaVistos) {
+      const nuevas = nota.renglones.filter((r) => !yaVistos.has(r.id)).map((r) => listaRenglones.querySelector(`[data-renglon="${r.id}"].tarjeta-renglon`)).filter(Boolean);
+      nuevas.forEach((t) => t.classList.add('recien'));
+      nuevas[0]?.scrollIntoView({ block: 'nearest' });
+    }
+    yaVistos = new Set(nota.renglones.map((r) => r.id));
     dibujarMiniaturas3d();
   }
 
@@ -422,6 +473,10 @@ export async function pantallaNota(contenedor, notaId) {
       croquis: renglon.croquis, titulo, exigirMedidas: true,
       alGuardar: (nuevo) => { renglon.croquis = nuevo; marcarCambio(); guardar(); dibujarRenglones(); },
     });
+  }
+
+  function disenarRenglon(renglon, titulo) {
+    abrirTaller({ taller: renglon.taller, titulo, alGuardar: (nuevo) => { renglon.taller = nuevo; marcarCambio(); guardar(); dibujarRenglones(); } });
   }
 
   function duplicar(renglon) {
@@ -517,6 +572,7 @@ export async function pantallaNota(contenedor, notaId) {
       h('h1', {}, 'Nota de pedido'),
       h('span', { class: 'texto-chico' }, sucursal ? `Trabajando hoy en ${sucursal.nombre} · el número se asigna al emitir` : ''),
       datos.config.codigosProvisorios ? h('span', { class: 'etiqueta-supuesto', title: 'Se reemplazan importando la lista real en Configuración → Códigos' }, 'Códigos provisorios: falta cargar la lista de la empresa') : null),
+    guia,
     zonaRecuperar,
     encabezado,
     h('section', { class: 'panel' },

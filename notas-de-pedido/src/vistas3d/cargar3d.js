@@ -19,3 +19,8 @@ export function cargar3d() {
   }
   return promesa;
 }
+
+/** La vista 3D del Taller de chapa. Null si no hay internet: el taller sigue con el 2D. */
+export function cargarTaller3d() {
+  return import('./taller3d.js').then((m) => m.crearTaller3d).catch((error) => { console.warn('No se pudo cargar el 3D del taller:', error); return null; });
+}

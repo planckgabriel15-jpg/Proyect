@@ -566,3 +566,24 @@ Recorrido completo en navegador a 1366 y 390 px, sin errores. Supuestos y faltan
 | # | Qué se hizo | Cómo se verificó |
 |---|---|---|
 | I19 | La tapa puesta en una canaleta descuenta del depósito **solo si es estándar**: su perfil es igual al de la canaleta americana o la Hiper del catálogo (`tapasEstandar` en `datos/stock.json`), y descuenta de ese mismo artículo (izquierda o derecha). Las demás, y las tapas sueltas a medida, figuran **"para fabricar"** en la nota y en la hoja de corte. Corrige lo que I14 daba por supuesto | 1 prueba nueva y 2 adaptadas (245 en total, con una más de ida y vuelta de la planilla); navegador |
+
+## Pedido del 30/12/2026: animaciones, guía para el comercial y taller para diseñar en 2D y 3D
+
+> "Usaste la skill de diseño para que el programa tenga animaciones y sea intuitivo para el comercial. También para
+> trabajos muy especiales que pueda tener un entorno para dibujar en 2D o en 3D, donde pueda hacer cortes, dobleces,
+> agujeros y todas las herramientas para hacer cualquier tipo de diseño."
+
+**Cómo estaba:** la guía de diseño se había usado para colores, tamaños y foco, pero el programa no tenía ninguna animación.
+El 3D solo servía para los plegados de perfil.
+
+| # | Qué se hizo | Cómo se verificó |
+|---|---|---|
+| I20 | **Taller de chapa** (`logica/taller.js`, `pantallas/taller.js`, `vistas3d/taller3d.js`): se empieza con una chapa, disco, bandeja, L, U, Z, caño, cono o contorno dibujado, y se trabaja tocando la pieza **en el 3D o en la chapa abierta (2D)**. Herramientas: plegar un lado, doblar por una línea, cortar, agujero (redondo, rectangular o ranura, también en filas y columnas), calado libre, esquina (diagonal, redondeada o cuadrada) y muesca. Lo nuevo se ve en naranja antes de aplicarlo. Deshacer y rehacer. "Abrir la chapa" muestra cómo se pliega | 18 pruebas nuevas (263 en total); navegador a 1366 y 390 px con todas las herramientas |
+| I21 | **Las medidas son obligatorias:** sin la medida no se aplica. No deja agujeros fuera de la cara o encimados, cortes que dejen un pedazo suelto ni pliegues encimados. Avisa si la pieza no sale de una sola chapa o no entra en 1,22 × 2,44 | Pruebas |
+| I22 | **El diseño se imprime** con la pieza armada, la chapa abierta acotada y una **tabla de corte**: cada agujero numerado con su centro, los radios, las puntas de los contornos inclinados y el abanico de los conos | Pruebas; hoja A4 en PDF |
+| I23 | La chapa abierta se **ofrece** como desarrollo y largo del renglón: no se carga sola. El desarrollo es la suma de los lados, igual que siempre (sin descontar el radio del pliegue) | Prueba; navegador |
+| I24 | **Animaciones** cortas y con motivo: pantalla y ventanas que aparecen, pieza nueva marcada en la nota, paso completado, avisos. Sin ninguna si el sistema pide "reducir movimiento", ni al imprimir | Navegador: 0 animaciones con esa opción. Fuentes: `REFERENCIAS.md`, sección 7 |
+| I25 | **Guía de pasos en la nota** (Datos del pedido → Piezas → Emitir e imprimir): dice qué falta y tocándola lleva al lugar | Navegador |
+
+**No cambia ninguna regla confirmada.** El tablero de dibujo a mano sigue igual y se puede usar además del taller. Sin
+internet el taller funciona con el 2D y una vista fija de la pieza. Supuestos y límites: `PENDIENTES.md`, puntos 162 a 166.

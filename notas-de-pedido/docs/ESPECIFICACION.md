@@ -415,6 +415,7 @@ si se tocó alguna **regla confirmada de la sección 5**.
 
 | 09/12/2026 | **Bandas nuevas**, confirmadas por el área comercial: D10, D15, D20, D24, D30, D40, D50, D61, D70 y de 10 en 10 hasta D120 | **Sí, 5.3 Banda** (antes 30 / 60 / 120). Cambian los casos 2 (D60 → banda 61, código CG05P61), 3 (D20 → 20), 5 (D30,1 → 40) y 6 (D60,5 → 61). Siguen igual 1, 4 (D30 → 30), 7 (D120 → 120) y 8 (más de 120 requiere soldar). Códigos provisorios hasta que llegue la lista | `docs/CAMBIOS.md`, G1 y G2; `PENDIENTES.md`, 130 y 137 |
 | 29/12/2026 | **Stock** de cortes láser, chapas y recortes con descuento por nota, demanda y pedido al láser | **No.** La cantidad que se factura no cambia; el consumo físico se lleva aparte | `docs/CAMBIOS.md`, I14 a I18 |
+| 30/12/2026 | Taller de chapa (diseño en 2D y 3D con pliegues, cortes y agujeros), animaciones y guía de pasos en la nota | **No** | `docs/CAMBIOS.md`, I20 a I25; `PENDIENTES.md`, puntos 162 a 166 |
 
 Los 16 casos de prueba obligatorios de la sección 11 siguen pasando sin modificaciones (`tests/casos-obligatorios.test.js`).
 

@@ -109,6 +109,8 @@ export function crearRenglonDesdePlantilla(plantilla, config) {
     empalme: null,
     // Croquis a mano (trabajos especiales, ver vistas2d/croquisSvg.js). null = sin croquis.
     croquis: null,
+    // Diseño hecho en el taller de chapa (ver logica/taller.js). null = sin diseño.
+    taller: null,
     // Dibujo en la nota impresa: null = automático (solo trabajos específicos), true = sí, false = no.
     conDibujo: null,
   };

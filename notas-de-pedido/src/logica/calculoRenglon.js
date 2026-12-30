@@ -5,6 +5,7 @@
 // Es lo que usa el "panel de resultados" que se actualiza en vivo.
 // =============================================================
 
+import { validarTaller } from './taller.js';
 import { leerNumero, formatearCorto } from './numeros.js';
 import { calcularDesarrollo } from './desarrollo.js';
 import { calcularBanda, AVISO_REQUIERE_SOLDAR } from './banda.js';
@@ -132,6 +133,7 @@ export function calcularRenglon(renglonCargado, datos) {
 
   // ---- 2d) Dibujo del trabajo: todas sus medidas completas ----
   agregar(validarCroquis(renglon.croquis));
+  agregar(validarTaller(renglon.taller, config));
 
   // ---- 3) Material, calibre, color, cantidad ----
   agregar(validarMaterialYCantidad(renglon, materiales, config));

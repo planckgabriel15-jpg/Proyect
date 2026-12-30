@@ -19,6 +19,7 @@
 
 import { datosDelRenglon, mostrar3d, medidasDibujables } from './fotoCalculo.js';
 import { llevaDibujo as llevaDibujoSegunRegla, tieneCroquis } from './dibujo.js';
+import { tieneTaller } from './taller.js';
 import { pasaPorLaser, destinoDespuesDelLaser, fechaListoDelLaser, fechaMinimaPorLaser, ordenDeLaser } from './laser.js';
 
 /** Con láser y sin fecha pedida: "desde dd/mm/aaaa" (lo que tarda la orden de láser). */
@@ -154,6 +155,7 @@ export function armarRenglonDeHoja(renglon, indice, nota, datos, variasPlantas =
     adicionales: (foto.codigosAdicionales || []).map((extra) => ({ descripcion: `+ ${extra.descripcion} (puesta en la canaleta)`, codigo: extra.codigo, cantidad: `${extra.cantidad} u.` })),
     ficha: conDibujo ? fichaDeMaterial(renglon, datos.materiales) : [],
     croquis: tieneCroquis(renglon) ? renglon.croquis : null,
+    taller: tieneTaller(renglon) ? renglon.taller : null,
     notas,
     dibujo: !conDibujo ? null : (conPendiente ? 'pendiente' : (usaPerfil ? 'perfil' : 'especial')),
     con3d: conDibujo && mostrar3d(renglon, nota, datos) && medidasDibujables(renglon, vivo),

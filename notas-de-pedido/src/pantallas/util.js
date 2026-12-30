@@ -62,7 +62,8 @@ export function mostrarAviso(mensaje, tipo = 'info', segundos = 4) {
   }
   const aviso = h('div', { class: `aviso-flotante aviso-${tipo}`, role: 'status' }, mensaje);
   caja.append(aviso);
-  setTimeout(() => aviso.remove(), segundos * 1000);
+  setTimeout(() => aviso.classList.add('se-va'), segundos * 1000);
+  setTimeout(() => aviso.remove(), segundos * 1000 + 220);
 }
 
 /** Pregunta Sí/No. (window.confirm es simple y funciona en celular.) */

@@ -94,3 +94,14 @@ Se detallan en `docs/CATALOGO_GRUPO.md`. Resumen:
 | 40 | Informe corregido del depósito de Abasto (23/10/2026), documento interno | Familias y clases ABC del depósito | `datos/stock.json` → `familias`. No trae cantidades por pieza |
 
 No se pudieron abrir los originales de King (*Crack the Code*) ni de Jylänki (*A Thousand Ways to Pack the Bin*): se citan solo las fuentes leídas.
+
+## 7. Animaciones (30/12/2026)
+
+| # | Fuente | Qué dice | Qué se usó |
+|---|---|---|---|
+| 41 | Nielsen Norman Group. *Executing UX Animations: Duration and Motion Characteristics*. https://www.nngroup.com/articles/animation-duration/ — **abierta** | La mayoría entre 100 y 500 ms; respuestas simples, unos 100 ms; ventanas que aparecen, 200 a 300 ms; a los 500 ms ya molestan | Botones 150 ms, ventanas y pantallas 200 a 220 ms (`base.css`, "Movimiento") |
+| 42 | Nielsen Norman Group. *The Role of Animation and Motion in UX*. https://www.nngroup.com/articles/animation-purpose-ux/ — **abierta** | El movimiento atrae la atención; sin motivo, distrae y molesta | Solo se anima lo que informa algo: qué se abrió, qué entró, qué se completó |
+| 43 | W3C. *Understanding SC 2.3.3: Animation from Interactions*. https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html — **abierta** | Las animaciones que no son esenciales se tienen que poder apagar (`prefers-reduced-motion`) | Todas dependen de esa opción, también el "Abrir la chapa" |
+
+**Excepciones a propósito:** la marca de la pieza recién agregada dura 1,6 s y la chapa que se abre 1,1 s. Ninguna frena el trabajo.
+El taller de chapa se hizo con geometría propia; no se tomó de ninguna fuente ni programa.

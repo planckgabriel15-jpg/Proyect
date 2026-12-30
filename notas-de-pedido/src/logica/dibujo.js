@@ -14,13 +14,14 @@
 // TRABAJO ESPECÍFICO (con dibujo):
 //   - un perfil cambiado o dibujado (pieza especial libre, medidas distintas a las del catálogo);
 //   - con tapas, boquetas, cortes, corte láser, pendiente o empalme elegido a mano;
-//   - con croquis dibujado a mano (siempre se imprime);
+//   - con croquis dibujado a mano o diseñado en el taller de chapa (siempre se imprime);
 //   - si el vendedor lo pide en el renglón ("Dibujo: sí").
 // El vendedor puede forzar el dibujo con renglon.conDibujo = true o sacarlo con false.
 // =============================================================
 
 import { leerNumero } from './numeros.js';
 import { buscarPlantilla } from './renglones.js';
+import { tieneTaller } from './taller.js';
 
 /** Grupos del catálogo que son productos estándar (se conocen por el nombre). */
 export const GRUPOS_ESTANDAR = ['estandar'];
@@ -51,6 +52,11 @@ export function tieneCroquis(renglon) {
   return Boolean(renglon.croquis?.trazos?.length);
 }
 
+/** ¿Tiene algo dibujado por el vendedor? (tablero o taller de chapa) */
+export function tieneDibujoPropio(renglon) {
+  return tieneCroquis(renglon) || tieneTaller(renglon);
+}
+
 /**
  * ¿Es un trabajo que hay que DIBUJAR en el tablero? (no está en ningún catálogo: se fabrica por el dibujo)
  * Trabajos especiales, gabinetes, piezas metalmecánicas y servicios de taller sobre una pieza del cliente.
@@ -78,7 +84,7 @@ export function comoSeDibuja(plantilla) {
  * @param {object} [catalogo]  datos/catalogo.json (para comparar con la plantilla)
  */
 export function esTrabajoEspecifico(renglon, catalogo) {
-  if (tieneCroquis(renglon)) return true;
+  if (tieneDibujoPropio(renglon)) return true;
   const plantilla = catalogo ? buscarPlantilla(catalogo, renglon.plantillaId) : null;
   // Trabajo especial (desarrollo escrito a mano): siempre es específico.
   if (plantilla?.conCroquis || plantilla?.siempreConDibujo) return true;
@@ -97,7 +103,7 @@ export function esTrabajoEspecifico(renglon, catalogo) {
  * (conDibujo true/false); si no eligió, la regla de trabajo específico. Un croquis siempre se imprime.
  */
 export function llevaDibujo(renglon, catalogo) {
-  if (tieneCroquis(renglon)) return true;
+  if (tieneDibujoPropio(renglon)) return true;
   if (renglon.sinDibujo) return false;
   // Pedir el 3D en el renglón es pedir dibujo.
   if (renglon.conDibujo === true || renglon.mostrar3d === true) return true;

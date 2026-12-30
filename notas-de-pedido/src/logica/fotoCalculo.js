@@ -15,7 +15,7 @@
 
 import { calcularRenglon } from './calculoRenglon.js';
 import { cantidadDeLaNota } from './chapas.js';
-import { esTrabajoEspecifico, llevaDibujo, tieneCroquis } from './dibujo.js';
+import { esTrabajoEspecifico, llevaDibujo, tieneDibujoPropio } from './dibujo.js';
 
 /** Versión de la foto. 2 = agrega cantidad (chapas), empalme y pendiente. */
 export const VERSION_FOTO = 2;
@@ -93,7 +93,7 @@ export function medidasDibujables(renglon, resultado) {
 /** Lo que haría la regla automática para este renglón (sin elección del renglón ni de la nota). */
 export function mostrar3dPorDefecto(renglon, datos) {
   // Solo los trabajos específicos (ver logica/dibujo.js): lo estándar no lleva ni 2D ni 3D.
-  return esTrabajoEspecifico(renglon, datos.catalogo) && !tieneCroquis(renglon);
+  return esTrabajoEspecifico(renglon, datos.catalogo) && !tieneDibujoPropio(renglon);
 }
 
 /**

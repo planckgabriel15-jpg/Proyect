@@ -237,6 +237,11 @@ Detalle, fuentes y mediciones en `docs/CAMBIOS.md` (etapas D y E) y `docs/DIAGNO
 | 159 | **[LÍMITE] El stock queda en el navegador**, como las notas: cada equipo tiene el suyo. Para que las sucursales descuenten del mismo depósito hace falta pasar a la versión compartida (Google) | `src/datos/almacenamiento.js` |
 | 160 | **[A CONFIRMAR] Chapa de las tapas que se fabrican:** ¿se cortan en el taller con la chapa de Abasto o las hace G-TEC con la suya? Hoy se listan "para fabricar" y **no** descuentan chapa | `src/logica/stock.js` → `consumoDeNota` |
 | 161 | **[SUPUESTO] Las boquetas puestas en una canaleta** salen todas del depósito | `src/logica/stock.js` → `cortesDeRenglon` |
+| 162 | **[SUPUESTO] La chapa abierta no descuenta el radio del pliegue:** suma los lados, como la regla del desarrollo. **[A CONFIRMAR]** si el láser necesita la medida con descuento para piezas de ajuste justo | `src/logica/taller.js` |
+| 163 | **[LÍMITE] Taller:** los caños redondos y los conos no llevan agujeros ni cortes en diagonal, y no hay caras curvadas (rolado). Eso se dibuja a mano en el tablero o se arma con una chapa | `src/logica/taller.js` |
+| 164 | **[SUPUESTO] No se cargan las aletas de unión** (soldadura, remache o engrafe) de cajas y caños: si van, se agregan con "Plegar un lado" | `src/logica/taller.js` |
+| 165 | **[SUPUESTO] Una pieza de varias partes** no propone desarrollo: se lista la chapa de cada una y el vendedor carga lo que se factura | `src/pantallas/asistente.js` → `seccionTaller` |
+| 166 | **[A CONFIRMAR] Archivo para la máquina de láser** (por ejemplo DXF): hoy sale solo la hoja impresa con la tabla de corte. Hay que saber qué formato recibe G-TEC | — |
 
 ## G. Para cuando se pase a Google (Apps Script)
 

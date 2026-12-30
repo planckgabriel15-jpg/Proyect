@@ -797,3 +797,148 @@ details.plegable h3 { display: none; } /* el título ya está en el resumen */
 .hoja-corte .titulo-corte h1 { margin: 0; }
 .hoja-corte section { margin-bottom: 1rem; }
 .lista-guardar { padding-left: 1.2rem; }
+
+/* =============================================================
+   Taller de chapa: diseño en 3D y 2D (pantallas/taller.js)
+   ============================================================= */
+.taller-cuerpo { grid-template-columns: 208px minmax(0, 1fr) 270px; }
+.taller-panel { overflow-y: auto; background: var(--fondo); border: 1px solid var(--borde-suave); border-radius: 6px; padding: .7rem .8rem; }
+.taller-panel h3 { margin: 0 0 .5rem; }
+.taller-panel-contenido > h3 ~ h3 { margin-top: 1rem; }
+.taller-campo { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: .4rem 0; font-size: .95rem; }
+.taller-campo input, .taller-campo select { width: 5.5rem; min-height: 40px; font: inherit; font-size: 1rem; padding: .2rem .5rem; border: 2px solid var(--borde); border-radius: 6px; }
+.taller-campo input[maxlength] { width: 9rem; }
+.taller-entrada { display: flex; align-items: center; gap: .3rem; flex: none; }
+.taller-entrada .unidad { width: 1.6rem; }
+.taller-opciones { display: flex; flex-wrap: wrap; gap: .35rem; margin: .4rem 0 .7rem; }
+.taller-opciones .boton, .taller-barra3d .boton { margin: 0; }
+.taller-mas { margin: .6rem 0; }
+.taller-mas summary { cursor: pointer; padding: .3rem 0; font-weight: 600; font-size: .95rem; }
+.taller-mensaje { margin: .6rem 0; font-size: .92rem; min-height: 2.6em; }
+.taller-mensaje.mal { color: var(--peligro); font-weight: 600; }
+.taller-aplicar { width: 100%; margin: 0; }
+.taller-punto-escrito { display: flex; align-items: center; gap: .4rem; margin: .25rem 0; }
+.taller-punto-escrito input { width: 5rem; min-height: 38px; font: inherit; font-size: 1rem; padding: .2rem .5rem; border: 1px solid var(--borde); border-radius: 6px; }
+.taller-resumen { list-style: none; margin: 0; padding: 0; }
+.taller-parte { display: flex; flex-direction: column; gap: .1rem; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--fondo-suave); border: 1px solid var(--borde-suave); border-radius: 6px; padding: .5rem .6rem; margin-bottom: .4rem; cursor: pointer; }
+.taller-parte:hover { border-color: var(--principal); }
+.taller-parte:focus-visible { outline: 3px solid var(--resaltado); }
+
+.taller-centro-vistas { min-width: 0; min-height: 0; display: grid; gap: .6rem; }
+.taller-centro-vistas[data-vista="dos"] { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.taller-centro-vistas[data-vista="3d"] .taller-2d, .taller-centro-vistas[data-vista="2d"] .taller-lado3d { display: none; }
+.taller-lado3d { min-width: 0; min-height: 0; display: flex; flex-direction: column; gap: .4rem; }
+.taller-3d, .taller-2d { position: relative; min-width: 0; min-height: 0; border: 2px solid var(--borde); border-radius: 6px; overflow: hidden; background: #fff; }
+.taller-3d { flex: 1; background: #eef1f4; }
+.taller-3d .lienzo-3d, .taller-3d > svg, .taller-2d > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.taller-2d { cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; }
+.taller-3d .lienzo-3d { touch-action: none; cursor: crosshair; }
+.taller-barra3d { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+.taller-barra3d input[type="range"] { flex: 1 1 90px; min-width: 80px; min-height: 40px; accent-color: var(--principal); }
+.taller-vacio { padding: 1rem; margin: 0; color: #444; text-align: center; }
+
+.taller-cara { fill: #f3f6f8; stroke: #111; stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+.taller-cara.elegida { fill: #ffe8c9; }
+.taller-pliegue { stroke: var(--principal, #1d3c6e); stroke-width: 1.6; stroke-dasharray: 7 4; vector-effect: non-scaling-stroke; }
+.taller-cota { font-family: system-ui, sans-serif; font-weight: 600; fill: #111; paint-order: stroke; stroke: #fff; stroke-width: .25em; stroke-linejoin: round; pointer-events: none; }
+.taller-angulo { fill: var(--principal, #1d3c6e); }
+.taller-hueco, .taller-posicion { fill: #8a3b00; }
+.taller-posicion { font-weight: 400; }
+.taller-nombre { font-weight: 700; }
+.taller-centro { fill: #8a3b00; }
+.taller-marca, .taller-lado, .taller-linea { fill: none; stroke: #d94400; stroke-width: 3; vector-effect: non-scaling-stroke; }
+.taller-lado { stroke-width: 6; stroke-linecap: round; }
+.taller-viva { fill: #a33300; }
+.taller-punto { fill: #fff; stroke: #d94400; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.taller-punto.cierra { fill: #ffd9b8; }
+.taller-grilla { stroke: #dfe4e8; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.taller-dibujos { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem; }
+.taller-dibujos svg { display: block; flex: 1 1 200px; min-width: 0; max-width: 100%; height: auto; max-height: 42vh; }
+.croquis-tapa .taller-dibujos .taller-svg { flex-grow: 2; }
+.seccion-taller { margin-bottom: .6rem; }
+
+@media (max-width: 860px) {
+  .taller-cuerpo .croquis-herramientas { flex: none; }
+  .taller-centro-vistas { flex: 1 1 45%; min-height: 200px; }
+  .taller-centro-vistas[data-vista="dos"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr 1fr; }
+  .taller-centro-vistas[data-vista="dos"] .taller-barra3d { display: none; }
+  .taller-panel { flex: 0 1 auto; max-height: 40vh; }
+  .taller-panel .croquis-lista-formas { display: flex; }
+  .taller-mensaje { min-height: 0; }
+  .taller-barra3d { flex-wrap: nowrap; overflow-x: auto; }
+  .taller-barra3d .boton { flex: none; }
+}
+.taller-lado3d { position: relative; }
+.taller-invitacion { position: absolute; z-index: 1; inset: 0 0 auto; margin: 0; padding: 1.2rem 1rem; text-align: center; font-weight: 600; pointer-events: none; }
+.taller-panel .barra-botones { margin: 0; gap: .4rem; }
+.taller-panel .barra-botones .boton { margin: 0; }
+.taller-angulo { stroke-width: .5em; }
+@media (max-width: 860px) {
+  .taller-panel [data-accion="aplicar"] { position: sticky; bottom: 0; z-index: 1; box-shadow: 0 0 0 .5rem var(--fondo); }
+  .taller-ventana .atajo { display: none; }
+  .taller-ventana .croquis-encabezado .barra-botones { flex-wrap: nowrap; overflow-x: auto; max-width: 100%; }
+  .taller-ventana .croquis-encabezado .boton { flex: none; }
+}
+
+/* ---------- guía de pasos de la nota ---------- */
+.guia-nota { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; margin: 0 0 .75rem; padding: 0; }
+.guia-nota li { display: flex; }
+.paso-nota { flex: 1; min-width: 0; display: flex; align-items: center; gap: .7rem; min-height: 56px; padding: .4rem .8rem; text-align: left; font: inherit; color: var(--texto); background: var(--fondo); border: 2px solid var(--borde-suave); border-radius: var(--radio); cursor: pointer; }
+.paso-nota:hover { border-color: var(--principal); }
+.paso-nota:focus-visible { outline: 3px solid var(--resaltado); outline-offset: 1px; }
+.paso-numero { flex: none; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; border: 2px solid var(--borde); font-weight: 700; }
+.paso-textos { min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.paso-detalle { font-size: .88rem; color: #444; }
+.guia-nota .actual .paso-nota { border-color: var(--principal); }
+.guia-nota .actual .paso-numero { background: var(--principal); border-color: var(--principal); color: var(--principal-texto); }
+.guia-nota .listo .paso-numero { background: var(--ok); border-color: var(--ok); color: #fff; }
+@media (max-width: 640px) {
+  .guia-nota { gap: .3rem; }
+  .paso-nota { flex-direction: column; justify-content: flex-start; text-align: center; gap: .2rem; padding: .35rem .2rem; }
+  .paso-nota strong { font-size: .88rem; }
+  .paso-detalle { font-size: .78rem; }
+  .paso-numero { width: 1.7rem; height: 1.7rem; }
+}
+
+/* =============================================================
+   Movimiento
+   Cada animación dice algo: qué se abrió, qué entró en la nota, qué se completó. Son cortas (≤ 250 ms;
+   el resalte de la pieza nueva dura más pero no frena nada) y solo mueven opacidad y posición.
+   Con "reducir movimiento" en el sistema, o al imprimir, no hay ninguna.
+   ============================================================= */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .boton, .menu a, .tarjeta-plantilla, .entrada-dibujo, .croquis-herramienta, .croquis-forma, .croquis-tapa, .paso-nota, .paso-numero, .progreso li, .taller-parte, .tarjeta-renglon {
+    transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .15s ease;
+  }
+  .boton:active:not(:disabled), .paso-nota:active, .croquis-herramienta:active:not(:disabled) { transform: scale(.97); }
+  .tarjeta-plantilla:hover, .entrada-dibujo:hover, .croquis-forma:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, .16); }
+
+  .entra > * { animation: subir .22s ease-out backwards; }
+  .entra > *:nth-child(2) { animation-delay: .03s; }
+  .entra > *:nth-child(n+3) { animation-delay: .06s; }
+  .asistente, .croquis-ventana { animation: subir .2s ease-out; }
+  .asistente-contenido > * { animation: subir .22s ease-out; }
+  .taller-panel-contenido { animation: aparecer .16s ease-out; }
+  details[open] > :not(summary) { animation: bajar .18s ease-out; }
+  .aviso-caja { animation: aparecer .2s ease-out; }
+  .aviso-flotante { animation: subir .2s ease-out; }
+  .aviso-flotante.se-va { opacity: 0; transition: opacity .2s ease-in; }
+  .error-campo { animation: bajar .18s ease-out; }
+  .tarjeta-renglon.recien { animation: entra-pieza 1.6s ease-out; }
+  .guia-nota .listo .paso-numero { animation: completar .3s ease-out; }
+  .guia-nota .actual .paso-nota { box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
+  .taller-3d.taller-hecho { animation: hecho .5s ease-out; }
+}
+@keyframes subir { from { opacity: 0; transform: translateY(10px); } }
+@keyframes bajar { from { opacity: 0; transform: translateY(-6px); } }
+@keyframes aparecer { from { opacity: 0; } }
+@keyframes completar { from { transform: scale(.5); } 60% { transform: scale(1.15); } }
+@keyframes entra-pieza { 0% { opacity: 0; transform: translateY(-14px); box-shadow: 0 0 0 4px var(--resaltado); } 15% { opacity: 1; transform: none; } 60% { box-shadow: 0 0 0 4px var(--resaltado); } 100% { box-shadow: 0 0 0 4px transparent; } }
+@keyframes hecho { from { border-color: var(--ok); box-shadow: 0 0 0 4px var(--ok); } }
+.taller-ejes { fill: none; stroke: #8a3b00; stroke-width: 2.5; vector-effect: non-scaling-stroke; pointer-events: none; }
+.taller-origen { fill: #8a3b00; pointer-events: none; }
+.taller-tabla { padding: .3rem .6rem .6rem; font-size: .9rem; text-align: left; }
+.taller-tabla p { margin: .3rem 0; }
+.taller-tabla table { border-collapse: collapse; }
+.taller-tabla th, .taller-tabla td { border: 1px solid var(--borde-suave); padding: .15rem .5rem; text-align: left; vertical-align: top; }
+.taller-tabla th { white-space: nowrap; }
