@@ -320,7 +320,7 @@ Menú **Stock**. Lo carga el jefe de producción; el comercial solo mira.
 1. **Primera vez:** Cortes láser → **Importar una planilla (CSV)**, o "Contar / editar" en cada pieza. En **Chapas** y **Recortes** se carga lo que hay hoy. Lo que no se contó dice "Sin contar".
 2. **Al emitir una nota** se descuentan solos los cortes láser y las chapas. Primero se usan los recortes de la misma chapa. El botón **Hoja de corte**, en la nota impresa, dice de dónde cortar cada tira y qué recortes guardar con su número.
 3. Si el recorte no está: **No está o no sirve** en la hoja de corte, y se arma otro plan.
-4. Si una tapa o boqueta de una nota ya existe en el depósito con otro nombre: abrila en Cortes láser y tocá **Es la misma**.
+4. Las **tapas estándar** (americana, Hiper) salen del depósito; las demás aparecen "para fabricar" en la hoja de corte. Si una boqueta de una nota ya existe en el depósito con otro nombre: abrila en Cortes láser y tocá **Es la misma**.
 5. **Pedido al láser** dice cada cuánto y cuántas piezas mandar. Al llegar: **Llegó: cargar lo recibido**.
 
 Las cuentas aparecen a partir de 4 semanas de notas (o con la demanda de una planilla). Los porcentajes y plazos se cambian en **Parámetros**.

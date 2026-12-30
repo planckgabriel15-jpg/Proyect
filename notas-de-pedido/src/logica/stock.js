@@ -76,26 +76,34 @@ export function piezasDelCatalogo(datos) {
 /** Firma de un perfil: "1·20·32·7". Dos tapas son iguales si el perfil es igual. */
 const firma = (perfil) => (perfil?.tramos || []).map((t) => formatearCorto(leerNumero(t.medidaCm), 1)).join('·');
 
+const firmaCompleta = (perfil) => (perfil?.tramos || []).map((t) => `${leerNumero(t.medidaCm)}/${leerNumero(t.anguloPliegue)}`).join('·');
+
+/** Artículo del depósito para esa tapa, si es estándar (datos/stock.json → tapasEstandar); si no, null. */
+export function tapaEstandar(perfil, lado, datos) {
+  const igual = datos.stock.tapasEstandar.find((t) => t.canaletas.some((id) => firmaCompleta(buscarPlantilla(datos.catalogo, id)?.perfil) === firmaCompleta(perfil)));
+  return igual?.[lado] || null;
+}
+
 /**
  * Cortes láser que lleva un renglón: la pieza misma, si es de una familia del depósito, y las
- * tapas y boquetas puestas en la canaleta.
- * @returns {Array<{clave, nombre, familia, cantidad}>}
+ * tapas y boquetas puestas en la canaleta. Las tapas que no son estándar se fabrican:
+ * vienen con aFabricar = true y no descuentan del depósito.
+ * @returns {Array<{clave, nombre, familia, cantidad, aFabricar?: true}>}
  */
 export function cortesDeRenglon(renglon, datos) {
   const reglas = datos.stock;
   const piezas = piezasDe(renglon);
   const lista = [];
-  const sumar = (clave, nombre, familia, cantidad) => {
+  const sumar = (clave, nombre, familia, cantidad, extra = {}) => {
     const igual = lista.find((x) => x.clave === clave);
     if (igual) igual.cantidad += cantidad;
-    else lista.push({ clave, nombre, familia, cantidad });
+    else lista.push({ clave, nombre, familia, cantidad, ...extra });
   };
   const familia = familiaDePlantilla(renglon.plantillaId, reglas);
   if (familia && piezas > 0) {
     const plantilla = buscarPlantilla(datos.catalogo, renglon.plantillaId);
     const p = renglon.parametros || {};
     if (renglon.plantillaId === 'boqueta_suelta') sumar(claveBoqueta({ tipo: 'boqueta', ...p }, renglon), nombreDeBoqueta({ tipo: 'boqueta', ...p }), familia.id, piezas);
-    else if (renglon.plantillaId === 'tapa_suelta') sumarTapa(renglon.perfil, p.lado, piezas);
     else if (p.variante) sumar(`${renglon.plantillaId}|${p.variante}`, String(p.variante), familia.id, piezas);
     else {
       const medidas = Object.entries(p).filter(([, v]) => v !== '' && v !== null && v !== undefined).sort(([a], [b]) => a.localeCompare(b));
@@ -104,6 +112,7 @@ export function cortesDeRenglon(renglon, datos) {
       sumar(`${renglon.plantillaId}${medidas.length ? `|${medidas.map(([k, v]) => `${k}=${v}`).join(';')}` : ''}${materialDe(renglon)}`, `${plantilla?.nombre || renglon.plantillaId}${texto ? ` (${texto})` : ''}`, familia.id, piezas);
     }
   }
+  if (renglon.plantillaId === 'tapa_suelta') sumarTapa(renglon.perfil, renglon.parametros?.lado, piezas);
   if (renglon.accesorios) {
     for (const lado of ['izquierda', 'derecha']) {
       if (tipoDeTapa(renglon.accesorios, lado) !== 'ninguna') sumarTapa(perfilDeTapa(renglon, lado, datos.config), lado, piezas);
@@ -116,8 +125,10 @@ export function cortesDeRenglon(renglon, datos) {
   return lista;
 
   function sumarTapa(perfil, lado, cantidad) {
-    if (!perfil?.tramos?.length) return;
-    sumar(`tapa|${lado}|${firma(perfil)}${materialDe(renglon)}`, `tapa ${lado === 'derecha' ? 'der.' : 'izq.'} para canaleta ${firma(perfil)} (D${formatearCorto(calcularDesarrollo(perfil.tramos), 1)})`, 'tapas', cantidad);
+    if (!perfil?.tramos?.length || !(cantidad > 0)) return;
+    const estandar = tapaEstandar(perfil, lado, datos);
+    if (estandar) { sumar(estandar, estandar.split('|')[1], 'tapas', cantidad); return; }
+    sumar(`tapa|${lado}|${firma(perfil)}${materialDe(renglon)}`, `tapa ${lado === 'derecha' ? 'der.' : 'izq.'} para canaleta ${firma(perfil)} (D${formatearCorto(calcularDesarrollo(perfil.tramos), 1)})`, 'tapas', cantidad, { aFabricar: true });
   }
 }
 const claveBoqueta = (b, renglon) => `boqueta|${nombreDeBoqueta(b)}${materialDe(renglon)}`;
@@ -145,17 +156,19 @@ export const recortesDisponibles = (estado, clave = null) => estado.recortes.fil
 /**
  * Qué consumiría la nota con los recortes que hay hoy. No cambia nada: sirve para mostrarlo
  * antes de emitir y para registrarlo después.
- * @returns {{cortes: Array, planes: Array<{clave, chapas, origenes, recortesUsados, recortesNuevos, …}>, sinChapa: string[]}}
+ * @returns {{cortes: Array, aFabricar: Array (tapas que no son estándar), planes: Array<{clave, chapas, origenes, recortesUsados, recortesNuevos, …}>, sinChapa: string[]}}
  */
 export function consumoDeNota(nota, datos, estado, recortes = recortesDisponibles(estado)) {
   const cortes = [];
+  const aFabricar = [];
   const grupos = new Map();
   for (const renglon of nota.renglones || []) {
     for (const c of cortesDeRenglon(renglon, datos)) {
       const clave = estado.vinculos[c.clave] || c.clave;
-      const igual = cortes.find((x) => x.clave === clave);
+      const lista = c.aFabricar && clave === c.clave ? aFabricar : cortes;
+      const igual = lista.find((x) => x.clave === clave);
       if (igual) igual.cantidad += c.cantidad;
-      else cortes.push({ ...c, clave, nombre: estado.articulos[clave]?.nombre || c.nombre });
+      else lista.push({ ...c, clave, nombre: estado.articulos[clave]?.nombre || c.nombre });
     }
     const { foto } = datosDelRenglon(renglon, datos);
     const tiras = tirasDeRenglon(renglon, foto, nota, datos);
@@ -165,7 +178,7 @@ export function consumoDeNota(nota, datos, estado, recortes = recortesDisponible
     }
   }
   const planes = [...grupos].map(([clave, tiras]) => ({ clave, ...planificarCorte(tiras, recortes.filter((r) => r.clave === clave), opcionesDeCorte(datos)) }));
-  return { cortes, planes };
+  return { cortes, aFabricar, planes };
 }
 
 // ---------- registrar ----------
@@ -178,7 +191,7 @@ const fechaDeNota = (nota) => nota.fechaEmision || nota.fechaCreacion;
 export function registrarNota(estado, nota, datos, { recortesHistoria = null, quien = null } = {}) {
   if (nota.estado !== 'emitida' || nota.demo || estado.consumos[nota.id]) return estado;
   const afectaStock = Boolean(estado.inicio) && fechaDeNota(nota) >= estado.inicio;
-  const { cortes, planes } = consumoDeNota(nota, datos, estado, afectaStock ? undefined : (recortesHistoria || []));
+  const { cortes, aFabricar, planes } = consumoDeNota(nota, datos, estado, afectaStock ? undefined : (recortesHistoria || []));
   const comun = { notaId: nota.id, numero: nota.numero, quien };
   let { proximoRecorte } = estado;
   let recortes = estado.recortes;
@@ -205,7 +218,7 @@ export function registrarNota(estado, nota, datos, { recortesHistoria = null, qu
     consumos: {
       ...estado.consumos,
       [nota.id]: {
-        fecha: diaDe(fechaDeNota(nota)), numero: nota.numero, sucursalId: nota.sucursalId, afectaStock, cortes,
+        fecha: diaDe(fechaDeNota(nota)), numero: nota.numero, sucursalId: nota.sucursalId, afectaStock, cortes, aFabricar,
         chapas: planes.map((p) => ({ clave: p.clave, cantidad: p.chapas, utilM2: p.utilM2, desperdicioM2: p.desperdicioM2 })),
         planes: guardados,
       },
@@ -321,17 +334,19 @@ export function enCamino(estado, clave) {
 /** Todos los cortes láser: los del catálogo, los cargados a mano y los que se pidieron en notas. */
 export function listaDeCortes(estado, datos, hoy = diaDe(new Date())) {
   const mapa = new Map(piezasDelCatalogo(datos).map((a) => [a.clave, a]));
+  const hay = existencias(estado);
   const vinculadas = new Set(Object.keys(estado.vinculos));
   for (const c of Object.values(estado.consumos)) {
     for (const x of c.cortes) {
       const clave = estado.vinculos[x.clave] || x.clave;
+      // Registradas antes de separar las tapas a medida (30/12/2026): no son del depósito.
+      if (clave.startsWith('tapa|') && !hay.has(itemCorte(clave))) continue;
       if (!mapa.has(clave)) mapa.set(clave, { clave, nombre: x.nombre, codigo: null, familia: x.familia, clase: datos.stock.familias.find((f) => f.id === x.familia)?.clase || 'C', ubicacion: '', deNota: true });
     }
   }
   for (const [clave, a] of Object.entries(estado.articulos)) mapa.set(clave, { clave, nombre: clave, codigo: null, familia: null, clase: 'C', ubicacion: '', ...mapa.get(clave), ...a });
   for (const clave of vinculadas) mapa.delete(clave);
   const reglas = reglasDeDemanda(datos, estado);
-  const hay = existencias(estado);
   const desde = primerDia(estado);
   const salidas = salidasPorClave(estado, 'cortes');
   return [...mapa.values()].map((a) => {

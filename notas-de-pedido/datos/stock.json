@@ -4,7 +4,7 @@
   "_plantasConStock": "SUPUESTO: el stock de chapa que lleva el programa es el del taller de Abasto. Lo que se fabrica en otra planta del grupo no lo descuenta.",
   "familias": [
     { "id": "codos", "nombre": "Codos", "clase": "A", "plantillas": ["h_codo_soldado_45", "h_codo_soldado_90", "codo_rectangular"] },
-    { "id": "tapas", "nombre": "Tapas, tapas con boqueta y tapitas", "clase": "A", "plantillas": ["h_tapa_hiper", "h_tapa_americana", "h_tapa_moldura", "h_tapa_rectangular", "h_tapa_con_boqueta_hiper", "h_tapa_con_boqueta_americana", "h_tapa_con_boqueta_moldura", "h_tapa_con_boqueta_rectangular", "tapa_suelta"] },
+    { "id": "tapas", "nombre": "Tapas, tapas con boqueta y tapitas", "clase": "A", "plantillas": ["h_tapa_hiper", "h_tapa_americana", "h_tapa_moldura", "h_tapa_rectangular", "h_tapa_con_boqueta_hiper", "h_tapa_con_boqueta_americana", "h_tapa_con_boqueta_moldura", "h_tapa_con_boqueta_rectangular"] },
     { "id": "grampas", "nombre": "Grampas", "clase": "B", "plantillas": ["grampa_plana"] },
     { "id": "embudos", "nombre": "Embudos", "clase": "B", "plantillas": ["embudo_colector_moldura"] },
     { "id": "boquetas", "nombre": "Boquetas, caños, troneras, adaptadores y cucharas", "clase": "B", "plantillas": ["boqueta_suelta", "tronera", "cano", "h_canos_rectangulares", "h_cuchara_aljibe"] },
@@ -12,6 +12,11 @@
     { "id": "esquineros", "nombre": "Esquineros y rinconeros", "clase": "C", "plantillas": ["h_esquinero_1_2_cana", "h_esquinero_moldura", "h_rinconero_1_2_cana", "h_rinconero_americana"] },
     { "id": "ramales", "nombre": "Ramales", "clase": "C", "plantillas": ["ramal"] }
   ],
+  "tapasEstandar": [
+    { "canaletas": ["canaleta_americana", "std_esquinero_americana"], "izquierda": "h_tapa_americana|TAPA AMERICANA 15 IZQ", "derecha": "h_tapa_americana|TAPA AMERICANA 15 DER" },
+    { "canaletas": ["std_canaleta_hiper"], "izquierda": "h_tapa_hiper|TAPA HIPER 15 IZQ", "derecha": "h_tapa_hiper|TAPA HIPER 15 DER" }
+  ],
+  "_tapasEstandar": "Confirmado por el área comercial (30/12/2026): solo las tapas ESTÁNDAR salen del depósito (por ejemplo las americanas); las demás se fabrican. Una tapa puesta es estándar si su perfil es igual al de una de estas canaletas del catálogo. A CONFIRMAR: la equivalencia entre canaleta y tapa, y las medidas de la canaleta americana, que en el catálogo son de ejemplo.",
   "_familias": "A CONFIRMAR: qué producto del catálogo corresponde a cada familia del depósito. Se eligió por el nombre.",
   "recortes": {
     "anchoMinimoCm": 10,

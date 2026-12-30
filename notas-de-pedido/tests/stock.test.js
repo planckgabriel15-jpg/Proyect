@@ -98,20 +98,22 @@ test('un recorte dice en qué notas sirve: borradores y emitidas que salen de ch
   assert.equal(S.notasParaRecorte({ ...recorte, anchoCm: 59 }, [borrador], datos, e).length, 0); // la tira de 60 no entra en 59 ni girada
 });
 
-test('cortes láser: se descuentan los artículos y las tapas y boquetas de la canaleta', () => {
+test('cortes láser: se descuentan los artículos y las boquetas de la canaleta; la tapa que no es estándar se fabrica', () => {
   let e = contar(vacio(), 'corte:h_tapa_hiper|TAPA HIPER 15 DER', 12);
   const conTapas = canaleta({ cantidad: 3, accesorios: { tapaIzquierda: 'soldada', tapaDerecha: 'soldada', boquetas: [{ id: 'b', tipo: 'boqueta', forma: 'redonda', diametroCm: 10, largoBocaCm: 10, posicionCm: 30 }] } });
   e = S.registrarNota(e, nota('n1', [articulo('h_tapa_hiper', 'TAPA HIPER 15 DER', 5), conTapas]), datos);
   assert.equal(S.existencias(e).get('corte:h_tapa_hiper|TAPA HIPER 15 DER'), 7);
-  const puestas = e.consumos.n1.cortes.slice(1);
-  assert.deepEqual(puestas.map((c) => c.cantidad), [3, 3, 3]);
-  assert.match(puestas[0].nombre, /tapa izq\. para canaleta 1·20·32·7 \(D60\)/);
-  assert.match(puestas[2].nombre, /boqueta redonda/);
+  const { cortes, aFabricar } = e.consumos.n1;
+  assert.deepEqual([cortes.length, cortes[1].cantidad], [2, 3]);
+  assert.deepEqual(aFabricar.map((c) => c.cantidad), [3, 3]);
+  assert.ok(!S.listaDeCortes(e, datos, '2026-12-29').some((a) => a.clave.startsWith('tapa|')));
+  assert.match(aFabricar[0].nombre, /tapa izq\. para canaleta 1·20·32·7 \(D60\)/);
+  assert.match(cortes[1].nombre, /boqueta redonda/);
 });
 
-test('vincular una tapa de la nota con la del depósito pasa el consumo y descuenta de ahí', () => {
+test('vincular una boqueta de la nota con una pieza del depósito pasa el consumo y descuenta de ahí', () => {
   const destino = 'h_tapa_hiper|TAPA HIPER 15 DER';
-  const conTapa = canaleta({ cantidad: 2, accesorios: { tapaIzquierda: 'ninguna', tapaDerecha: 'soldada', boquetas: [] } });
+  const conTapa = canaleta({ cantidad: 2, accesorios: { tapaIzquierda: 'ninguna', tapaDerecha: 'ninguna', boquetas: [{ tipo: 'boqueta', forma: 'redonda', diametroCm: 10, largoBocaCm: 10, posicionCm: 30 }] } });
   let e = contar(vacio(), `corte:${destino}`, 10);
   e = S.registrarNota(e, nota('n1', [conTapa]), datos);
   const { clave } = e.consumos.n1.cortes[0];
@@ -120,6 +122,19 @@ test('vincular una tapa de la nota con la del depósito pasa el consumo y descue
   e = S.registrarNota(e, nota('n2', [conTapa]), datos);
   assert.equal(S.existencias(e).get(`corte:${destino}`), 6);
   assert.ok(!S.listaDeCortes(e, datos, '2026-12-29').some((a) => a.clave === clave));
+});
+
+test('la tapa de una canaleta estándar sale del depósito; si se cambia una medida, se fabrica', () => {
+  const accesorios = { tapaIzquierda: 'soldada', tapaDerecha: 'engrampada', boquetas: [] };
+  for (const [id, izq, der] of [['canaleta_americana', 'TAPA AMERICANA 15 IZQ', 'TAPA AMERICANA 15 DER'], ['std_canaleta_hiper', 'TAPA HIPER 15 IZQ', 'TAPA HIPER 15 DER']]) {
+    const r = { ...crearRenglonDesdePlantilla(buscarPlantilla(datos.catalogo, id), datos.config), cantidad: 2, accesorios };
+    assert.deepEqual(S.cortesDeRenglon(r, datos).map((c) => [c.nombre, c.cantidad, Boolean(c.aFabricar)]), [[izq, 2, false], [der, 2, false]]);
+    r.perfil = structuredClone(r.perfil);
+    r.perfil.tramos[2].medidaCm += 1;
+    assert.ok(S.cortesDeRenglon(r, datos).every((c) => c.aFabricar));
+  }
+  const articulos = S.piezasDelCatalogo(datos).map((a) => a.clave);
+  for (const t of datos.stock.tapasEstandar) for (const clave of [t.izquierda, t.derecha]) assert.ok(articulos.includes(clave), clave);
 });
 
 test('lo que nunca se contó queda "sin contar", no en cero', () => {
@@ -222,4 +237,12 @@ test('almacenamiento: la nota emitida se descuenta sola y borrar todo borra el s
 test('las familias del depósito apuntan a productos que existen en el catálogo', () => {
   for (const f of datos.stock.familias) for (const id of f.plantillas) assert.ok(buscarPlantilla(datos.catalogo, id), id);
   assert.ok(S.piezasDelCatalogo(datos).length > 30);
+});
+
+test('la planilla que baja el programa se completa y se vuelve a importar: lo vacío no se toca', () => {
+  const csv = 'Código;Pieza;Familia;Clase ABC;Ubicación;Stock (piezas);Demanda por semana;En camino;Seguridad;Pedir cuando queden;Nivel objetivo;Cada cuántas semanas\nTMP-1;TAPA AMERICANA 15 DER;Tapas, tapas con boqueta y tapitas;A;8-H;25;;;;;;\nTMP-2;TAPA AMERICANA 15 IZQ;Tapas, tapas con boqueta y tapitas;A;;;;;;;;';
+  const planilla = leerPlanilla(csv);
+  assert.deepEqual([planilla.mapa.stock, planilla.mapa.demanda, planilla.periodo], [5, 6, 'semana']);
+  const { piezas, errores } = armarImportacion(planilla, S.piezasDelCatalogo(datos), datos.stock.familias);
+  assert.deepEqual([errores.length, piezas[0].nueva, piezas[0].stock, piezas[1].stock], [0, false, 25, null]);
 });

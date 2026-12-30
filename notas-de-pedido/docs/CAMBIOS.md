@@ -560,3 +560,9 @@ base con pendiente entra en los recorridos del catálogo— y 9 nuevas, `tests/r
 **No cambia ninguna regla confirmada.** La "Cantidad" que se factura sigue siendo piezas × largo ÷ 2,44; las chapas del
 stock son las que se abren de verdad y van aparte. Pruebas: 243 pasan (223 de antes y 20 nuevas, `tests/stock.test.js`).
 Recorrido completo en navegador a 1366 y 390 px, sin errores. Supuestos y faltantes: `PENDIENTES.md`, puntos 149 a 159.
+
+### Respuesta del 30/12/2026: "No todas las tapas salen de depósito, solo las estándar como las tapas americanas"
+
+| # | Qué se hizo | Cómo se verificó |
+|---|---|---|
+| I19 | La tapa puesta en una canaleta descuenta del depósito **solo si es estándar**: su perfil es igual al de la canaleta americana o la Hiper del catálogo (`tapasEstandar` en `datos/stock.json`), y descuenta de ese mismo artículo (izquierda o derecha). Las demás, y las tapas sueltas a medida, figuran **"para fabricar"** en la nota y en la hoja de corte. Corrige lo que I14 daba por supuesto | 1 prueba nueva y 2 adaptadas (245 en total, con una más de ida y vuelta de la planilla); navegador |

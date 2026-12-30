@@ -55,6 +55,7 @@ export async function pantallaHojaCorte(contenedor, notaId) {
         plan.recortesNuevos.length ? h('div', {}, h('h3', {}, 'Guardar estos recortes (escribirles el número)'),
           h('ul', { class: 'lista-guardar' }, plan.recortesNuevos.map((id) => recorte(id)).filter(Boolean).map((r) => h('li', {}, h('strong', {}, r.id), ` ${cm(r.anchoCm)} × ${cm(r.largoCm)} cm`, r.estado === 'usado' ? ` (ya lo usa la nota Nº ${stock.consumos[r.usadoEn]?.numero ?? '?'})` : '')))) : h('p', { class: 'texto-chico' }, 'No queda ningún recorte para guardar.'))),
       consumo.cortes.length ? h('section', {}, h('h2', {}, 'Sacar del depósito (cortes láser)'), h('ul', { class: 'lista-guardar' }, consumo.cortes.map((c) => h('li', {}, h('strong', {}, `${formatearCorto(c.cantidad)} `), stock.articulos[c.clave]?.nombre || c.nombre, stock.articulos[c.clave]?.ubicacion ? ` · ${stock.articulos[c.clave].ubicacion}` : '')))) : null,
+      consumo.aFabricar?.length ? h('section', {}, h('h2', {}, 'Fabricar (tapas que no son estándar)'), h('ul', { class: 'lista-guardar' }, consumo.aFabricar.map((c) => h('li', {}, h('strong', {}, `${formatearCorto(c.cantidad)} `), c.nombre)))) : null,
       empezada ? h('p', { class: 'texto-chico no-imprimir' }, 'La producción ya empezó: el plan no se cambia.') : null));
   document.title = `Hoja de corte NP ${nota.numero}`;
   return () => { document.title = 'Notas de pedido'; };
